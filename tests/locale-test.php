@@ -1,7 +1,7 @@
 <?php
 define('ABSPATH',__DIR__);
 $GLOBALS['locale']='nl_NL';
-$GLOBALS['translations']=['Forms'=>'Formulieren','Form Builder'=>'Formulierbouwer','Content'=>'Inhoud','Protection level'=>'Beveiligingsniveau','Standard — honeypot and rate limits'=>'Standaard','Add Field'=>'Veld toevoegen','Name'=>'Naam','Website contact form'=>'Contactformulier website','Send message'=>'Bericht verzenden','YT Forms – Mail test'=>'YT Forms – E-mailtest','Site key'=>'Sitesleutel','Secret key'=>'Geheime sleutel','YT Forms Submissions'=>'YT Forms-inzendingen','Sent'=>'Verzonden'];
+$GLOBALS['translations']=['Forms'=>'Formulieren','Form Builder'=>'Formulierbouwer','Content'=>'Inhoud','Protection level'=>'Beveiligingsniveau','Standard — honeypot and rate limits'=>'Standaard','Add Field'=>'Veld toevoegen','Name'=>'Naam','Website contact form'=>'Contactformulier website','Send message'=>'Bericht verzenden','YT Forms – Mail test'=>'YT Forms – E-mailtest','Site key'=>'Sitesleutel','Secret key'=>'Geheime sleutel','YT Forms Submissions'=>'YT Forms-inzendingen','Sent'=>'Verzonden','Saved messages are accessible under Tools → YT Forms Submissions.'=>'Opgeslagen berichten zijn toegankelijk via Gereedschap → YT Forms-inzendingen.'];
 function __($s,$domain){return $domain==='yt-forms' && $GLOBALS['locale']==='nl_NL'?($GLOBALS['translations'][$s]??$s):$s;}
 function get_locale(){return 'nl_NL';}
 function switch_to_locale($locale){if($GLOBALS['locale']===$locale)return false;$GLOBALS['previous']=$GLOBALS['locale'];$GLOBALS['locale']=$locale;return true;}
@@ -43,3 +43,5 @@ ob_start();YTForms\diagnostics_page();$html=ob_get_clean();
 check(strpos($html,'YT Forms – E-mailtest')!==false && strpos($html,'Sitesleutel')!==false,'admin pages localized');
 check(strpos($html,'secret_must_not_appear_123')===false,'stored secret never rendered');
 check(YTForms\storage_status_label('sent')==='Verzonden' && YTForms\storage_status_label('unknown')==='unknown','status display localized, raw unknown preserved');
+
+check($translated['fields']['storage_enabled']['description']==='Opgeslagen berichten zijn toegankelijk via Gereedschap → YT Forms-inzendingen.','storage reminder visible and localized before enabling storage');

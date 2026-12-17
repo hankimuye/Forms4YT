@@ -1,9 +1,10 @@
 === YT Forms ===
-Version: 1.0.0-rc.3
+Version: 1.0.0-rc.4
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
+Version 1.0.0-rc.4 adds Settings and Submissions shortcuts directly beneath YT Forms in the WordPress Plugins list, and shows the storage location before storage is enabled. Both shortcuts are administrator-only and localized.
 Version 1.0.0-rc.3 adds an optional native icon picker under form Settings → Button icon and Icon position (left/right). Existing buttons remain text-only. The icon is decorative; the text label and actual submit element are retained. The installed YOOtheme icon library is used, including registered third-party icons when available.
 Version 1.0.0-rc.2 extends WordPress locale support to builder and administration; new presets use the site language.
 Version 1.0.0-rc.1 added localizable visitor prompts, Dutch translations and accessible required-group and upload instructions.
@@ -41,7 +42,7 @@ instances; the older fixed element remains under Elements > Forms.
 
 INSTALL AND TEST ON A STAGING SITE
 1. Upload this ZIP through Plugins > Add New > Upload Plugin; activate or replace YT Forms.
-2. Go to Tools > YT Forms and click Send test email. Check the administration
+2. Go to Tools > YT Forms (or click Settings beneath YT Forms in Plugins) and click Send test email. Check the administration
    email inbox and spam folder. This tests WordPress independently of the form.
 3. Open YOOtheme > Pages and open a test page in the Builder.
 4. Add an element; select Forms (after My Presets), then Blank Form or Contact Form.
@@ -52,7 +53,7 @@ INSTALL AND TEST ON A STAGING SITE
    redirect to a page on the same origin, or save submissions with a retention
    period of 7, 30, 90 or 365 days (default 30). All are disabled by default.
    Test each option independently and together. View and delete saved messages
-   through Tools > YT Forms Submissions. Check both email inboxes.
+   through Tools > YT Forms Submissions or the Submissions shortcut beneath YT Forms in Plugins. Check both email inboxes.
 7. Save, leave the editor, clear page cache and open the published page in a private window.
 8. Test actual receipt, Reply-To, field validation, multiple checkbox selections, time, URL, the mobile
    layout, multiple forms, and preview (no submission).

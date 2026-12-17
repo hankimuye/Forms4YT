@@ -31,7 +31,8 @@ function submission_actions_config(array $props, ?string &$error = null): ?array
     $spam_mode=$props['spam_mode']??'standard';
     if (!in_array($spam_mode,SPAM_MODES,true)) { $error=visitor_text('Actions → Spam protection: choose a valid protection level.'); return null; }
     $actions = ['spam_mode'=>$spam_mode,'confirmation'=>$confirmation,'confirmation_copy'=>$confirmation && !empty($props['confirmation_copy']),'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
-        'storage'=>$storage,'days'=>$days,'label'=>text($props['name']??'',text($props['mail_subject']??'','Website form'))];
+        'storage'=>$storage,'days'=>$days,'label'=>text($props['name']??'',text($props['mail_subject']??''))];
+    if ($actions['label']==='') $actions['label']=site_locale_messages(['Website form'])['Website form'];
     if ($confirmation && ($subject==='' || strlen($subject)>400)) { $error=visitor_text('Actions → Confirmation: enter a subject (maximum 400 bytes).'); return null; }
     if ($confirmation && ($body==='' || strlen($body)>10000)) { $error=visitor_text('Actions → Confirmation: enter a message (maximum 10,000 bytes).'); return null; }
     if (!in_array($days,RETENTION_DAYS,true)) { $error=visitor_text('Actions → Storage: select a valid retention period.'); return null; }

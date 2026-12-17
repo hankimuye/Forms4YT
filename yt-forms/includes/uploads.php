@@ -52,7 +52,7 @@ function inspect_upload(array $file,array $field): ?array {
     $stem=preg_replace('/[^a-zA-Z0-9_-]+/','-',pathinfo($name,PATHINFO_FILENAME));
     $stem=trim(substr($stem??'',0,100),'-_') ?: 'attachment';
     $safe=$field['id'].'-'.$stem.'.'.$ext;
-    return ['tmp'=>$file['tmp_name'],'name'=>$safe,'size'=>$size,'description'=>$safe.' ('.$size.' bytes)'];
+    return ['tmp'=>$file['tmp_name'],'name'=>$safe,'size'=>$size,'description'=>$safe.' ('.sprintf(site_locale_messages(['%d bytes'])['%d bytes'],$size).')'];
 }
 
 /** Parse the PHP multipart structure; only known file fields are allowed. */

@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0-rc.5\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.0.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr "(WordPress-beheerdersadres)"
@@ -841,3 +841,12 @@ msgstr "De oorsprong van de pagina komt niet overeen met de WordPress-site-URL."
 msgid "verification expired, answer was incorrect or submission was too fast. Try a fresh verification."
 msgstr "Verificatie verlopen, antwoord onjuist of inzending te snel. Probeer een nieuwe verificatie."
 
+
+msgid "%d bytes"
+msgstr "%d bytes"
+
+msgid "Original submission"
+msgstr "Oorspronkelijke inzending"
+
+msgid "Website form"
+msgstr "Websiteformulier"

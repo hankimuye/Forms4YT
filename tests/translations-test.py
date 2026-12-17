@@ -14,4 +14,5 @@ for key in keys:
 for key in re.findall(r"translate\(form,'([^']+)'\)",(root/'assets/contact.js').read_text()):
     assert key in keys,key
 assert mo.gettext('Sending…')=='Verzenden…'
+assert mo.gettext('Original submission')=='Oorspronkelijke inzending'
 print(f'PASS {len(keys)} compiled Dutch translations; catalog parity and placeholders')

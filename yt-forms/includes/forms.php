@@ -24,7 +24,8 @@ function field_schema(array $children,?string &$error=null): ?array {
         $display = in_array($type,DISPLAY_TYPES,true);
         if (!$display && !in_array($type,FIELD_TYPES,true)) return null;
         if ($display ? ++$display_count > MAX_DISPLAY_ITEMS : ++$input_count > MAX_FIELDS) return null;
-        $label = text($props['label'] ?? '', 'Field');
+        $label = text($props['label'] ?? '');
+        if ($label==='') $label=site_locale_messages(['Field'])['Field'];
         $placeholder = text($props['placeholder'] ?? '');
         $help = text($props['help'] ?? '');
         $content = $type==='description' && is_string($props['static_text']??null) ? sanitize_textarea_field($props['static_text']) : '';
@@ -254,13 +255,14 @@ function submit_form(): void {
     $subject=$config['prefix']; $mail_body=null;
     if (!empty($config['notification_templates'])) {
         $subject=notification_subject(expand_notification($subject,$config['fields'],$data['values'],$data['body']));
-        if ($subject==='') $subject='Website form submission';
+        if ($subject==='') $subject=site_locale_messages(['Website form submission'])['Website form submission'];
         if (!empty($config['notification_body'])) {
             $mail_body=expand_notification($config['notification_body'],$config['fields'],$data['values'],$data['body']);
             // Custom text must not accidentally omit any of the original submission.
             // If the administrator already inserted all_fields, do not add it again.
             if (strpos($config['notification_body'],'{{all_fields}}')===false) {
-                $mail_body .= "\n\n--- Original submission ---\n".$data['body'];
+                $heading=site_locale_messages(['Original submission'])['Original submission'];
+                $mail_body .= "\n\n--- ".$heading." ---\n".$data['body'];
             }
         }
     }

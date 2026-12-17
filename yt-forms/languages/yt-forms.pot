@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0-rc.5\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.0.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr ""
@@ -841,3 +841,12 @@ msgstr ""
 msgid "verification expired, answer was incorrect or submission was too fast. Try a fresh verification."
 msgstr ""
 
+
+msgid "%d bytes"
+msgstr ""
+
+msgid "Original submission"
+msgstr ""
+
+msgid "Website form"
+msgstr ""

@@ -1,9 +1,10 @@
 === YT Forms ===
-Version: 1.0.0-rc.5
+Version: 1.0.0
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
+Version 1.0.0 is the first stable release, with final localization corrections and updated documentation. No new form types, schema migrations or submission action changes.
 Version 1.0.0-rc.5 adds the Forms4YT logo in WordPress settings and matching native-sized outline icons in the YOOtheme builder; field icons retain their own motif.
 Version 1.0.0-rc.4 adds Settings and Submissions shortcuts directly beneath YT Forms in the WordPress Plugins list, and shows the storage location before storage is enabled. Both shortcuts are administrator-only and localized.
 Version 1.0.0-rc.3 adds an optional native icon picker under form Settings → Button icon and Icon position (left/right). Existing buttons remain text-only. The icon is decorative; the text label and actual submit element are retained. The installed YOOtheme icon library is used, including registered third-party icons when available.
@@ -93,7 +94,7 @@ Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
-(which also invalidates existing sessions). No third-party CAPTCHA or multipage forms yet.
+(which also invalidates existing sessions). Optional Cloudflare Turnstile is available; multipage forms are not included.
 Previously issued tokens can continue using old action settings for up to 7 days;
 clear page caches promptly when changing settings.
 JavaScript is required for asynchronous submission; no sending in preview.
@@ -106,11 +107,13 @@ Requires 5.0.58 or newer with no upper version gate. New theme releases remain
 enabled, but are not automatically certified compatible. Versions 5.0.58 and
 5.0.59 are source-reviewed. Test updates on staging. Deactivation removes the
 custom element renderer.
-Use staging before production. Editor and mail delivery are not yet tested on
-a live site for this version. Tests cover PHP syntax, mocked WordPress
+Use staging before production. The owner accepted the release candidate after practical
+WordPress testing. The stable packaging and remaining translation corrections have
+automated coverage, not an independent live-site test. Tests cover PHP syntax, mocked WordPress
 submission, actual theme Builder registration, simulated native editor tab
 insertion, rendered form schema and controls, and frontend response handling.
-There are no external scripts or services.
+Local form protection does not use external scripts or services. Optional Cloudflare
+Turnstile loads Cloudflare JavaScript only for forms using that mode.
 
 NOTIFICATION TEMPLATES AND CSV
 In Form Builder > Content > Email delivery, enter a subject and optional

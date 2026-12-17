@@ -29,3 +29,14 @@ $GLOBALS['transients']=[]; $GLOBALS['mail_history']=[];
 $legacy=YTForms\mail_config(array_replace($props,['show_subject'=>true,'name_required'=>true,'show_consent'=>true]));
 check(invoke_endpoint($data,YTForms\make_token($legacy))->status===200,'legacy contact accepts copy');
 check(count($GLOBALS['mail_history'])===2 && strpos($GLOBALS['mail_history'][1][2],$data['message'])!==false,'legacy contact confirmation includes original message');
+
+function __($s,$domain) { return $domain==='yt-forms' && ($GLOBALS['test_locale']??'en_US')==='nl_NL' ? (['Original submission'=>'Oorspronkelijke inzending','Website contact form'=>'Contactformulier website','Website form submission'=>'Websiteformulierinzending','Website form'=>'Websiteformulier','Field'=>'Veld'][$s]??$s) : $s; }
+function get_locale(){return $GLOBALS['test_site_locale']??'en_US';}
+function switch_to_locale($locale){if (($GLOBALS['test_locale']??'en_US')===$locale) return false;$GLOBALS['test_previous']=$GLOBALS['test_locale']??'en_US';$GLOBALS['test_locale']=$locale;return true;}
+function restore_previous_locale(){$GLOBALS['test_locale']=$GLOBALS['test_previous'];}
+$GLOBALS['transients']=[]; $GLOBALS['mail_history']=[]; $GLOBALS['test_locale']='en_US'; $GLOBALS['test_site_locale']='nl_NL';
+$cfg=YTForms\form_config($props,$schema);
+check(invoke_form($input,YTForms\make_token($cfg))->status===200,'site locale submission succeeds');
+check(strpos($GLOBALS['mail_history'][0][2],"--- Oorspronkelijke inzending ---\n".$original)!==false && $GLOBALS['test_locale']==='en_US','generated heading follows site locale, original data and active locale preserved');
+check(YTForms\mail_config([])['prefix']==='Contactformulier website','generated contact subject follows site locale');
+check(YTForms\mail_config(['mail_subject'=>'My subject'])['prefix']==='My subject','saved custom subject unchanged');

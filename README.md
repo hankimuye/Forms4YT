@@ -2,19 +2,36 @@
 
 ![Forms4YT logo](branding/icon.svg)
 
-A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
-**1.0.0-rc.5** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
-Form Builder, editable Contact Form starter, and WordPress mail diagnostic.
-The Forms4YT logo appears in WordPress settings and in the native builder element icons. The WordPress Plugins list provides Settings and Submissions shortcuts. The storage setting also explains where saved submissions appear. An optional submit-button icon with left/right placement uses YOOtheme’s native icon picker. This release candidate also adds WordPress locale-based English/Dutch visitor, builder and administrative UI localization, plus accessibility improvements. Optional Cloudflare Turnstile, local invisible tickets and arithmetic questions remain available. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This release candidate requires live staging acceptance before the stable release.
+A free, standalone WordPress plugin for building custom forms directly in YOOtheme Pro.
 
-- Source: `yt-forms/`
-- Installation, compatibility, security limitations and manual testing:
-  [plugin readme](yt-forms/readme.txt)
-- Tests: `tests/`
-- Release checklist: [1.0 release candidate](docs/release-1.0-rc.2.md)
-- Translation catalogue: `yt-forms/languages/` (POT, Dutch PO/MO).
+**Version 1.0.0** — requires YOOtheme Pro 5.0.58 or newer.
 
-Newer versions remain enabled; compatibility is reviewed upon release. The last source-reviewed versions are 5.0.58 and 5.0.59. Test updates on staging.
+[Download the installable ZIP (1.0.0)](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.0.0.zip)
+
+## Features
+
+- Dedicated Forms tab with a Blank Form and editable Contact Form starter.
+- Configurable fields, layouts, conditional visibility and native submit-button icons.
+- Owner notifications, confirmation emails, notification templates and same-origin redirects.
+- Optional submission storage with retention, administrator-only inbox and CSV export.
+- Restricted file attachments, local spam protection and optional Cloudflare Turnstile.
+- WordPress locale integration, English and Dutch translations, accessible form feedback.
+- Settings and Submissions shortcuts in the WordPress Plugins list.
+
+## Installation
+
+Download the installable ZIP above (not the repository source archive). In WordPress,
+choose Plugins > Add New Plugin > Upload Plugin, then install and activate or replace YT Forms.
+Open a YOOtheme page, add an element and select the Forms tab.
+Stored submissions are available under Tools > YT Forms Submissions, or directly from
+the Plugins list. Storage must be enabled per form.
+
+- [Complete documentation, privacy and limitations](yt-forms/readme.txt)
+- [1.0.0 release record](docs/release-1.0.md)
+- [GPL v3 licence](LICENSE)
+
+Newer YOOtheme releases remain enabled. The last source-reviewed versions are 5.0.58
+and 5.0.59; live testing on every future version is not implied. Test updates on staging.
 
 ## Build
 
@@ -25,7 +42,7 @@ into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
 stage="$(mktemp -d)"
 cp -R yt-forms "$stage/"
 cp LICENSE "$stage/yt-forms/"
-output="$PWD/YT_Forms_1.0.0-rc.5.zip"
+output="$PWD/YT_Forms_1.0.0.zip"
 (cd "$stage" && zip -qr "$output" yt-forms)
 rm -r "$stage"
 ```

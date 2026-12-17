@@ -1,6 +1,6 @@
 <?php
 $theme = getenv('YOOTHEME_PATH');
-if (!$theme || !is_file($theme.'/packages/builder/src/Builder.php')) { fwrite(STDERR, "Set YOOTHEME_PATH to the extracted YOOtheme Pro 5.0.58 installation.\n"); exit(2); }
+if (!$theme || !is_file($theme.'/packages/builder/src/Builder.php')) { fwrite(STDERR, "Set YOOTHEME_PATH to the extracted YOOtheme Pro 5.0.58 or 5.0.59 installation.\n"); exit(2); }
 require $theme.'/packages/builder/src/Builder.php';
 require $theme.'/packages/builder/src/Builder/ElementType.php';
 $builder=new \YOOtheme\Builder(static function($file){return ['file'=>$file]+require $file;}, static function(){});

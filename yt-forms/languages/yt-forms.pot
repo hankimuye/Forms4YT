@@ -1,10 +1,184 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.0.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(WordPress administration email)"
+msgstr ""
+
+msgid "1 MB"
+msgstr ""
+
+msgid "2 MB"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "365 days"
+msgstr ""
+
+msgid "5 MB"
+msgstr ""
+
+msgid "7 days"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "Acknowledgement text"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Actions → Confirmation: add an unconditional Email field and mark it Required."
+msgstr ""
+
+msgid "Actions → Confirmation: enter a message (maximum 10,000 bytes)."
+msgstr ""
+
+msgid "Actions → Confirmation: enter a subject (maximum 400 bytes)."
+msgstr ""
+
+msgid "Actions → Redirect: enter a valid path starting with / or a full URL on this website (same origin)."
+msgstr ""
+
+msgid "Actions → Spam protection: choose a valid protection level."
+msgstr ""
+
+msgid "Actions → Storage: select a valid retention period."
+msgstr ""
+
+msgid "Add Field"
+msgstr ""
+
+msgid "Add at least one input field to enable sending."
+msgstr ""
+
+msgid "Add fields in the Content tab to build your form."
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Allowed file types"
+msgstr ""
 
 msgid "An attachment could not be accepted. Check its type, size and the server upload limit."
 msgstr ""
 
+msgid "Back to submissions"
+msgstr ""
+
+msgid "Blank Form"
+msgstr ""
+
+msgid "Button style"
+msgstr ""
+
+msgid "CSS"
+msgstr ""
+
+msgid "CSV files contain personal information. Store and share them securely."
+msgstr ""
+
+msgid "Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field)."
+msgstr ""
+
+msgid "Check the form settings."
+msgstr ""
+
+msgid "Checkbox"
+msgstr ""
+
+msgid "Checkbox group"
+msgstr ""
+
+msgid "Choice / value"
+msgstr ""
+
+msgid "Choice layout"
+msgstr ""
+
+msgid "Choices"
+msgstr ""
+
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+msgid "Cloudflare Turnstile — verification is available on the published page."
+msgstr ""
+
+msgid "Cloudflare dashboard"
+msgstr ""
+
 msgid "Complete the verification before sending."
+msgstr ""
+
+msgid "Condition"
+msgstr ""
+
+msgid "Conditional field (always visible in editor)"
+msgstr ""
+
+msgid "Conditional visibility"
+msgstr ""
+
+msgid "Conditional visibility for “%s”: use an earlier dropdown, radio, checkbox or checkbox group with a unique label and a valid choice (Yes/No for checkbox)."
+msgstr ""
+
+msgid "Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms."
+msgstr ""
+
+msgid "Confirmation"
+msgstr ""
+
+msgid "Confirmation email"
+msgstr ""
+
+msgid "Confirmation message"
+msgstr ""
+
+msgid "Confirmation subject"
+msgstr ""
+
+msgid "Confirmation:"
+msgstr ""
+
+msgid "Contact Form"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Content → Email delivery: enter one valid recipient email address."
+msgstr ""
+
+msgid "Content → Email delivery: placeholder {{%s}} must match exactly one input field label."
+msgstr ""
+
+msgid "Content → Email delivery: shorten the email subject to 400 bytes or fewer."
+msgstr ""
+
+msgid "Content → Email delivery: shorten the notification message (maximum 10,000 bytes)."
+msgstr ""
+
+msgid "Content → Email delivery: use complete {{Field label}} placeholders, at most 20 per template."
+msgstr ""
+
+msgid "Content → Email delivery: {{all_fields}} is allowed once in the notification message only."
+msgstr ""
+
+msgid "Controlling field label"
+msgstr ""
+
+msgid "Copy of your submission"
+msgstr ""
+
+msgid "Could not delete the submission."
+msgstr ""
+
+msgid "Could not export submissions. Check the database or server storage."
 msgstr ""
 
 msgid "Could not load Cloudflare Turnstile. Please try again."
@@ -13,7 +187,103 @@ msgstr ""
 msgid "Could not load spam protection. Please try again."
 msgstr ""
 
+msgid "Could not prepare the CSV export."
+msgstr ""
+
+msgid "Danger"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Delete permanently"
+msgstr ""
+
+msgid "Delivery error message"
+msgstr ""
+
+msgid "Description / instructions"
+msgstr ""
+
+msgid "Description text"
+msgstr ""
+
+msgid "Destination"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Does not match / contain"
+msgstr ""
+
+msgid "Dropdown"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
 msgid "Email address"
+msgstr ""
+
+msgid "Email delivery"
+msgstr ""
+
+msgid "Email label"
+msgstr ""
+
+msgid "Email subject"
+msgstr ""
+
+msgid "Email subject prefix"
+msgstr ""
+
+msgid "Enhanced + security question"
+msgstr ""
+
+msgid "Enhanced protection obtains a short-lived verification ticket from WordPress. The optional arithmetic question adds visitor friction. Turnstile is optional and requires keys in WordPress Tools → YT Forms."
+msgstr ""
+
+msgid "Enhanced — invisible verification"
+msgstr ""
+
+msgid "Enter a valid production site key and secret key; existing settings were not changed."
+msgstr ""
+
+msgid "Exact choice text, or Yes / No for a single checkbox. An unanswered or hidden controlling field never matches."
+msgstr ""
+
+msgid "Exact, unique label of an earlier dropdown, radio, checkbox or checkbox group."
+msgstr ""
+
+msgid "Expires (UTC)"
+msgstr ""
+
+msgid "Expires:"
+msgstr ""
+
+msgid "Export all saved submissions (CSV)"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Field"
+msgstr ""
+
+msgid "Field layout"
+msgstr ""
+
+msgid "Field spacing"
+msgstr ""
+
+msgid "Field type"
+msgstr ""
+
+msgid "Fields"
 msgstr ""
 
 msgid "Fields marked * are required."
@@ -22,13 +292,91 @@ msgstr ""
 msgid "File is empty or too large. Check the per-file limit and 5 MB total limit."
 msgstr ""
 
+msgid "File upload"
+msgstr ""
+
+msgid "File upload: use at most three file fields, valid type and size limits, and a server with Fileinfo and a private writable temporary directory."
+msgstr ""
+
+msgid "Form"
+msgstr ""
+
+msgid "Form Builder"
+msgstr ""
+
+msgid "Form Builder is unavailable. Check the YT Forms plugin and reload the builder."
+msgstr ""
+
+msgid "Form submission errors"
+msgstr ""
+
+msgid "Forms"
+msgstr ""
+
+msgid "Full width"
+msgstr ""
+
+msgid "Full width button"
+msgstr ""
+
+msgid "H2"
+msgstr ""
+
+msgid "H3"
+msgstr ""
+
+msgid "H4"
+msgstr ""
+
+msgid "Half width"
+msgstr ""
+
+msgid "Heading level"
+msgstr ""
+
+msgid "Help text"
+msgstr ""
+
 msgid "I agree to the processing of my information to respond to my message."
+msgstr ""
+
+msgid "If you did not submit this form, please disregard this email."
+msgstr ""
+
+msgid "Include a copy of the submission"
+msgstr ""
+
+msgid "Include field values using exact labels, e.g. {{First name}}."
+msgstr ""
+
+msgid "Includes every submitted field in the visitor email. Only enable for forms without confidential or sensitive fields. The visitor email address is not verified."
 msgstr ""
 
 msgid "Incorrect security answer. Please answer the new question and try again."
 msgstr ""
 
+msgid "Inline"
+msgstr ""
+
+msgid "Input size"
+msgstr ""
+
+msgid "JPEG / PNG images"
+msgstr ""
+
 msgid "JavaScript is required to send this form."
+msgstr ""
+
+msgid "Keys removed. Forms using Turnstile cannot be submitted until keys are restored or the mode is changed."
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Large"
+msgstr ""
+
+msgid "Leave empty to use the WordPress administration email. Use one address only."
 msgstr ""
 
 msgid "Leave this field empty"
@@ -40,13 +388,106 @@ msgstr ""
 msgid "Loading spam protection…"
 msgstr ""
 
+msgid "Matches / contains"
+msgstr ""
+
 msgid "Max %d MB"
+msgstr ""
+
+msgid "Maximum file size"
+msgstr ""
+
+msgid "Medium"
 msgstr ""
 
 msgid "Message"
 msgstr ""
 
+msgid "Message / multiline text"
+msgstr ""
+
+msgid "Message label"
+msgstr ""
+
+msgid "Message rows"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
 msgid "Name"
+msgstr ""
+
+msgid "Name and email side by side"
+msgstr ""
+
+msgid "Name label"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "No secret stored."
+msgstr ""
+
+msgid "No submissions have been stored."
+msgstr ""
+
+msgid "Not allowed."
+msgstr ""
+
+msgid "Notification"
+msgstr ""
+
+msgid "Notification message"
+msgstr ""
+
+msgid "Notification:"
+msgstr ""
+
+msgid "Number"
+msgstr ""
+
+msgid "One choice per line, up to 12."
+msgstr ""
+
+msgid "One file per field; up to 3 fields and 5 MB total per submission. Attachments are emailed to the site owner, not stored."
+msgstr ""
+
+msgid "One quarter"
+msgstr ""
+
+msgid "One third"
+msgstr ""
+
+msgid "Only forms using this mode load Cloudflare's widget. The secret is stored in the WordPress database and never sent to visitors. Cloudflare receives the verification token and runs its browser checks; update your privacy information accordingly."
+msgstr ""
+
+msgid "Only forms with storage enabled are saved. Times are UTC. Expired records are removed automatically while the plugin and WordPress scheduling are active."
+msgstr ""
+
+msgid "Optional introduction or custom message. Use {{Field label}} (exact, unique label) or {{all_fields}} to position the full submission. Otherwise the full submission is appended automatically. Plain text, sent only to the configured recipient."
+msgstr ""
+
+msgid "Optional spam protection. Configure a widget in the %s, then choose Cloudflare Turnstile in a form's Actions → Spam protection. Use real keys registered for this website's hostname."
+msgstr ""
+
+msgid "PDF and images"
+msgstr ""
+
+msgid "PDF only"
+msgstr ""
+
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Placeholder"
+msgstr ""
+
+msgid "Plain text only. Sent to the first completed email field. A required email field is needed."
 msgstr ""
 
 msgid "Please answer the new security question and submit again."
@@ -58,7 +499,85 @@ msgstr ""
 msgid "Please complete the spam verification, then try again."
 msgstr ""
 
+msgid "Preview only. Publish the page to enable sending."
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Primary"
+msgstr ""
+
+msgid "Privacy acknowledgement: yes"
+msgstr ""
+
+msgid "Protection level"
+msgstr ""
+
+msgid "Radio buttons"
+msgstr ""
+
+msgid "Rate limited"
+msgstr ""
+
+msgid "Received (UTC)"
+msgstr ""
+
+msgid "Received:"
+msgstr ""
+
+msgid "Recipient email"
+msgstr ""
+
+msgid "Redirect"
+msgstr ""
+
+msgid "Redirect after successful submission"
+msgstr ""
+
 msgid "Refreshing spam protection…"
+msgstr ""
+
+msgid "Remove both keys (disables submission of Turnstile-protected forms)"
+msgstr ""
+
+msgid "Require name"
+msgstr ""
+
+msgid "Require privacy acknowledgement"
+msgstr ""
+
+msgid "Required field"
+msgstr ""
+
+msgid "Retention period"
+msgstr ""
+
+msgid "Rows"
+msgstr ""
+
+msgid "Save Turnstile settings"
+msgstr ""
+
+msgid "Save submissions in WordPress"
+msgstr ""
+
+msgid "Saved messages are accessible under Tools → YT Forms Submissions."
+msgstr ""
+
+msgid "Saved submissions: %s"
+msgstr ""
+
+msgid "Secondary"
+msgstr ""
+
+msgid "Secret key"
+msgstr ""
+
+msgid "Secret stored; leave blank to keep it."
+msgstr ""
+
+msgid "Section heading"
 msgstr ""
 
 msgid "Security question unavailable — focus the form to retry"
@@ -79,10 +598,43 @@ msgstr ""
 msgid "Select at least one option: "
 msgstr ""
 
+msgid "Send a confirmation email to the visitor"
+msgstr ""
+
 msgid "Send message"
 msgstr ""
 
+msgid "Send test email"
+msgstr ""
+
 msgid "Sending…"
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Shorten the form name to 400 bytes or fewer."
+msgstr ""
+
+msgid "Show only when a condition is met"
+msgstr ""
+
+msgid "Show optional subject field"
+msgstr ""
+
+msgid "Site key"
+msgstr ""
+
+msgid "Skipped"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Spam protection"
 msgstr ""
 
 msgid "Spam verification failed or expired. Please complete a new verification."
@@ -91,7 +643,52 @@ msgstr ""
 msgid "Spam verification is temporarily unavailable. Please try again later."
 msgstr ""
 
+msgid "Stacked"
+msgstr ""
+
+msgid "Standard — honeypot and rate limits"
+msgstr ""
+
+msgid "Start with an empty form and add your own fields."
+msgstr ""
+
+msgid "Start with name, email, subject and message. Edit or reorder any field."
+msgstr ""
+
 msgid "Subject"
+msgstr ""
+
+msgid "Subject label"
+msgstr ""
+
+msgid "Submission"
+msgstr ""
+
+msgid "Submission storage"
+msgstr ""
+
+msgid "Submission unavailable."
+msgstr ""
+
+msgid "Submit button label"
+msgstr ""
+
+msgid "Success message"
+msgstr ""
+
+msgid "Telephone"
+msgstr ""
+
+msgid "Test WordPress email independently of any form. The test uses the same mail function as YT Forms."
+msgstr ""
+
+msgid "Test recipient:"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "Thank you for your message"
 msgstr ""
 
 msgid "Thank you. Your message has been sent."
@@ -106,7 +703,28 @@ msgstr ""
 msgid "This form is unavailable."
 msgstr ""
 
+msgid "This is a test of WordPress email delivery."
+msgstr ""
+
+msgid "Three quarters"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
 msgid "Too many messages. Please wait before trying again."
+msgstr ""
+
+msgid "Turnstile rejected the token or could not verify it. Check keys, allowed hostname and connectivity to Cloudflare."
+msgstr ""
+
+msgid "Turnstile settings saved. Clear cached form pages."
+msgstr ""
+
+msgid "Two thirds"
+msgstr ""
+
+msgid "Use a path starting with / or a full URL on this same website."
 msgstr ""
 
 msgid "Verification complete."
@@ -127,7 +745,52 @@ msgstr ""
 msgid "Verifying…"
 msgstr ""
 
+msgid "Wait a minute before sending another test email."
+msgstr ""
+
+msgid "We have received your message and will respond as soon as possible."
+msgstr ""
+
+msgid "Website URL"
+msgstr ""
+
+msgid "Website contact form"
+msgstr ""
+
+msgid "Website form submission"
+msgstr ""
+
 msgid "What is {a} + {b}?"
+msgstr ""
+
+msgid "Width on tablet and desktop"
+msgstr ""
+
+msgid "WordPress accepted the test email. Check your inbox and spam folder; acceptance does not guarantee delivery."
+msgstr ""
+
+msgid "WordPress could not issue a verification ticket. Check AJAX and transient cache support."
+msgstr ""
+
+msgid "WordPress could not send the test email. Check your hosting provider’s mail service or configure an SMTP plugin, then try again."
+msgstr ""
+
+msgid "WordPress did not accept the email. Run the mail test above."
+msgstr ""
+
+msgid "YT Forms Submissions"
+msgstr ""
+
+msgid "YT Forms requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met."
+msgstr ""
+
+msgid "YT Forms saves message contents only when storage is enabled for a form. Administrators can view and delete saved messages under Tools → YT Forms Submissions. SMTP credentials are not stored by this plugin."
+msgstr ""
+
+msgid "YT Forms test email"
+msgstr ""
+
+msgid "YT Forms – Mail test"
 msgstr ""
 
 msgid "Your message could not be sent. Please try again later."
@@ -136,6 +799,27 @@ msgstr ""
 msgid "Your submission was received, but a follow-up action could not be completed. Please do not submit it again."
 msgstr ""
 
+msgid "or other HTTP errors: check security plugins, firewall and server logs."
+msgstr ""
+
+msgid "reload the published page and clear its page cache."
+msgstr ""
+
 msgid "required field"
+msgstr ""
+
+msgid "saving the submission failed; no email was sent. Check the WordPress database."
+msgstr ""
+
+msgid "submission was received, but one or more follow-up actions failed. Do not resend automatically."
+msgstr ""
+
+msgid "the browser could not reach the submission endpoint."
+msgstr ""
+
+msgid "the page origin does not match the WordPress site URL."
+msgstr ""
+
+msgid "verification expired, answer was incorrect or submission was too fast. Try a fresh verification."
 msgstr ""
 

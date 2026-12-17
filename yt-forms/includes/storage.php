@@ -73,13 +73,13 @@ function storage_admin_init(): void {
     if (current_user_can('manage_options') && storage_ready()) schedule_cleanup();
 }
 function storage_menu(): void {
-    add_management_page('YT Forms Submissions','YT Forms Submissions','manage_options','ytf-submissions',__NAMESPACE__.'\\storage_page');
+    add_management_page(visitor_text('YT Forms Submissions'),visitor_text('YT Forms Submissions'),'manage_options','ytf-submissions',__NAMESPACE__.'\\storage_page');
 }
 function storage_page(): void {
     if (!current_user_can('manage_options')) return;
     global $wpdb;
-    echo '<div class="wrap"><h1>YT Forms Submissions</h1><p>Only forms with storage enabled are saved. Times are UTC. Expired records are removed automatically while the plugin and WordPress scheduling are active.</p>';
-    if (!storage_ready()) { echo '<p>No submissions have been stored.</p></div>'; return; }
+    echo '<div class="wrap"><h1>'.esc_html(visitor_text('YT Forms Submissions')).'</h1><p>'.esc_html(visitor_text('Only forms with storage enabled are saved. Times are UTC. Expired records are removed automatically while the plugin and WordPress scheduling are active.')).'</p>';
+    if (!storage_ready()) { echo '<p>'.esc_html(visitor_text('No submissions have been stored.')).'</p></div>'; return; }
     cleanup_submissions();
     $table = submissions_table();
     $now = gmdate('Y-m-d H:i:s');
@@ -87,14 +87,14 @@ function storage_page(): void {
     $base = admin_url('tools.php?page=ytf-submissions');
     if ($id) {
         $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE id = %d AND expires_at > %s",$id,$now),ARRAY_A);
-        echo '<p><a href="'.esc_url($base).'">Back to submissions</a></p>';
-        if (!$row) { echo '<p>Submission unavailable.</p></div>'; return; }
-        echo '<h2>'.esc_html($row['form_label']).'</h2><p>Received: '.esc_html($row['created_at']).' · Expires: '.esc_html($row['expires_at']).'</p>';
-        echo '<p>Notification: '.esc_html($row['mail_status']).' · Confirmation: '.esc_html($row['confirmation_status']).'</p>';
+        echo '<p><a href="'.esc_url($base).'">'.esc_html(visitor_text('Back to submissions')).'</a></p>';
+        if (!$row) { echo '<p>'.esc_html(visitor_text('Submission unavailable.')).'</p></div>'; return; }
+        echo '<h2>'.esc_html($row['form_label']).'</h2><p>'.esc_html(visitor_text('Received:')).' '.esc_html($row['created_at']).' · '.esc_html(visitor_text('Expires:')).' '.esc_html($row['expires_at']).'</p>';
+        echo '<p>'.esc_html(visitor_text('Notification:')).' '.esc_html(storage_status_label($row['mail_status'])).' · '.esc_html(visitor_text('Confirmation:')).' '.esc_html(storage_status_label($row['confirmation_status'])).'</p>';
         echo '<pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px">'.esc_html($row['body']).'</pre>';
         echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="ytf_delete_submission"><input type="hidden" name="id" value="'.esc_attr($id).'">';
         wp_nonce_field('ytf_delete_submission_'.$id);
-        submit_button('Delete permanently','delete');
+        submit_button(visitor_text('Delete permanently'),'delete');
         echo '</form></div>';
         return;
     }
@@ -105,25 +105,30 @@ function storage_page(): void {
     $rows = $wpdb->get_results($wpdb->prepare("SELECT id, created_at, expires_at, form_label, mail_status, confirmation_status FROM $table WHERE expires_at > %s ORDER BY id DESC LIMIT 50 OFFSET %d",$now,($page-1)*50),ARRAY_A);
     echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="ytf_export_submissions">';
     wp_nonce_field('ytf_export_submissions');
-    submit_button('Export all saved submissions (CSV)','secondary','submit',false);
-    echo '</form><p>CSV files contain personal information. Store and share them securely.</p>';
-    echo '<p>'.esc_html((string)$count).' saved submissions</p><table class="widefat striped"><thead><tr><th>Form</th><th>Received (UTC)</th><th>Expires (UTC)</th><th>Notification</th><th>Confirmation</th></tr></thead><tbody>';
+    submit_button(visitor_text('Export all saved submissions (CSV)'),'secondary','submit',false);
+    echo '</form><p>'.esc_html(visitor_text('CSV files contain personal information. Store and share them securely.')).'</p>';
+    echo '<p>'.esc_html(sprintf(visitor_text('Saved submissions: %s'),$count)).'</p><table class="widefat striped"><thead><tr><th>'.esc_html(visitor_text('Form')).'</th><th>'.esc_html(visitor_text('Received (UTC)')).'</th><th>'.esc_html(visitor_text('Expires (UTC)')).'</th><th>'.esc_html(visitor_text('Notification')).'</th><th>'.esc_html(visitor_text('Confirmation')).'</th></tr></thead><tbody>';
     foreach ((array)$rows as $row) {
         echo '<tr><td><a href="'.esc_url(add_query_arg('submission',$row['id'],$base)).'">'.esc_html($row['form_label']).'</a></td>';
-        foreach (['created_at','expires_at','mail_status','confirmation_status'] as $field) echo '<td>'.esc_html($row[$field]).'</td>';
+        foreach (['created_at','expires_at','mail_status','confirmation_status'] as $field) echo '<td>'.esc_html(in_array($field,['mail_status','confirmation_status'],true)?storage_status_label($row[$field]):$row[$field]).'</td>';
         echo '</tr>';
     }
-    echo '</tbody></table><p>Page '.esc_html($page).' of '.esc_html($pages).' ';
-    if ($page>1) echo '<a href="'.esc_url(add_query_arg('paged',$page-1,$base)).'">Previous</a> ';
-    if ($page<$pages) echo '<a href="'.esc_url(add_query_arg('paged',$page+1,$base)).'">Next</a>';
+    echo '</tbody></table><p>'.esc_html(sprintf(visitor_text('Page %1$s of %2$s'),$page,$pages)).' ';
+    if ($page>1) echo '<a href="'.esc_url(add_query_arg('paged',$page-1,$base)).'">'.esc_html(visitor_text('Previous')).'</a> ';
+    if ($page<$pages) echo '<a href="'.esc_url(add_query_arg('paged',$page+1,$base)).'">'.esc_html(visitor_text('Next')).'</a>';
     echo '</p></div>';
 }
 function delete_submission_action(): void {
-    if (!current_user_can('manage_options') || ($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_die('Not allowed.','',['response'=>403]);
+    if (!current_user_can('manage_options') || ($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_die(visitor_text('Not allowed.'),'',['response'=>403]);
     $id = isset($_POST['id']) && is_scalar($_POST['id']) ? absint($_POST['id']) : 0;
     check_admin_referer('ytf_delete_submission_'.$id);
     global $wpdb;
-    if (!$id || !storage_ready() || $wpdb->delete(submissions_table(),['id'=>$id],['%d'])===false) wp_die('Could not delete the submission.');
+    if (!$id || !storage_ready() || $wpdb->delete(submissions_table(),['id'=>$id],['%d'])===false) wp_die(visitor_text('Could not delete the submission.'));
     wp_safe_redirect(admin_url('tools.php?page=ytf-submissions'));
     exit;
+}
+
+function storage_status_label(string $status): string {
+    $labels=['pending'=>'Pending','sent'=>'Sent','failed'=>'Failed','disabled'=>'Disabled','skipped'=>'Skipped','rate'=>'Rate limited'];
+    return isset($labels[$status])?visitor_text($labels[$status]):$status;
 }

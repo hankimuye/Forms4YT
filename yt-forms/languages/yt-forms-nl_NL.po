@@ -1,11 +1,185 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.0.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "(WordPress administration email)"
+msgstr "(WordPress-beheerdersadres)"
+
+msgid "1 MB"
+msgstr "1 MB"
+
+msgid "2 MB"
+msgstr "2 MB"
+
+msgid "30 days"
+msgstr "30 dagen"
+
+msgid "365 days"
+msgstr "365 dagen"
+
+msgid "5 MB"
+msgstr "5 MB"
+
+msgid "7 days"
+msgstr "7 dagen"
+
+msgid "90 days"
+msgstr "90 dagen"
+
+msgid "Acknowledgement text"
+msgstr "Toestemmingstekst"
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "Actions → Confirmation: add an unconditional Email field and mark it Required."
+msgstr "Acties → Bevestiging: voeg een onvoorwaardelijk e-mailveld toe en markeer het als verplicht."
+
+msgid "Actions → Confirmation: enter a message (maximum 10,000 bytes)."
+msgstr "Acties → Bevestiging: voer een bericht in (maximaal 10.000 bytes)."
+
+msgid "Actions → Confirmation: enter a subject (maximum 400 bytes)."
+msgstr "Acties → Bevestiging: voer een onderwerp in (maximaal 400 bytes)."
+
+msgid "Actions → Redirect: enter a valid path starting with / or a full URL on this website (same origin)."
+msgstr "Acties → Doorverwijzing: voer een geldig pad in dat begint met / of een volledige URL op deze website."
+
+msgid "Actions → Spam protection: choose a valid protection level."
+msgstr "Acties → Spambeveiliging: kies een geldig beveiligingsniveau."
+
+msgid "Actions → Storage: select a valid retention period."
+msgstr "Acties → Opslag: selecteer een geldige bewaartermijn."
+
+msgid "Add Field"
+msgstr "Veld toevoegen"
+
+msgid "Add at least one input field to enable sending."
+msgstr "Voeg ten minste één invoerveld toe om verzending in te schakelen."
+
+msgid "Add fields in the Content tab to build your form."
+msgstr "Voeg velden toe op het tabblad Inhoud om uw formulier te maken."
+
+msgid "Advanced"
+msgstr "Geavanceerd"
+
+msgid "Allowed file types"
+msgstr "Toegestane bestandstypen"
 
 msgid "An attachment could not be accepted. Check its type, size and the server upload limit."
 msgstr "Een bijlage kon niet worden geaccepteerd. Controleer het bestandstype, de grootte en de uploadlimiet van de server."
 
+msgid "Back to submissions"
+msgstr "Terug naar inzendingen"
+
+msgid "Blank Form"
+msgstr "Leeg formulier"
+
+msgid "Button style"
+msgstr "Knopstijl"
+
+msgid "CSS"
+msgstr "CSS"
+
+msgid "CSV files contain personal information. Store and share them securely."
+msgstr "CSV-bestanden bevatten persoonsgegevens. Bewaar en deel ze veilig."
+
+msgid "Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field)."
+msgstr "Controleer de veldtypen, labels en keuzes (maximaal 20 invoervelden, 10 koppen/beschrijvingen en 12 unieke keuzes per veld)."
+
+msgid "Check the form settings."
+msgstr "Controleer de formulierinstellingen."
+
+msgid "Checkbox"
+msgstr "Selectievakje"
+
+msgid "Checkbox group"
+msgstr "Groep selectievakjes"
+
+msgid "Choice / value"
+msgstr "Keuze / waarde"
+
+msgid "Choice layout"
+msgstr "Indeling van keuzes"
+
+msgid "Choices"
+msgstr "Keuzes"
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Cloudflare Turnstile — verification is available on the published page."
+msgstr "Cloudflare Turnstile — verificatie is beschikbaar op de gepubliceerde pagina."
+
+msgid "Cloudflare dashboard"
+msgstr "Cloudflare-dashboard"
+
 msgid "Complete the verification before sending."
 msgstr "Voltooi de verificatie voordat u het formulier verzendt."
+
+msgid "Condition"
+msgstr "Voorwaarde"
+
+msgid "Conditional field (always visible in editor)"
+msgstr "Voorwaardelijk veld (altijd zichtbaar in de editor)"
+
+msgid "Conditional visibility"
+msgstr "Voorwaardelijke zichtbaarheid"
+
+msgid "Conditional visibility for “%s”: use an earlier dropdown, radio, checkbox or checkbox group with a unique label and a valid choice (Yes/No for checkbox)."
+msgstr "Voorwaardelijke zichtbaarheid voor “%s”: gebruik een eerdere keuzelijst, keuzerondje, selectievakje of groep met een uniek label en geldige keuze (Yes/No voor selectievakjes)."
+
+msgid "Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms."
+msgstr "Configureer Cloudflare Turnstile-sleutels via WordPress Gereedschap → YT Forms."
+
+msgid "Confirmation"
+msgstr "Bevestiging"
+
+msgid "Confirmation email"
+msgstr "Bevestigingsmail"
+
+msgid "Confirmation message"
+msgstr "Bevestigingsbericht"
+
+msgid "Confirmation subject"
+msgstr "Onderwerp bevestiging"
+
+msgid "Confirmation:"
+msgstr "Bevestiging:"
+
+msgid "Contact Form"
+msgstr "Contactformulier"
+
+msgid "Content"
+msgstr "Inhoud"
+
+msgid "Content → Email delivery: enter one valid recipient email address."
+msgstr "Inhoud → E-mailverzending: voer één geldig e-mailadres in."
+
+msgid "Content → Email delivery: placeholder {{%s}} must match exactly one input field label."
+msgstr "Inhoud → E-mailverzending: aanduiding {{%s}} moet exact overeenkomen met één invoerveldlabel."
+
+msgid "Content → Email delivery: shorten the email subject to 400 bytes or fewer."
+msgstr "Inhoud → E-mailverzending: verkort het e-mailonderwerp tot maximaal 400 bytes."
+
+msgid "Content → Email delivery: shorten the notification message (maximum 10,000 bytes)."
+msgstr "Inhoud → E-mailverzending: verkort het meldingsbericht (maximaal 10.000 bytes)."
+
+msgid "Content → Email delivery: use complete {{Field label}} placeholders, at most 20 per template."
+msgstr "Inhoud → E-mailverzending: gebruik volledige {{Veldlabel}}-aanduidingen, maximaal 20 per sjabloon."
+
+msgid "Content → Email delivery: {{all_fields}} is allowed once in the notification message only."
+msgstr "Inhoud → E-mailverzending: {{all_fields}} is alleen eenmaal in het meldingsbericht toegestaan."
+
+msgid "Controlling field label"
+msgstr "Label van bepalend veld"
+
+msgid "Copy of your submission"
+msgstr "Kopie van uw inzending"
+
+msgid "Could not delete the submission."
+msgstr "De inzending kon niet worden verwijderd."
+
+msgid "Could not export submissions. Check the database or server storage."
+msgstr "Inzendingen konden niet worden geëxporteerd. Controleer de database of serveropslag."
 
 msgid "Could not load Cloudflare Turnstile. Please try again."
 msgstr "Cloudflare Turnstile kon niet worden geladen. Probeer het opnieuw."
@@ -13,8 +187,104 @@ msgstr "Cloudflare Turnstile kon niet worden geladen. Probeer het opnieuw."
 msgid "Could not load spam protection. Please try again."
 msgstr "Spambeveiliging kon niet worden geladen. Probeer het opnieuw."
 
+msgid "Could not prepare the CSV export."
+msgstr "De CSV-export kon niet worden voorbereid."
+
+msgid "Danger"
+msgstr "Waarschuwing"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "Delete permanently"
+msgstr "Permanent verwijderen"
+
+msgid "Delivery error message"
+msgstr "Foutmelding bij verzending"
+
+msgid "Description / instructions"
+msgstr "Beschrijving / instructies"
+
+msgid "Description text"
+msgstr "Beschrijvingstekst"
+
+msgid "Destination"
+msgstr "Bestemming"
+
+msgid "Disabled"
+msgstr "Uitgeschakeld"
+
+msgid "Does not match / contain"
+msgstr "Komt niet overeen / bevat niet"
+
+msgid "Dropdown"
+msgstr "Keuzelijst"
+
+msgid "Email"
+msgstr "E-mail"
+
 msgid "Email address"
 msgstr "E-mailadres"
+
+msgid "Email delivery"
+msgstr "E-mailverzending"
+
+msgid "Email label"
+msgstr "E-maillabel"
+
+msgid "Email subject"
+msgstr "E-mailonderwerp"
+
+msgid "Email subject prefix"
+msgstr "Voorvoegsel e-mailonderwerp"
+
+msgid "Enhanced + security question"
+msgstr "Uitgebreid + beveiligingsvraag"
+
+msgid "Enhanced protection obtains a short-lived verification ticket from WordPress. The optional arithmetic question adds visitor friction. Turnstile is optional and requires keys in WordPress Tools → YT Forms."
+msgstr "Uitgebreide beveiliging gebruikt een kort geldig verificatieticket van WordPress. De optionele rekensom vraagt extra actie van de bezoeker. Turnstile is optioneel en vereist sleutels via WordPress Gereedschap → YT Forms."
+
+msgid "Enhanced — invisible verification"
+msgstr "Uitgebreid — onzichtbare verificatie"
+
+msgid "Enter a valid production site key and secret key; existing settings were not changed."
+msgstr "Voer een geldige productiesitesleutel en geheime sleutel in; bestaande instellingen zijn niet gewijzigd."
+
+msgid "Exact choice text, or Yes / No for a single checkbox. An unanswered or hidden controlling field never matches."
+msgstr "Exacte keuzetekst, of Yes / No voor een enkel selectievakje. Een onbeantwoord of verborgen bepalend veld komt nooit overeen."
+
+msgid "Exact, unique label of an earlier dropdown, radio, checkbox or checkbox group."
+msgstr "Exact, uniek label van een eerdere keuzelijst, keuzerondje, selectievakje of groep selectievakjes."
+
+msgid "Expires (UTC)"
+msgstr "Verloopt (UTC)"
+
+msgid "Expires:"
+msgstr "Verloopt:"
+
+msgid "Export all saved submissions (CSV)"
+msgstr "Alle opgeslagen inzendingen exporteren (CSV)"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Field"
+msgstr "Veld"
+
+msgid "Field layout"
+msgstr "Veldindeling"
+
+msgid "Field spacing"
+msgstr "Afstand tussen velden"
+
+msgid "Field type"
+msgstr "Veldtype"
+
+msgid "Fields"
+msgstr "Velden"
 
 msgid "Fields marked * are required."
 msgstr "Velden met een * zijn verplicht."
@@ -22,14 +292,92 @@ msgstr "Velden met een * zijn verplicht."
 msgid "File is empty or too large. Check the per-file limit and 5 MB total limit."
 msgstr "Het bestand is leeg of te groot. Controleer de limiet per bestand en de totale limiet van 5 MB."
 
+msgid "File upload"
+msgstr "Bestand uploaden"
+
+msgid "File upload: use at most three file fields, valid type and size limits, and a server with Fileinfo and a private writable temporary directory."
+msgstr "Bestandsupload: gebruik maximaal drie bestandsvelden, geldige type- en groottelimieten en een server met Fileinfo en een beveiligde schrijfbare tijdelijke map."
+
+msgid "Form"
+msgstr "Formulier"
+
+msgid "Form Builder"
+msgstr "Formulierbouwer"
+
+msgid "Form Builder is unavailable. Check the YT Forms plugin and reload the builder."
+msgstr "De formulierbouwer is niet beschikbaar. Controleer de YT Forms-plugin en laad de bouwer opnieuw."
+
+msgid "Form submission errors"
+msgstr "Fouten bij formulierinzending"
+
+msgid "Forms"
+msgstr "Formulieren"
+
+msgid "Full width"
+msgstr "Volledige breedte"
+
+msgid "Full width button"
+msgstr "Knop over volledige breedte"
+
+msgid "H2"
+msgstr "H2"
+
+msgid "H3"
+msgstr "H3"
+
+msgid "H4"
+msgstr "H4"
+
+msgid "Half width"
+msgstr "Halve breedte"
+
+msgid "Heading level"
+msgstr "Kopniveau"
+
+msgid "Help text"
+msgstr "Helptekst"
+
 msgid "I agree to the processing of my information to respond to my message."
 msgstr "Ik ga akkoord met de verwerking van mijn gegevens om mijn bericht te beantwoorden."
+
+msgid "If you did not submit this form, please disregard this email."
+msgstr "Als u dit formulier niet hebt ingezonden, kunt u deze e-mail negeren."
+
+msgid "Include a copy of the submission"
+msgstr "Kopie van de inzending toevoegen"
+
+msgid "Include field values using exact labels, e.g. {{First name}}."
+msgstr "Voeg veldwaarden toe met exacte labels, bijvoorbeeld {{Voornaam}}."
+
+msgid "Includes every submitted field in the visitor email. Only enable for forms without confidential or sensitive fields. The visitor email address is not verified."
+msgstr "Voegt alle ingezonden velden toe aan de bezoekersmail. Alleen inschakelen voor formulieren zonder vertrouwelijke of gevoelige gegevens. Het e-mailadres van de bezoeker wordt niet geverifieerd."
 
 msgid "Incorrect security answer. Please answer the new question and try again."
 msgstr "Onjuist antwoord op de beveiligingsvraag. Beantwoord de nieuwe vraag en probeer het opnieuw."
 
+msgid "Inline"
+msgstr "Naast elkaar"
+
+msgid "Input size"
+msgstr "Veldgrootte"
+
+msgid "JPEG / PNG images"
+msgstr "JPEG / PNG-afbeeldingen"
+
 msgid "JavaScript is required to send this form."
 msgstr "JavaScript is vereist om dit formulier te verzenden."
+
+msgid "Keys removed. Forms using Turnstile cannot be submitted until keys are restored or the mode is changed."
+msgstr "Sleutels verwijderd. Formulieren met Turnstile kunnen pas weer worden ingezonden wanneer de sleutels zijn hersteld of de modus is gewijzigd."
+
+msgid "Label"
+msgstr "Label"
+
+msgid "Large"
+msgstr "Groot"
+
+msgid "Leave empty to use the WordPress administration email. Use one address only."
+msgstr "Laat leeg voor het WordPress-beheerdersadres. Gebruik één adres."
 
 msgid "Leave this field empty"
 msgstr "Laat dit veld leeg"
@@ -40,14 +388,107 @@ msgstr "Beveiligingsvraag laden…"
 msgid "Loading spam protection…"
 msgstr "Spambeveiliging laden…"
 
+msgid "Matches / contains"
+msgstr "Komt overeen / bevat"
+
 msgid "Max %d MB"
 msgstr "Max. %d MB"
+
+msgid "Maximum file size"
+msgstr "Maximale bestandsgrootte"
+
+msgid "Medium"
+msgstr "Middel"
 
 msgid "Message"
 msgstr "Bericht"
 
+msgid "Message / multiline text"
+msgstr "Bericht / tekst met meerdere regels"
+
+msgid "Message label"
+msgstr "Berichtlabel"
+
+msgid "Message rows"
+msgstr "Aantal berichtregels"
+
+msgid "Messages"
+msgstr "Berichten"
+
 msgid "Name"
 msgstr "Naam"
+
+msgid "Name and email side by side"
+msgstr "Naam en e-mail naast elkaar"
+
+msgid "Name label"
+msgstr "Naamlabel"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "No secret stored."
+msgstr "Geen geheime sleutel opgeslagen."
+
+msgid "No submissions have been stored."
+msgstr "Er zijn geen inzendingen opgeslagen."
+
+msgid "Not allowed."
+msgstr "Niet toegestaan."
+
+msgid "Notification"
+msgstr "Melding"
+
+msgid "Notification message"
+msgstr "Meldingsbericht"
+
+msgid "Notification:"
+msgstr "Melding:"
+
+msgid "Number"
+msgstr "Getal"
+
+msgid "One choice per line, up to 12."
+msgstr "Eén keuze per regel, maximaal 12."
+
+msgid "One file per field; up to 3 fields and 5 MB total per submission. Attachments are emailed to the site owner, not stored."
+msgstr "Eén bestand per veld; maximaal 3 velden en 5 MB totaal per inzending. Bijlagen worden naar de sitebeheerder gemaild, niet opgeslagen."
+
+msgid "One quarter"
+msgstr "Een kwart"
+
+msgid "One third"
+msgstr "Een derde"
+
+msgid "Only forms using this mode load Cloudflare's widget. The secret is stored in the WordPress database and never sent to visitors. Cloudflare receives the verification token and runs its browser checks; update your privacy information accordingly."
+msgstr "Alleen formulieren met deze modus laden de Cloudflare-widget. De geheime sleutel wordt in de WordPress-database opgeslagen en nooit naar bezoekers verzonden. Cloudflare ontvangt het verificatietoken en voert browsercontroles uit; pas uw privacy-informatie hierop aan."
+
+msgid "Only forms with storage enabled are saved. Times are UTC. Expired records are removed automatically while the plugin and WordPress scheduling are active."
+msgstr "Alleen formulieren met opslag ingeschakeld worden opgeslagen. Tijden zijn in UTC. Verlopen records worden automatisch verwijderd zolang de plugin en WordPress-planning actief zijn."
+
+msgid "Optional introduction or custom message. Use {{Field label}} (exact, unique label) or {{all_fields}} to position the full submission. Otherwise the full submission is appended automatically. Plain text, sent only to the configured recipient."
+msgstr "Optionele inleiding of aangepast bericht. Gebruik {{Veldlabel}} (exact, uniek label) of {{all_fields}} om de volledige inzending te plaatsen. Anders wordt de volledige inzending automatisch toegevoegd. Platte tekst, alleen verzonden naar de ingestelde ontvanger."
+
+msgid "Optional spam protection. Configure a widget in the %s, then choose Cloudflare Turnstile in a form's Actions → Spam protection. Use real keys registered for this website's hostname."
+msgstr "Optionele spambeveiliging. Configureer een widget in het %s en kies daarna Cloudflare Turnstile bij Acties → Spambeveiliging. Gebruik echte sleutels die voor de hostnaam van deze website zijn geregistreerd."
+
+msgid "PDF and images"
+msgstr "PDF en afbeeldingen"
+
+msgid "PDF only"
+msgstr "Alleen PDF"
+
+msgid "Page %1$s of %2$s"
+msgstr "Pagina %1$s van %2$s"
+
+msgid "Pending"
+msgstr "In behandeling"
+
+msgid "Placeholder"
+msgstr "Tijdelijke aanduiding"
+
+msgid "Plain text only. Sent to the first completed email field. A required email field is needed."
+msgstr "Alleen platte tekst. Verzonden naar het eerste ingevulde e-mailveld. Een verplicht e-mailveld is nodig."
 
 msgid "Please answer the new security question and submit again."
 msgstr "Beantwoord de nieuwe beveiligingsvraag en verzend het formulier opnieuw."
@@ -58,8 +499,86 @@ msgstr "Controleer de verplichte velden en probeer het opnieuw."
 msgid "Please complete the spam verification, then try again."
 msgstr "Voltooi de spamverificatie en probeer het opnieuw."
 
+msgid "Preview only. Publish the page to enable sending."
+msgstr "Alleen voorvertoning. Publiceer de pagina om verzending in te schakelen."
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Primary"
+msgstr "Primair"
+
+msgid "Privacy acknowledgement: yes"
+msgstr "Privacytoestemming: ja"
+
+msgid "Protection level"
+msgstr "Beveiligingsniveau"
+
+msgid "Radio buttons"
+msgstr "Keuzerondjes"
+
+msgid "Rate limited"
+msgstr "Snelheidslimiet bereikt"
+
+msgid "Received (UTC)"
+msgstr "Ontvangen (UTC)"
+
+msgid "Received:"
+msgstr "Ontvangen:"
+
+msgid "Recipient email"
+msgstr "E-mailadres ontvanger"
+
+msgid "Redirect"
+msgstr "Doorverwijzing"
+
+msgid "Redirect after successful submission"
+msgstr "Doorverwijzen na succesvolle inzending"
+
 msgid "Refreshing spam protection…"
 msgstr "Spambeveiliging vernieuwen…"
+
+msgid "Remove both keys (disables submission of Turnstile-protected forms)"
+msgstr "Verwijder beide sleutels (schakelt inzending van Turnstile-beveiligde formulieren uit)"
+
+msgid "Require name"
+msgstr "Naam verplicht"
+
+msgid "Require privacy acknowledgement"
+msgstr "Privacytoestemming verplicht"
+
+msgid "Required field"
+msgstr "Verplicht veld"
+
+msgid "Retention period"
+msgstr "Bewaartermijn"
+
+msgid "Rows"
+msgstr "Regels"
+
+msgid "Save Turnstile settings"
+msgstr "Turnstile-instellingen opslaan"
+
+msgid "Save submissions in WordPress"
+msgstr "Inzendingen opslaan in WordPress"
+
+msgid "Saved messages are accessible under Tools → YT Forms Submissions."
+msgstr "Opgeslagen berichten zijn toegankelijk via Gereedschap → YT Forms-inzendingen."
+
+msgid "Saved submissions: %s"
+msgstr "Opgeslagen inzendingen: %s"
+
+msgid "Secondary"
+msgstr "Secundair"
+
+msgid "Secret key"
+msgstr "Geheime sleutel"
+
+msgid "Secret stored; leave blank to keep it."
+msgstr "Geheime sleutel opgeslagen; laat leeg om deze te behouden."
+
+msgid "Section heading"
+msgstr "Sectiekop"
 
 msgid "Security question unavailable — focus the form to retry"
 msgstr "Beveiligingsvraag niet beschikbaar — ga naar het formulier om het opnieuw te proberen"
@@ -79,11 +598,44 @@ msgstr "Selecteer ten minste één optie."
 msgid "Select at least one option: "
 msgstr "Selecteer ten minste één optie: "
 
+msgid "Send a confirmation email to the visitor"
+msgstr "Stuur een bevestigingsmail naar de bezoeker"
+
 msgid "Send message"
 msgstr "Bericht verzenden"
 
+msgid "Send test email"
+msgstr "Testmail verzenden"
+
 msgid "Sending…"
 msgstr "Verzenden…"
+
+msgid "Sent"
+msgstr "Verzonden"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Shorten the form name to 400 bytes or fewer."
+msgstr "Verkort de formuliernaam tot maximaal 400 bytes."
+
+msgid "Show only when a condition is met"
+msgstr "Alleen tonen wanneer aan de voorwaarde is voldaan"
+
+msgid "Show optional subject field"
+msgstr "Optioneel onderwerpveld tonen"
+
+msgid "Site key"
+msgstr "Sitesleutel"
+
+msgid "Skipped"
+msgstr "Overgeslagen"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Spam protection"
+msgstr "Spambeveiliging"
 
 msgid "Spam verification failed or expired. Please complete a new verification."
 msgstr "De spamverificatie is mislukt of verlopen. Voltooi een nieuwe verificatie."
@@ -91,8 +643,53 @@ msgstr "De spamverificatie is mislukt of verlopen. Voltooi een nieuwe verificati
 msgid "Spam verification is temporarily unavailable. Please try again later."
 msgstr "Spamverificatie is tijdelijk niet beschikbaar. Probeer het later opnieuw."
 
+msgid "Stacked"
+msgstr "Onder elkaar"
+
+msgid "Standard — honeypot and rate limits"
+msgstr "Standaard — honeypot en snelheidslimieten"
+
+msgid "Start with an empty form and add your own fields."
+msgstr "Begin met een leeg formulier en voeg eigen velden toe."
+
+msgid "Start with name, email, subject and message. Edit or reorder any field."
+msgstr "Begin met naam, e-mail, onderwerp en bericht. Bewerk of verplaats elk veld."
+
 msgid "Subject"
 msgstr "Onderwerp"
+
+msgid "Subject label"
+msgstr "Onderwerplabel"
+
+msgid "Submission"
+msgstr "Inzending"
+
+msgid "Submission storage"
+msgstr "Inzendingen opslaan"
+
+msgid "Submission unavailable."
+msgstr "Inzending niet beschikbaar."
+
+msgid "Submit button label"
+msgstr "Tekst verzendknop"
+
+msgid "Success message"
+msgstr "Succesmelding"
+
+msgid "Telephone"
+msgstr "Telefoon"
+
+msgid "Test WordPress email independently of any form. The test uses the same mail function as YT Forms."
+msgstr "Test WordPress-e-mail onafhankelijk van formulieren. De test gebruikt dezelfde mailfunctie als YT Forms."
+
+msgid "Test recipient:"
+msgstr "Testontvanger:"
+
+msgid "Text"
+msgstr "Tekst"
+
+msgid "Thank you for your message"
+msgstr "Bedankt voor uw bericht"
 
 msgid "Thank you. Your message has been sent."
 msgstr "Bedankt. Uw bericht is verzonden."
@@ -106,8 +703,29 @@ msgstr "Dit formulier is tijdelijk niet beschikbaar."
 msgid "This form is unavailable."
 msgstr "Dit formulier is niet beschikbaar."
 
+msgid "This is a test of WordPress email delivery."
+msgstr "Dit is een test van WordPress-e-mailbezorging."
+
+msgid "Three quarters"
+msgstr "Drie kwart"
+
+msgid "Time"
+msgstr "Tijd"
+
 msgid "Too many messages. Please wait before trying again."
 msgstr "Te veel berichten. Wacht even voordat u het opnieuw probeert."
+
+msgid "Turnstile rejected the token or could not verify it. Check keys, allowed hostname and connectivity to Cloudflare."
+msgstr "Turnstile heeft het token geweigerd of kon het niet verifiëren. Controleer sleutels, toegestane hostnaam en verbinding met Cloudflare."
+
+msgid "Turnstile settings saved. Clear cached form pages."
+msgstr "Turnstile-instellingen opgeslagen. Wis de cache van formulierpagina's."
+
+msgid "Two thirds"
+msgstr "Twee derde"
+
+msgid "Use a path starting with / or a full URL on this same website."
+msgstr "Gebruik een pad dat met / begint of een volledige URL op deze website."
 
 msgid "Verification complete."
 msgstr "Verificatie voltooid."
@@ -127,8 +745,53 @@ msgstr "Verificatie niet beschikbaar. Probeer het opnieuw."
 msgid "Verifying…"
 msgstr "Verifiëren…"
 
+msgid "Wait a minute before sending another test email."
+msgstr "Wacht een minuut voordat u opnieuw een testmail verzendt."
+
+msgid "We have received your message and will respond as soon as possible."
+msgstr "Wij hebben uw bericht ontvangen en reageren zo spoedig mogelijk."
+
+msgid "Website URL"
+msgstr "Website-URL"
+
+msgid "Website contact form"
+msgstr "Contactformulier website"
+
+msgid "Website form submission"
+msgstr "Websiteformulierinzending"
+
 msgid "What is {a} + {b}?"
 msgstr "Hoeveel is {a} + {b}?"
+
+msgid "Width on tablet and desktop"
+msgstr "Breedte op tablet en desktop"
+
+msgid "WordPress accepted the test email. Check your inbox and spam folder; acceptance does not guarantee delivery."
+msgstr "WordPress heeft de testmail geaccepteerd. Controleer uw inbox en spammap; acceptatie garandeert geen bezorging."
+
+msgid "WordPress could not issue a verification ticket. Check AJAX and transient cache support."
+msgstr "WordPress kon geen verificatieticket uitgeven. Controleer AJAX en tijdelijke cacheondersteuning."
+
+msgid "WordPress could not send the test email. Check your hosting provider’s mail service or configure an SMTP plugin, then try again."
+msgstr "WordPress kon de testmail niet verzenden. Controleer de mailservice van uw hostingprovider of configureer een SMTP-plugin en probeer het opnieuw."
+
+msgid "WordPress did not accept the email. Run the mail test above."
+msgstr "WordPress heeft de e-mail niet geaccepteerd. Voer de bovenstaande e-mailtest uit."
+
+msgid "YT Forms Submissions"
+msgstr "YT Forms-inzendingen"
+
+msgid "YT Forms requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met."
+msgstr "YT Forms vereist YOOtheme Pro 5.0.58 of nieuwer en PHP OpenSSL met AES-256-GCM. Contactformulieren zijn niet beschikbaar als niet aan deze vereisten wordt voldaan."
+
+msgid "YT Forms saves message contents only when storage is enabled for a form. Administrators can view and delete saved messages under Tools → YT Forms Submissions. SMTP credentials are not stored by this plugin."
+msgstr "YT Forms slaat berichten alleen op als opslag voor een formulier is ingeschakeld. Beheerders kunnen opgeslagen berichten bekijken en verwijderen via Gereedschap → YT Forms-inzendingen. SMTP-inloggegevens worden niet door deze plugin opgeslagen."
+
+msgid "YT Forms test email"
+msgstr "YT Forms-testmail"
+
+msgid "YT Forms – Mail test"
+msgstr "YT Forms – E-mailtest"
 
 msgid "Your message could not be sent. Please try again later."
 msgstr "Uw bericht kon niet worden verzonden. Probeer het later opnieuw."
@@ -136,6 +799,27 @@ msgstr "Uw bericht kon niet worden verzonden. Probeer het later opnieuw."
 msgid "Your submission was received, but a follow-up action could not be completed. Please do not submit it again."
 msgstr "Uw inzending is ontvangen, maar een vervolgactie kon niet worden voltooid. Verzend het formulier niet opnieuw."
 
+msgid "or other HTTP errors: check security plugins, firewall and server logs."
+msgstr "of andere HTTP-fouten: controleer beveiligingsplugins, firewall en serverlogs."
+
+msgid "reload the published page and clear its page cache."
+msgstr "Laad de gepubliceerde pagina opnieuw en wis de paginacache."
+
 msgid "required field"
 msgstr "verplicht veld"
+
+msgid "saving the submission failed; no email was sent. Check the WordPress database."
+msgstr "Opslaan van de inzending mislukt; er is geen e-mail verzonden. Controleer de WordPress-database."
+
+msgid "submission was received, but one or more follow-up actions failed. Do not resend automatically."
+msgstr "Inzending ontvangen, maar een of meer vervolgacties zijn mislukt. Verzend niet automatisch opnieuw."
+
+msgid "the browser could not reach the submission endpoint."
+msgstr "De browser kon het inzendpunt niet bereiken."
+
+msgid "the page origin does not match the WordPress site URL."
+msgstr "De oorsprong van de pagina komt niet overeen met de WordPress-site-URL."
+
+msgid "verification expired, answer was incorrect or submission was too fast. Try a fresh verification."
+msgstr "Verificatie verlopen, antwoord onjuist of inzending te snel. Probeer een nieuwe verificatie."
 

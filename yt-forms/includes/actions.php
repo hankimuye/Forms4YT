@@ -24,18 +24,18 @@ function submission_actions_config(array $props, ?string &$error = null): ?array
     $confirmation = !empty($props['confirmation_enabled']);
     $storage = !empty($props['storage_enabled']);
     $redirect = !empty($props['redirect_enabled']) ? safe_redirect_path($props['redirect_url']??'') : '';
-    if ($redirect===null || (!empty($props['redirect_enabled']) && $redirect==='')) { $error='Actions → Redirect: enter a valid path starting with / or a full URL on this website (same origin).'; return null; }
+    if ($redirect===null || (!empty($props['redirect_enabled']) && $redirect==='')) { $error=visitor_text('Actions → Redirect: enter a valid path starting with / or a full URL on this website (same origin).'); return null; }
     $subject = $confirmation ? text($props['confirmation_subject']??'') : '';
     $body = $confirmation && is_string($props['confirmation_body']??null) ? sanitize_textarea_field($props['confirmation_body']) : '';
     $days = $storage ? (int)($props['retention_days']??30) : 30;
     $spam_mode=$props['spam_mode']??'standard';
-    if (!in_array($spam_mode,SPAM_MODES,true)) { $error='Actions → Spam protection: choose a valid protection level.'; return null; }
+    if (!in_array($spam_mode,SPAM_MODES,true)) { $error=visitor_text('Actions → Spam protection: choose a valid protection level.'); return null; }
     $actions = ['spam_mode'=>$spam_mode,'confirmation'=>$confirmation,'confirmation_copy'=>$confirmation && !empty($props['confirmation_copy']),'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
         'storage'=>$storage,'days'=>$days,'label'=>text($props['name']??'',text($props['mail_subject']??'','Website form'))];
-    if ($confirmation && ($subject==='' || strlen($subject)>400)) { $error='Actions → Confirmation: enter a subject (maximum 400 bytes).'; return null; }
-    if ($confirmation && ($body==='' || strlen($body)>10000)) { $error='Actions → Confirmation: enter a message (maximum 10,000 bytes).'; return null; }
-    if (!in_array($days,RETENTION_DAYS,true)) { $error='Actions → Storage: select a valid retention period.'; return null; }
-    if (strlen($actions['label'])>400) { $error='Shorten the form name to 400 bytes or fewer.'; return null; }
+    if ($confirmation && ($subject==='' || strlen($subject)>400)) { $error=visitor_text('Actions → Confirmation: enter a subject (maximum 400 bytes).'); return null; }
+    if ($confirmation && ($body==='' || strlen($body)>10000)) { $error=visitor_text('Actions → Confirmation: enter a message (maximum 10,000 bytes).'); return null; }
+    if (!in_array($days,RETENTION_DAYS,true)) { $error=visitor_text('Actions → Storage: select a valid retention period.'); return null; }
+    if (strlen($actions['label'])>400) { $error=visitor_text('Shorten the form name to 400 bytes or fewer.'); return null; }
     return valid_actions($actions) ? $actions : null;
 }
 
@@ -67,7 +67,8 @@ function run_submission_actions(array $config,string $subject,string $body,strin
             else {
                 $confirmation_body = $actions['body'];
                 if (!empty($actions['confirmation_copy'])) {
-                    $confirmation_body .= "\n\n--- Copy of your submission ---\n".$body."\n\nIf you did not submit this form, please disregard this email.";
+                    $labels=site_locale_messages(['Copy of your submission','If you did not submit this form, please disregard this email.']);
+                    $confirmation_body .= "\n\n--- ".$labels['Copy of your submission']." ---\n".$body."\n\n".$labels['If you did not submit this form, please disregard this email.'];
                 }
                 if (send_mail($reply,$actions['subject'],$confirmation_body,$config['recipient'])) $confirmation_status = 'sent';
             }

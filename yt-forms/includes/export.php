@@ -38,18 +38,18 @@ function export_rows(): iterable {
     }
 }
 function export_submissions_action(): void {
-    if (!current_user_can('manage_options') || ($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_die('Not allowed.','',['response'=>403]);
+    if (!current_user_can('manage_options') || ($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_die(visitor_text('Not allowed.'),'',['response'=>403]);
     check_admin_referer('ytf_export_submissions');
     // Build before sending headers, so database failures cannot look like successful exports.
     $stream=fopen('php://temp/maxmemory:2097152','w+b');
-    if (!$stream) wp_die('Could not prepare the CSV export.');
+    if (!$stream) wp_die(visitor_text('Could not prepare the CSV export.'));
     $old=$GLOBALS['wpdb']->suppress_errors(true);
     try {
         write_submissions_csv($stream,export_rows());
         rewind($stream);
     } catch (\Throwable $e) {
         fclose($stream);
-        wp_die('Could not export submissions. Check the database or server storage.', '', ['response'=>500]);
+        wp_die(visitor_text('Could not export submissions. Check the database or server storage.'), '', ['response'=>500]);
     } finally { $GLOBALS['wpdb']->suppress_errors($old); }
     nocache_headers();
     header('Content-Type: text/csv; charset=UTF-8');

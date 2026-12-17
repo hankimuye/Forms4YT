@@ -6,7 +6,7 @@ $fields = field_schema((array) ($children ?? []),$error);
 $has_inputs = $fields && input_fields($fields);
 $has_uploads = $fields && in_array('file',array_column($fields,'type'),true);
 $config = $has_inputs ? form_config($props,$fields,$error) : null;
-if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error='Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'; $config=null; }
+if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error=\YTForms\visitor_text('Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'); $config=null; }
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
 $size = in_array($props['form_size']??'', ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
@@ -16,7 +16,7 @@ $el = $this->el('div',['class'=>['el-element']]);
 ?>
 <?= $el($props, $attrs) ?>
 <?php if (!$fields || (!$preview && !$has_inputs)) : ?>
-    <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($fields===null?($error??'Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field).'):'Add fields in the Content tab to build your form.') ?></p>
+    <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($fields===null?($error??\YTForms\visitor_text('Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field).')):\YTForms\visitor_text('Add fields in the Content tab to build your form.')) ?></p>
     <?php else : ?><p><?= esc_html(\YTForms\visitor_text('This form is unavailable.')) ?></p><?php endif; ?>
 <?php else : ?>
 <form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php','relative')) ?>"
@@ -80,7 +80,7 @@ $el = $this->el('div',['class'=>['el-element']]);
                         <?= $f['type']==='number'?'step="any"':($f['type']==='time'?'step="60"':'') ?> placeholder="<?= esc_attr($f['placeholder']) ?>"<?= $required.$description ?>>
                 <?php endif; ?>
             <?php endif; ?>
-            <?php if ($preview && $condition): ?><div class="uk-text-meta uk-margin-small-top">Conditional field (always visible in editor)</div><?php endif; ?>
+            <?php if ($preview && $condition): ?><div class="uk-text-meta uk-margin-small-top"><?= esc_html(\YTForms\visitor_text('Conditional field (always visible in editor)')) ?></div><?php endif; ?>
             <?php if (!in_array($f['type'],['heading','description'],true) && $f['help']!==''): ?><div id="<?= esc_attr($fid.'-help') ?>" class="uk-text-meta uk-margin-small-top"><?= esc_html($f['help']) ?></div><?php endif; ?>
         </div>
     <?php endforeach; ?>
@@ -101,7 +101,7 @@ $el = $this->el('div',['class'=>['el-element']]);
         <button class="<?= esc_attr('el-button uk-button uk-button-'.$style.(!empty($props['button_fullwidth'])?' uk-width-1-1':'')) ?>" type="submit" disabled><?= esc_html(text($props['button_label']??'',\YTForms\visitor_text('Send message'))) ?></button>
         <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
     </div>
-    <?php if ($preview): ?><p class="uk-text-meta"><?= esc_html($config?'Preview only. Publish the page to enable sending.':(!$has_inputs?'Add at least one input field to enable sending.':($error??'Check the form settings.'))) ?></p>
+    <?php if ($preview): ?><p class="uk-text-meta"><?= esc_html($config?\YTForms\visitor_text('Preview only. Publish the page to enable sending.'):(!$has_inputs?\YTForms\visitor_text('Add at least one input field to enable sending.'):($error??\YTForms\visitor_text('Check the form settings.')))) ?></p>
     <?php elseif (!$token): ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('This form is temporarily unavailable.')) ?></p><?php endif; ?>
     <noscript><p><?= esc_html(\YTForms\visitor_text('JavaScript is required to send this form.')) ?></p></noscript>
 </form>

@@ -3,7 +3,7 @@ use function YTForms\{text, mail_config, make_token};
 $preview = (bool) \YOOtheme\app(\YOOtheme\Config::class)->get('app.isCustomizer', false);
 $error = null;
 $config = mail_config($props,$error);
-if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error='Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'; $config=null; }
+if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error=\YTForms\visitor_text('Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'); $config=null; }
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
 $size = in_array($props['form_size'], ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
@@ -62,7 +62,7 @@ $columns = $props['layout'] === 'columns';
     <input type="hidden" name="token" value="<?= esc_attr($token) ?>">
     <button class="<?= esc_attr('el-button uk-button uk-button-' . $style . (!empty($props['button_fullwidth']) ? ' uk-width-1-1' : '')) ?>" type="submit" disabled><?= $label('button_label', \YTForms\visitor_text('Send message')) ?></button>
     <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
-    <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($config ? 'Preview only. Publish the page to enable sending.' : ($error??'Check the form settings.')) ?></p>
+    <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($config ? \YTForms\visitor_text('Preview only. Publish the page to enable sending.') : ($error??\YTForms\visitor_text('Check the form settings.'))) ?></p>
     <?php elseif (!$token) : ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('This contact form is temporarily unavailable.')) ?></p><?php endif; ?>
     <noscript><p><?= esc_html(\YTForms\visitor_text('JavaScript is required to send this form.')) ?></p></noscript>
 </form>

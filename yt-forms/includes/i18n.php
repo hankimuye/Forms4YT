@@ -42,3 +42,50 @@ function visitor_messages(): array {
 function visitor_messages_attribute(): string {
     return esc_attr((string)wp_json_encode((object)visitor_messages(),JSON_UNESCAPED_UNICODE));
 }
+
+// Translate serialized builder presentation only, never the canonical defaults,
+// persisted field labels, condition operands, placeholder identifiers or values.
+function builder_locale_fields(array $fields): array {
+    foreach ($fields as $key=>$field) {
+        if (!is_array($field)) continue;
+        foreach (['label','description','text','button'] as $name) {
+            if (isset($field[$name]) && is_string($field[$name])) $field[$name]=visitor_text($field[$name]);
+        }
+        // content-items.title is a property name (label), not display text.
+        if (isset($field['title']) && is_string($field['title']) && ($field['type']??'')!=='content-items') $field['title']=visitor_text($field['title']);
+        if (isset($field['options']) && is_array($field['options'])) {
+            $options=[];
+            foreach ($field['options'] as $label=>$value) $options[is_string($label)?visitor_text($label):$label]=$value;
+            // Do not lose options if a translator accidentally supplies duplicate labels.
+            if (count($options)===count($field['options'])) $field['options']=$options;
+        }
+        if (isset($field['fields']) && is_array($field['fields'])) $field['fields']=builder_locale_fields($field['fields']);
+        $fields[$key]=$field;
+    }
+    return $fields;
+}
+function builder_locale_type(array $type): array {
+    if (!in_array($type['name']??'', ['ytf_contact','ytf_form','ytf_field'],true)) return $type;
+    if (isset($type['title'])) $type['title']=visitor_text($type['title']);
+    if (isset($type['group'])) $type['group']=visitor_text($type['group']);
+    if (isset($type['fields'])) $type['fields']=builder_locale_fields($type['fields']);
+    if (isset($type['fieldset'])) $type['fieldset']=builder_locale_fields($type['fieldset']);
+    return $type;
+}
+function site_locale_messages(array $keys): array {
+    $switched=function_exists('switch_to_locale') && function_exists('get_locale') && switch_to_locale(get_locale());
+    try { $result=[]; foreach ($keys as $key) $result[$key]=visitor_text($key); return $result; }
+    finally { if ($switched) restore_previous_locale(); }
+}
+function editor_locale_messages(): array {
+    $ui=['Forms','Blank Form','Contact Form','Start with an empty form and add your own fields.',
+        'Start with name, email, subject and message. Edit or reorder any field.',
+        'Form Builder is unavailable. Check the YT Forms plugin and reload the builder.'];
+    $content=['Name','Email address','Subject','Message','Website contact form','Website form submission',
+        'Send message','Thank you. Your message has been sent.','Your message could not be sent. Please try again later.',
+        'Thank you for your message','We have received your message and will respond as soon as possible.'];
+    $map=static function(array $keys): array { $result=[]; foreach ($keys as $key) $result[$key]=visitor_text($key); return $result; };
+    $ui_map=$map($ui);
+    $content_map=site_locale_messages($content);
+    return ['ui'=>$ui_map,'content'=>$content_map];
+}

@@ -1,10 +1,11 @@
 === YT Forms ===
-Version: 1.0.0-rc.1
+Version: 1.0.0-rc.2
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 1.0.0-rc.1 adds localizable visitor prompts, Dutch translations and accessible required-group and upload instructions.
+Version 1.0.0-rc.2 extends WordPress locale support to builder and administration; new presets use the site language.
+Version 1.0.0-rc.1 added localizable visitor prompts, Dutch translations and accessible required-group and upload instructions.
 Version 0.9.0-beta.1 added optional Cloudflare Turnstile verification; local verification and security questions remain available.
 Version 0.7.2-beta.1 removed the upper version gate; 5.0.58 or newer is required.
 Version 0.7.1-beta.1 enabled YOOtheme Pro 5.0.59 compatibility, retaining 5.0.58.
@@ -226,7 +227,7 @@ prompts, errors, required-field instructions and spam verification messages
 is loaded via the WordPress site locale. Change editable labels, button text,
 success/error text, email templates, placeholders and choices in the builder
 for each language. Existing saved content is never automatically translated.
-The builder and administrative screens remain English in this candidate.
+The builder and administrative screens use the WordPress current user language (site language by default). New Blank and Contact Form presets use the site locale where translated. Technical identifiers, condition values Yes/No, CSV headers, saved form content and submission records remain unchanged. Automatically generated email headings and confirmation-copy wrapper text use the site locale. The core plugin supports English and Dutch; other languages fall back to English unless a translation catalogue is installed. Third-party widgets and YOOtheme itself manage their own translations.
 Translate the supplied POT/PO with a gettext editor and compile an MO named
 yt-forms-<locale>.mo (WordPress translation directory or plugin languages).
 The client uses the translation dictionary from its rendered form so cached

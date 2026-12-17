@@ -2,24 +2,42 @@
 (function () {
     'use strict';
     let ready = false;
+    let locale={};
+    try {
+        const node=document.getElementById && document.getElementById('ytf-editor-locale');
+        if (node) locale=JSON.parse(node.textContent)||{};
+    } catch (_) {}
+    const tr=(key,kind='ui')=>locale[kind] && typeof locale[kind][key]==='string' ? locale[kind][key] : key;
+    const formsTitle=tr('Forms');
     const ContactTab = {
         name: 'YTFContactTab',
         props: {builder: {type: Object, required: true}},
         methods: {
             choose(preset) {
                 const node = this.builder.make('ytf_form');
+                // Set localized text explicitly only on newly created presets.
+                // Keep server defaults and all saved form content unchanged.
+                const defaults={mail_subject:'Website form submission',button_label:'Send message',
+                    success_message:'Thank you. Your message has been sent.',
+                    error_message:'Your message could not be sent. Please try again later.',
+                    confirmation_subject:'Thank you for your message',
+                    confirmation_body:'We have received your message and will respond as soon as possible.'};
+                for (const [key,value] of Object.entries(defaults)) {
+                    const localized=tr(value,'content');
+                    if (localized!==value) node.props[key]=localized;
+                }
                 if (preset === 'contact') {
                     node.children = [
-                        {label:'Name',field_type:'text',required:true,field_width:'1-2'},
-                        {label:'Email address',field_type:'email',required:true,field_width:'1-2'},
-                        {label:'Subject',field_type:'text'},
-                        {label:'Message',field_type:'textarea',required:true}
+                        {label:tr('Name','content'),field_type:'text',required:true,field_width:'1-2'},
+                        {label:tr('Email address','content'),field_type:'email',required:true,field_width:'1-2'},
+                        {label:tr('Subject','content'),field_type:'text'},
+                        {label:tr('Message','content'),field_type:'textarea',required:true}
                     ].map(props => {
                         const field = this.builder.make('ytf_field');
                         field.props = {...field.props, ...props};
                         return field;
                     });
-                    node.props.mail_subject = 'Website contact form';
+                    node.props.mail_subject = tr('Website contact form','content');
                 }
                 this.$emit('resolve', node);
             }
@@ -27,18 +45,18 @@
         render(h) {
             const type = this.builder.types && this.builder.types.ytf_form;
             if (!type || !this.builder.types.ytf_field) {
-                return h('p', {attrs: {role: 'alert'}}, 'Form Builder is unavailable. Check the YT Forms plugin and reload the builder.');
+                return h('p', {attrs: {role: 'alert'}}, tr('Form Builder is unavailable. Check the YT Forms plugin and reload the builder.'));
             }
             const card = (name, description, preset) => h('button', {class:'uk-button uk-button-default',style:{padding:'18px',textAlign:'left',textTransform:'none',lineHeight:'1.5',whiteSpace:'normal'},attrs:{type:'button'},on:{click: () => this.choose(preset)}}, [
                 h('img', {attrs:{src:type.icon,alt:'',width:'36',height:'36'}}),
                 h('strong', {style:{display:'block',marginTop:'8px'}}, name),
                 h('span', {style:{display:'block',fontWeight:'normal',marginTop:'4px'}}, description)
             ]);
-            return h('section', {attrs: {'aria-label': 'Forms'}}, [
-                h('h2', {class: 'uk-modal-title uk-margin-small-bottom'}, 'Forms'),
+            return h('section', {attrs: {'aria-label': formsTitle}}, [
+                h('h2', {class: 'uk-modal-title uk-margin-small-bottom'}, formsTitle),
                 h('div', {style: {display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(210px,250px))',gap:'16px'}}, [
-                    card('Blank Form','Start with an empty form and add your own fields.','blank'),
-                    card('Contact Form','Start with name, email, subject and message. Edit or reorder any field.','contact')
+                    card(tr('Blank Form'),tr('Start with an empty form and add your own fields.'),'blank'),
+                    card(tr('Contact Form'),tr('Start with name, email, subject and message. Edit or reorder any field.'),'contact')
                 ])
             ]);
         }
@@ -51,8 +69,8 @@
             const prior = event && event.result;
             if (prior !== undefined && !Array.isArray(prior)) return;
             const tabs = prior || [];
-            if (tabs.some(tab => tab && tab.name === 'Forms')) return;
-            return [{name:'Forms',component:ContactTab}, ...tabs];
+            if (tabs.some(tab => tab && (tab.name === formsTitle || tab.name === 'Forms'))) return;
+            return [{name:formsTitle,component:ContactTab}, ...tabs];
         }, -1000);
         ready = true;
     }

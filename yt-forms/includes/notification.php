@@ -11,18 +11,18 @@ function valid_notification_template(string $template,array $fields,bool $body,?
     preg_match_all('/\{\{([^{}\r\n]+)\}\}/u',$template,$matches);
     $left = preg_replace('/\{\{([^{}\r\n]+)\}\}/u','',$template);
     if ($left===null || strpos($left,'{{')!==false || strpos($left,'}}')!==false || count($matches[1])>20) {
-        $error='Content → Email delivery: use complete {{Field label}} placeholders, at most 20 per template.';
+        $error=visitor_text('Content → Email delivery: use complete {{Field label}} placeholders, at most 20 per template.');
         return false;
     }
     $all=0;
     foreach ($matches[1] as $label) {
         if ($label==='all_fields') {
             if ($body && ++$all===1) continue;
-            $error='Content → Email delivery: {{all_fields}} is allowed once in the notification message only.';
+            $error=visitor_text('Content → Email delivery: {{all_fields}} is allowed once in the notification message only.');
             return false;
         }
         if (($labels[$label]??0)!==1) {
-            $error='Content → Email delivery: placeholder {{'.$label.'}} must match exactly one input field label.';
+            $error=sprintf(visitor_text('Content → Email delivery: placeholder {{%s}} must match exactly one input field label.'),$label);
             return false;
         }
     }

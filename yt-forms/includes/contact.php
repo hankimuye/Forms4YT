@@ -19,9 +19,9 @@ function text($value, string $fallback = ''): string {
 function mail_config(array $props, ?string &$error = null): ?array {
     $recipient = text($props['recipient'] ?? '');
     if ($recipient === '') $recipient = (string) get_option('admin_email');
-    if (!is_email($recipient)) { $error='Content → Email delivery: enter one valid recipient email address.'; return null; }
+    if (!is_email($recipient)) { $error=visitor_text('Content → Email delivery: enter one valid recipient email address.'); return null; }
     $prefix = text($props['mail_subject'] ?? '', 'Website contact form');
-    if (strlen($prefix) > 400) { $error='Content → Email delivery: shorten the email subject to 400 bytes or fewer.'; return null; }
+    if (strlen($prefix) > 400) { $error=visitor_text('Content → Email delivery: shorten the email subject to 400 bytes or fewer.'); return null; }
     $actions = submission_actions_config($props,$error);
     if ($actions===null) return null;
     return [
@@ -140,8 +140,9 @@ function submit_contact(): void {
     enforce_rate_limit();
     $subject = sanitize_text_field($config['prefix']);
     if ($data['subject'] !== '') $subject .= ': ' . $data['subject'];
-    $body = "Name: {$data['name']}\nEmail: {$data['email']}\n";
-    if ($config['show_consent']) $body .= "Privacy acknowledgement: yes\n";
-    $body .= "\nMessage:\n{$data['message']}";
+    $labels=site_locale_messages(['Name','Email','Message','Privacy acknowledgement: yes']);
+    $body = $labels['Name'].": {$data['name']}\n".$labels['Email'].": {$data['email']}\n";
+    if ($config['show_consent']) $body .= $labels['Privacy acknowledgement: yes']."\n";
+    $body .= "\n".$labels['Message'].":\n{$data['message']}";
     finish_submission($config,$subject,$body,$data['email']);
 }

@@ -55,7 +55,7 @@ function field_schema(array $children,?string &$error=null): ?array {
         if ($type==='file') {
             $upload=['upload_profile'=>$props['upload_profile']??'documents_images','upload_mb'=>(int)($props['upload_mb']??2)];
             if (++$upload_count>UPLOAD_MAX_FILES || !valid_upload_settings($upload) || !upload_available()) {
-                $error='File upload: use at most three file fields, valid type and size limits, and a server with Fileinfo and a private writable temporary directory.';
+                $error=visitor_text('File upload: use at most three file fields, valid type and size limits, and a server with Fileinfo and a private writable temporary directory.');
                 return null;
             }
             $fields[count($fields)-1]+=$upload;
@@ -77,7 +77,7 @@ function field_schema(array $children,?string &$error=null): ?array {
             $raw=$rules[$index];
             $rule=['source'=>$ids[$raw['label']]??'','operator'=>$raw['operator'],'value'=>$raw['value']];
             if (($labels[$raw['label']]??0)!==1 || !condition_valid($rule,$sources)) {
-                $error='Conditional visibility for “'.$field['label'].'”: use an earlier dropdown, radio, checkbox or checkbox group with a unique label and a valid choice (Yes/No for checkbox).';
+                $error=sprintf(visitor_text('Conditional visibility for “%s”: use an earlier dropdown, radio, checkbox or checkbox group with a unique label and a valid choice (Yes/No for checkbox).'),$field['label']);
                 return null;
             }
             $field['condition']=$rule;
@@ -102,12 +102,12 @@ function form_config(array $props,array $fields,?string &$error=null): ?array {
     foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options','condition','upload_profile','upload_mb']));
     $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed,'actions'=>$base['actions'],'notification_templates'=>true];
     if (!empty($config['actions']['confirmation']) && !has_required_email($signed)) {
-        $error='Actions → Confirmation: add an unconditional Email field and mark it Required.';
+        $error=visitor_text('Actions → Confirmation: add an unconditional Email field and mark it Required.');
         return null;
     }
     $raw = $props['notification_body']??'';
     $body = is_string($raw) && $raw!==''?sanitize_textarea_field($raw):'';
-    if (strlen($body)>10000) { $error='Content → Email delivery: shorten the notification message (maximum 10,000 bytes).'; return null; }
+    if (strlen($body)>10000) { $error=visitor_text('Content → Email delivery: shorten the notification message (maximum 10,000 bytes).'); return null; }
     if ($body!=='') $config['notification_body']=$body;
     if (!valid_notification_template($config['prefix'],$signed,false,$error) ||
         !valid_notification_template($body,$signed,true,$error)) return null;

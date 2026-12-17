@@ -1,16 +1,16 @@
 # Forms4YT (YT Forms)
 
 A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
-**1.0.0-rc.1** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
+**1.0.0-rc.2** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
 Form Builder, editable Contact Form starter, and WordPress mail diagnostic.
-This release candidate adds English/Dutch visitor UI localization and accessibility improvements. Optional Cloudflare Turnstile, local invisible tickets and arithmetic questions remain available. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This release candidate requires live staging acceptance before the stable release.
+This release candidate adds WordPress locale-based English/Dutch visitor, builder and administrative UI localization, plus accessibility improvements. Optional Cloudflare Turnstile, local invisible tickets and arithmetic questions remain available. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This release candidate requires live staging acceptance before the stable release.
 
 - Source: `yt-forms/`
 - Installation, compatibility, security limitations and manual testing:
   [plugin readme](yt-forms/readme.txt)
 - Tests: `tests/`
-- Release checklist: [1.0 release candidate](docs/release-1.0-rc.1.md)
-- Visitor translation catalogue: `yt-forms/languages/` (POT, Dutch PO/MO).
+- Release checklist: [1.0 release candidate](docs/release-1.0-rc.2.md)
+- Translation catalogue: `yt-forms/languages/` (POT, Dutch PO/MO).
 
 Newer versions remain enabled; compatibility is reviewed upon release. The last source-reviewed versions are 5.0.58 and 5.0.59. Test updates on staging.
 
@@ -23,7 +23,7 @@ into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
 stage="$(mktemp -d)"
 cp -R yt-forms "$stage/"
 cp LICENSE "$stage/yt-forms/"
-output="$PWD/YT_Forms_1.0.0-rc.1.zip"
+output="$PWD/YT_Forms_1.0.0-rc.2.zip"
 (cd "$stage" && zip -qr "$output" yt-forms)
 rm -r "$stage"
 ```
@@ -47,7 +47,9 @@ php tests/uploads-test.php
 php tests/spam-test.php
 php tests/turnstile-test.php
 php tests/render-test.php
+php tests/locale-test.php
 node tests/editor-test.cjs
+node tests/editor-locale-test.cjs
 node tests/frontend-test.cjs
 node tests/conditions-frontend-test.cjs
 node tests/uploads-frontend-test.cjs

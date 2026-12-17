@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Forms
  * Description: Custom forms for the YOOtheme Pro 5.0.58 or newer page builder.
- * Version: 1.0.0-rc.1
+ * Version: 1.0.0-rc.2
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * Text Domain: yt-forms
@@ -21,7 +21,7 @@ add_action('admin_init', __NAMESPACE__ . '\\storage_admin_init');
 add_action('ytf_cleanup_submissions', __NAMESPACE__ . '\\cleanup_submissions');
 add_action('admin_post_ytf_delete_submission', __NAMESPACE__ . '\\delete_submission_action');
 
-const VERSION = '1.0.0-rc.1';
+const VERSION = '1.0.0-rc.2';
 const MIN_THEME_VERSION = '5.0.58';
 function load_translations(): void { load_plugin_textdomain('yt-forms',false,dirname(plugin_basename(__FILE__)).'/languages'); }
 add_action('init',__NAMESPACE__.'\\load_translations');
@@ -33,11 +33,15 @@ function supports_theme(): bool {
 function setup(): void {
     if (!supports_theme() || !function_exists('YOOtheme\\app')) return;
     \YOOtheme\app()->load(__DIR__ . '/module.php');
+    if (class_exists('YOOtheme\\Event')) \YOOtheme\Event::on('builder.type',__NAMESPACE__.'\\builder_locale_type');
 }
 add_action('after_setup_theme', __NAMESPACE__ . '\\setup', 1);
 
 function editor_script(): void {
     if (!supports_theme()) return;
+    // JSON_HEX_TAG keeps translated text out of executable markup.
+    printf('<script type="application/json" id="ytf-editor-locale">%s</script>' . "\n",
+        wp_json_encode(editor_locale_messages(),JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT));
     printf('<script src="%s"></script>' . "\n", esc_url(add_query_arg('ver', VERSION, plugins_url('assets/editor.js', __FILE__))));
 }
 add_action('admin_head-yootheme-customizer', __NAMESPACE__ . '\\editor_script', 30);
@@ -50,7 +54,7 @@ add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\frontend_script');
 function notice(): void {
     if (!current_user_can('manage_options')) return;
     if (!supports_theme() || !crypto_available()) {
-        echo '<div class="notice notice-warning"><p>YT Forms requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met.</p></div>';
+        echo '<div class="notice notice-warning"><p>'.esc_html(visitor_text('YT Forms requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met.')).'</p></div>';
     }
 }
 add_action('admin_notices', __NAMESPACE__ . '\\notice');

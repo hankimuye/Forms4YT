@@ -1,0 +1,16 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const script=fs.readFileSync('yt-forms/assets/editor.js','utf8');
+let callback,emitted;
+const locale={ui:{Forms:'Formulieren','Blank Form':'Leeg formulier','Contact Form':'Contactformulier'},content:{Name:'Naam','Email address':'E-mailadres',Subject:'Onderwerp',Message:'Bericht','Website contact form':'Contactformulier website','Send message':'Bericht verzenden'}};
+const window={Vue:{events:{on:(n,fn)=>callback=fn}}},document={readyState:'complete',getElementById:()=>({textContent:JSON.stringify(locale)})};
+vm.runInNewContext(script,{window,document});
+const result=callback({result:[]});assert.equal(result[0].name,'Formulieren');
+assert.equal(callback({result:[{name:'Formulieren'}]}),undefined);
+const component=result[0].component;
+const instance={builder:{types:{ytf_form:{icon:'test.svg'},ytf_field:{}},make:type=>({type,props:{},children:[]})},$emit:(...args)=>{emitted=args;}};
+component.methods.choose.call(instance,'contact');
+assert.deepEqual(Array.from(emitted[1].children,x=>x.props.label),['Naam','E-mailadres','Onderwerp','Bericht']);
+assert.equal(emitted[1].props.button_label,'Bericht verzenden');
+assert.equal(emitted[1].props.mail_subject,'Contactformulier website');
+assert.equal(emitted[1].children[1].props.field_type,'email');
+console.log('PASS translated Forms tab and newly created contact preset, technical field type unchanged');

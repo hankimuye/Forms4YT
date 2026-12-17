@@ -28,7 +28,7 @@ function submission_actions_config(array $props, ?string &$error = null): ?array
     $subject = $confirmation ? text($props['confirmation_subject']??'') : '';
     $body = $confirmation && is_string($props['confirmation_body']??null) ? sanitize_textarea_field($props['confirmation_body']) : '';
     $days = $storage ? (int)($props['retention_days']??30) : 30;
-    $actions = ['confirmation'=>$confirmation,'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
+    $actions = ['confirmation'=>$confirmation,'confirmation_copy'=>$confirmation && !empty($props['confirmation_copy']),'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
         'storage'=>$storage,'days'=>$days,'label'=>text($props['name']??'',text($props['mail_subject']??'','Website form'))];
     if ($confirmation && ($subject==='' || strlen($subject)>400)) { $error='Actions → Confirmation: enter a subject (maximum 400 bytes).'; return null; }
     if ($confirmation && ($body==='' || strlen($body)>10000)) { $error='Actions → Confirmation: enter a message (maximum 10,000 bytes).'; return null; }
@@ -39,6 +39,7 @@ function submission_actions_config(array $props, ?string &$error = null): ?array
 
 function valid_actions($actions): bool {
     return is_array($actions) && is_bool($actions['confirmation']??null) && is_bool($actions['storage']??null)
+        && (!array_key_exists('confirmation_copy',$actions) || (is_bool($actions['confirmation_copy']) && ($actions['confirmation'] || !$actions['confirmation_copy'])))
         && is_string($actions['subject']??null) && strlen($actions['subject'])<=400
         && is_string($actions['body']??null) && strlen($actions['body'])<=10000
         && (!$actions['confirmation'] || ($actions['subject']!=='' && $actions['body']!==''))
@@ -61,7 +62,13 @@ function run_submission_actions(array $config,string $subject,string $body,strin
         $confirmation_status = 'failed';
         if (is_email($reply)) {
             if (limited('confirmation:'.strtolower($reply),2)) $confirmation_status = 'rate';
-            elseif (send_mail($reply,$actions['subject'],$actions['body'],$config['recipient'])) $confirmation_status = 'sent';
+            else {
+                $confirmation_body = $actions['body'];
+                if (!empty($actions['confirmation_copy'])) {
+                    $confirmation_body .= "\n\n--- Copy of your submission ---\n".$body."\n\nIf you did not submit this form, please disregard this email.";
+                }
+                if (send_mail($reply,$actions['subject'],$confirmation_body,$config['recipient'])) $confirmation_status = 'sent';
+            }
         }
     }
     $updated = !$id || update_submission_status($id,$sent?'sent':'failed',$confirmation_status);

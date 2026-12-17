@@ -8,7 +8,7 @@ return [
         'content' => __DIR__ . '/templates/content.php',
     ],
     'defaults' => [
-        'confirmation_enabled' => false, 'confirmation_subject' => 'Thank you for your message',
+        'confirmation_enabled' => false, 'confirmation_copy' => false, 'confirmation_subject' => 'Thank you for your message',
         'confirmation_body' => 'We have received your message and will respond as soon as possible.',
         'redirect_enabled' => false, 'redirect_url' => '', 'storage_enabled' => false, 'retention_days' => '30',
         'recipient' => '', 'mail_subject' => 'Website contact form',
@@ -23,6 +23,7 @@ return [
     ],
     'fields' => [
         'confirmation_enabled' => ['type'=>'checkbox','text'=>'Send a confirmation email to the visitor'],
+        'confirmation_copy' => ['type'=>'checkbox','text'=>'Include a copy of the submission','show'=>'confirmation_enabled','description'=>'Includes every submitted field in the visitor email. Only enable for forms without confidential or sensitive fields. The visitor email address is not verified.'],
         'confirmation_subject' => ['label'=>'Confirmation subject','show'=>'confirmation_enabled'],
         'confirmation_body' => ['label'=>'Confirmation message','type'=>'textarea','show'=>'confirmation_enabled','description'=>'Plain text only. Sent to the first completed email field. A required email field is needed.'],
         'redirect_enabled' => ['type'=>'checkbox','text'=>'Redirect after successful submission'],
@@ -64,7 +65,7 @@ return [
         ]],
         ['title' => 'Settings', 'fields' => ['layout', 'form_size', 'message_rows', 'button_style', 'button_fullwidth', 'margin_top', 'margin_bottom', 'maxwidth', 'maxwidth_breakpoint', 'block_align', 'block_align_breakpoint', 'block_align_fallback', 'visibility']],
         ['title' => 'Actions', 'fields' => [
-            ['label'=>'Confirmation email','type'=>'group','divider'=>true,'fields'=>['confirmation_enabled','confirmation_subject','confirmation_body']],
+            ['label'=>'Confirmation email','type'=>'group','divider'=>true,'fields'=>['confirmation_enabled','confirmation_subject','confirmation_body','confirmation_copy']],
             ['label'=>'Redirect','type'=>'group','divider'=>true,'fields'=>['redirect_enabled','redirect_url']],
             ['label'=>'Submission storage','type'=>'group','fields'=>['storage_enabled','retention_days']],
         ]],

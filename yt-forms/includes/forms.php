@@ -194,7 +194,14 @@ function submit_form(): void {
     if (!empty($config['notification_templates'])) {
         $subject=notification_subject(expand_notification($subject,$config['fields'],$data['values'],$data['body']));
         if ($subject==='') $subject='Website form submission';
-        if (!empty($config['notification_body'])) $mail_body=expand_notification($config['notification_body'],$config['fields'],$data['values'],$data['body']);
+        if (!empty($config['notification_body'])) {
+            $mail_body=expand_notification($config['notification_body'],$config['fields'],$data['values'],$data['body']);
+            // Custom text must not accidentally omit any of the original submission.
+            // If the administrator already inserted all_fields, do not add it again.
+            if (strpos($config['notification_body'],'{{all_fields}}')===false) {
+                $mail_body .= "\n\n--- Original submission ---\n".$data['body'];
+            }
+        }
     }
     finish_submission($config,$subject,$data['body'],$data['reply'],$mail_body);
 }

@@ -1,10 +1,12 @@
 === YT Forms ===
-Version: 0.5.0-beta.1
+Version: 0.5.1-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-Version 0.5.0-beta.1 adds administrator-only CSV export, dynamic notification
+Version 0.5.1-beta.1 preserves the complete original submission in all owner
+notifications and optionally includes it in visitor confirmations.
+Version 0.5.0-beta.1 added administrator-only CSV export, dynamic notification
 subjects and messages, and specific preview validation messages.
 Version 0.4.0-beta.1 added optional confirmation emails, same-site redirects and
 submission storage with retention and an administrator-only inbox.
@@ -106,7 +108,14 @@ is available once in the message (not in subjects). A blank notification
 message sends all fields, as before. Templates support up to 20 placeholders.
 Submitted values are substituted once and cannot set recipients or headers.
 The original full submission is saved independently of the notification text.
-Visitor confirmation emails remain fixed text to limit abuse.
+The original full submission is automatically appended to customized owner
+notifications unless {{all_fields}} is already in the template. In Actions >
+Confirmation email, enable Include a copy of the submission to append all
+submitted fields to the visitor confirmation. Disabled by default; only use
+on forms that do not collect confidential or sensitive information, as the
+visitor-provided email address is not verified. The subject and introductory
+confirmation text remain administrator-configured plain text, and existing
+rate limits continue to apply.
 In Tools > YT Forms Submissions select Export all saved submissions (CSV).
 The export contains non-expired records, one per row, with the original
 submission in one multiline column (including historic records). Formula-like

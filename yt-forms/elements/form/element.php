@@ -17,7 +17,7 @@ $base['fields']['fields'] = [
 $base['fields']['mail_subject']['label'] = 'Email subject';
 $base['fields']['mail_subject']['description'] = 'Include field values using exact labels, e.g. {{First name}}.';
 $base['defaults']['notification_body'] = '';
-$base['fields']['notification_body'] = ['label'=>'Notification message','type'=>'textarea','description'=>'Leave blank for the complete submission. Use {{Field label}} (exact, unique label) or {{all_fields}} for all submitted fields. Plain text, sent only to the configured recipient.'];
+$base['fields']['notification_body'] = ['label'=>'Notification message','type'=>'textarea','description'=>'Optional introduction or custom message. Use {{Field label}} (exact, unique label) or {{all_fields}} to position the full submission. Otherwise the full submission is appended automatically. Plain text, sent only to the configured recipient.'];
 $base['fieldset']['default']['fields'][0]['fields'] = [
     'fields',
     ['label'=>'Email delivery','type'=>'group','divider'=>true,'fields'=>['recipient','mail_subject','notification_body']],

@@ -4,7 +4,7 @@ return [
     'icon'=>'${url:images/icon.svg}', 'iconSmall'=>'${url:images/iconSmall.svg}',
     'element'=>false,
     'templates'=>['render'=>__DIR__.'/templates/empty.php','content'=>__DIR__.'/templates/empty.php'],
-    'defaults'=>['label'=>'New field','field_type'=>'text','placeholder'=>'','help'=>'','required'=>false,'options'=>"Option 1\nOption 2",'field_width'=>'1-1','rows'=>'6','choice_layout'=>'stacked','static_text'=>'','heading_level'=>'h3'],
+    'defaults'=>['label'=>'New field','field_type'=>'text','placeholder'=>'','help'=>'','required'=>false,'options'=>"Option 1\nOption 2",'field_width'=>'1-1','rows'=>'6','choice_layout'=>'stacked','static_text'=>'','heading_level'=>'h3','condition_enabled'=>false,'condition_field'=>'','condition_operator'=>'matches','condition_value'=>''],
     'fields'=>[
         'label'=>['label'=>'Label'],
         'field_type'=>['label'=>'Field type','type'=>'select','options'=>[
@@ -20,7 +20,11 @@ return [
         'heading_level'=>['label'=>'Heading level','type'=>'select','options'=>['H2'=>'h2','H3'=>'h3','H4'=>'h4'],'show'=>"field_type=='heading'"],
         'static_text'=>['label'=>'Description text','type'=>'textarea','show'=>"field_type=='description'"],
         'rows'=>['label'=>'Rows','type'=>'select','options'=>['4'=>'4','6'=>'6','8'=>'8','10'=>'10'],'show'=>"field_type=='textarea'"],
+        'condition_enabled'=>['type'=>'checkbox','text'=>'Show only when a condition is met'],
+        'condition_field'=>['label'=>'Controlling field label','show'=>'condition_enabled','description'=>'Exact, unique label of an earlier dropdown, radio, checkbox or checkbox group.'],
+        'condition_operator'=>['label'=>'Condition','type'=>'select','options'=>['Matches / contains'=>'matches','Does not match / contain'=>'not_matches'],'show'=>'condition_enabled'],
+        'condition_value'=>['label'=>'Choice / value','show'=>'condition_enabled','description'=>'Exact choice text, or Yes / No for a single checkbox. An unanswered or hidden controlling field never matches.'],
         'field_width'=>['label'=>'Width on tablet and desktop','type'=>'select','options'=>['Full width'=>'1-1','Half width'=>'1-2','One third'=>'1-3','Two thirds'=>'2-3','One quarter'=>'1-4','Three quarters'=>'3-4']],
     ],
-    'fieldset'=>['default'=>['fields'=>['label','field_type','placeholder','help','required','options','choice_layout','heading_level','static_text','rows','field_width']]],
+    'fieldset'=>['default'=>['fields'=>['label','field_type','placeholder','help','required','options','choice_layout','heading_level','static_text','rows','field_width',['label'=>'Conditional visibility','type'=>'group','fields'=>['condition_enabled','condition_field','condition_operator','condition_value']]]]],
 ];

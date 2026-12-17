@@ -3,6 +3,7 @@ namespace YTForms;
 if (!defined('ABSPATH')) exit;
 
 require_once __DIR__.'/notification.php';
+require_once __DIR__.'/conditions.php';
 
 const FIELD_TYPES = ['text','email','tel','number','textarea','select','radio','checkbox','checkbox_group','date','time','url'];
 const DISPLAY_TYPES = ['heading','description'];
@@ -12,8 +13,8 @@ const MAX_DISPLAY_ITEMS = 10;
 const MAX_CHOICES = 12;
 
 /** Build a bounded schema from the actual YOOtheme field children. */
-function field_schema(array $children): ?array {
-    $fields = []; $input_count=0; $display_count=0;
+function field_schema(array $children,?string &$error=null): ?array {
+    $fields = []; $rules=[]; $input_count=0; $display_count=0;
     foreach ($children as $child) {
         if (!is_object($child) || ($child->type ?? '') !== 'ytf_field') return null;
         $props = (array) ($child->props ?? []);
@@ -50,7 +51,34 @@ function field_schema(array $children): ?array {
             'width'=>in_array($width,['1-1','1-2','1-3','2-3','1-4','3-4'],true)?$width:'1-1',
             'rows'=>in_array($rows,['4','6','8','10'],true)?(int)$rows:6,
         ];
+        if (!empty($props['condition_enabled'])) {
+            $rules[count($fields)-1]=[
+                'label'=>text($props['condition_field']??''),
+                'operator'=>$props['condition_operator']??'matches',
+                'value'=>text($props['condition_value']??''),
+            ];
+        }
     }
+    // Resolve human-readable labels to field IDs; labels must be unique, and
+    // sources must be earlier input fields, so cyclic dependencies are impossible.
+    $labels = array_count_values(array_column(input_fields($fields),'label'));
+    $sources=[]; $ids=[];
+    foreach ($fields as $index=>&$field) {
+        if (isset($rules[$index])) {
+            $raw=$rules[$index];
+            $rule=['source'=>$ids[$raw['label']]??'','operator'=>$raw['operator'],'value'=>$raw['value']];
+            if (($labels[$raw['label']]??0)!==1 || !condition_valid($rule,$sources)) {
+                $error='Conditional visibility for “'.$field['label'].'”: use an earlier dropdown, radio, checkbox or checkbox group with a unique label and a valid choice (Yes/No for checkbox).';
+                return null;
+            }
+            $field['condition']=$rule;
+        }
+        if (in_array($field['type'],FIELD_TYPES,true)) {
+            $sources[$field['id']]=$field;
+            $ids[$field['label']]=$field['id'];
+        }
+    }
+    unset($field);
     return $fields;
 }
 function input_fields(array $fields): array {
@@ -62,10 +90,10 @@ function form_config(array $props,array $fields,?string &$error=null): ?array {
     if (!$base || !$fields || count($fields)>MAX_FIELDS) return null;
     // Keep only submission-related configuration in the encrypted token.
     $signed = [];
-    foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options']));
+    foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options','condition']));
     $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed,'actions'=>$base['actions'],'notification_templates'=>true];
     if (!empty($config['actions']['confirmation']) && !has_required_email($signed)) {
-        $error='Actions → Confirmation: add an Email field and mark it Required.';
+        $error='Actions → Confirmation: add an unconditional Email field and mark it Required.';
         return null;
     }
     $raw = $props['notification_body']??'';
@@ -78,12 +106,15 @@ function form_config(array $props,array $fields,?string &$error=null): ?array {
 }
 function valid_form_token(array $config): bool {
     if (($config['kind'] ?? '') !== 'form' || !isset($config['fields']) || !is_array($config['fields']) || !$config['fields'] || count($config['fields'])>MAX_FIELDS) return false;
+    $sources=[];
     foreach (array_values($config['fields']) as $index=>$field) {
         if (!is_array($field) || ($field['id']??'')!=='f'.($index+1) || !in_array($field['type']??'',FIELD_TYPES,true)
             || !is_string($field['label']??null) || strlen($field['label'])>160 || !is_bool($field['required']??null)
             || !is_array($field['options']??null) || count($field['options'])>MAX_CHOICES) return false;
         foreach ($field['options'] as $option) if (!is_string($option) || $option==='' || strlen($option)>120) return false;
         if (in_array($field['type'],CHOICE_TYPES,true) && (!$field['options'] || count(array_unique($field['options']))!==count($field['options']))) return false;
+        if (array_key_exists('condition',$field) && !condition_valid($field['condition'],$sources)) return false;
+        $sources[$field['id']]=$field;
     }
     if (!empty($config['actions']['confirmation']) && !has_required_email($config['fields'])) return false;
     $template=$config['notification_body']??'';
@@ -103,10 +134,14 @@ function validate_form(array $config,array $posted): ?array {
     if (!valid_form_token($config)) return null;
     $allowed = array_column($config['fields'],'id');
     if (array_diff(array_keys($posted),$allowed)) return null;
-    $body = []; $reply = ''; $values=[];
+    $body = []; $reply = ''; $values=[]; $answers=[];
     foreach ($config['fields'] as $f) {
         $type=$f['type'];
         $present=array_key_exists($f['id'],$posted);
+        if (isset($f['condition']) && !condition_matches($f['condition'],$answers)) {
+            if ($present) return null; // Reject forged or stale hidden-field submissions.
+            continue;
+        }
         if ($type==='checkbox_group') {
             $selected=$present?$posted[$f['id']]:[];
             if (!is_array($selected) || count($selected)>MAX_CHOICES || !list_values($selected) || ($f['required'] && !$selected)) return null;
@@ -116,7 +151,8 @@ function validate_form(array $config,array $posted): ?array {
                 $seen[]=$choice;
             }
             // Use the configured option order, not caller-supplied ordering.
-            $value=implode("\n",array_intersect($f['options'],$seen));
+            $answers[$f['id']]=array_values(array_intersect($f['options'],$seen));
+            $value=implode("\n",$answers[$f['id']]);
             $values[$f['id']]=$value;
             $body[]=$f['label'].":\n".$value;
             continue;
@@ -158,6 +194,7 @@ function validate_form(array $config,array $posted): ?array {
                     break;
             }
         }
+        if (in_array($type,CONDITION_TYPES,true)) $answers[$f['id']]=$value===''?[]:[$value];
         $values[$f['id']]=$value;
         $body[]=$f['label'].":\n".$value;
     }

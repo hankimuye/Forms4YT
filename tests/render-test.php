@@ -85,4 +85,20 @@ namespace {
     $GLOBALS['preview']=true;
     $layoutPreview=$view->render($props,[$extra[0]]);
     check(strpos($layoutPreview,'Section</h2>')!==false && strpos($layoutPreview,'data-ytf-contact="disabled"')!==false,'display-only preview visible but cannot send');
+    $conditional=[
+      $child('select','Customer',['options'=>"Private\nBusiness",'required'=>true]),
+      $child('text','Company',['required'=>true,'condition_enabled'=>true,'condition_field'=>'Customer','condition_value'=>'Business']),
+      $child('checkbox','Opt in'),
+      $child('description','Instructions',['static_text'=>'Extra information','condition_enabled'=>true,'condition_field'=>'Opt in','condition_value'=>'No']),
+    ];
+    $GLOBALS['preview']=false;
+    $rendered=$view->render($props,$conditional);
+    check(preg_match('/data-ytf-field="f2"[^>]* hidden[^>]*data-ytf-source="f1"[^>]*data-ytf-choice="Business"/s',$rendered)===1,'conditional initial hidden markup');
+    check(preg_match('/data-ytf-field="s1"[^>]*data-ytf-source="f3"/s',$rendered)===1 && !preg_match('/data-ytf-field="s1"[^>]* hidden/s',$rendered),'unchecked source initial visible description');
+    $GLOBALS['preview']=true;
+    $rendered=$view->render($props,$conditional);
+    check(!preg_match('/data-ytf-field="f2"[^>]* hidden/s',$rendered) && strpos($rendered,'Conditional field (always visible in editor)')!==false,'editor shows conditional fields');
+    $conditional[1]->props['condition_field']='Unknown';
+    check(strpos($view->render($props,$conditional),'Conditional visibility for')!==false,'preview identifies invalid rule');
+
 }

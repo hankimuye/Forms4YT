@@ -3,7 +3,7 @@ namespace YTForms;
 if (!defined('ABSPATH')) exit;
 
 function has_required_email(array $fields): bool {
-    foreach ($fields as $field) if ($field['type']==='email' && $field['required']) return true;
+    foreach ($fields as $field) if ($field['type']==='email' && $field['required'] && !isset($field['condition'])) return true;
     return false;
 }
 function valid_notification_template(string $template,array $fields,bool $body,?string &$error=null): bool {

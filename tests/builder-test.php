@@ -21,5 +21,5 @@ foreach ($form->fieldset['default']['fields'] as $tab) {
    foreach (is_array($item)?$item['fields']:[$item] as $name) if (!array_key_exists($name,$form->fields)) throw new Exception('Missing form field '.$name);
  }
 }
-foreach ($field->fieldset['default']['fields'] as $name) if (!array_key_exists($name,$field->fields)) throw new Exception('Missing field property '.$name);
+foreach ($field->fieldset['default']['fields'] as $item) foreach (is_array($item)?$item['fields']:[$item] as $name) if (!array_key_exists($name,$field->fields)) throw new Exception('Missing field property '.$name);
 echo "PASS native container and field definition, content-items references\n";

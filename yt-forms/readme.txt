@@ -1,10 +1,12 @@
 === YT Forms ===
-Version: 0.5.1-beta.1
+Version: 0.6.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-Version 0.5.1-beta.1 preserves the complete original submission in all owner
+Version 0.6.0-beta.1 adds conditional visibility for input fields, headings
+and descriptions, enforced on both frontend and server.
+Version 0.5.1-beta.1 preserved the complete original submission in all owner
 notifications and optionally includes it in visitor confirmations.
 Version 0.5.0-beta.1 added administrator-only CSV export, dynamic notification
 subjects and messages, and specific preview validation messages.
@@ -39,7 +41,7 @@ INSTALL AND TEST ON A STAGING SITE
 5. In Content, click Add Field, configure it, and drag it to reorder.
    Set recipient (one address; blank uses WordPress admin email), email subject,
    button label, messages and appearance. Existing contact forms can be tested too.
-6. In Actions, optionally enable confirmation (requires a required email field),
+6. In Actions, optionally enable confirmation (requires an unconditional required email field),
    redirect to a page on the same origin, or save submissions with a retention
    period of 7, 30, 90 or 365 days (default 30). All are disabled by default.
    Test each option independently and together. View and delete saved messages
@@ -82,7 +84,7 @@ Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
-(which also invalidates existing sessions). No attachments, CAPTCHA, conditional logic, multipage forms yet.
+(which also invalidates existing sessions). No attachments, CAPTCHA, or multipage forms yet.
 Previously issued tokens can continue using old action settings for up to 7 days;
 clear page caches promptly when changing settings.
 JavaScript is required for asynchronous submission; no sending in preview.
@@ -123,3 +125,23 @@ cells are prefixed with an apostrophe to reduce spreadsheet formula injection
 risk. Import columns as text and do not enable external content or formulas.
 Downloads are not covered by database retention: handle them securely.
 Redirect validation checks syntax and origin, not whether the page exists.
+
+CONDITIONAL VISIBILITY
+In any Form Builder field, open Conditional visibility and enable Show only
+when a condition is met. Enter the exact label of an earlier dropdown, radio,
+checkbox or checkbox group. The source must have a unique input label.
+Select Matches / contains or Does not match / contain and enter the exact
+choice text (Yes or No for a single checkbox). For dropdowns/radio/groups an
+unanswered source never satisfies either operator. A hidden source never
+satisfies a rule. Earlier conditional sources may themselves depend on earlier
+choices; forward dependencies, cycles and invalid values disable the form
+with a specific editor warning. Change the rule when source labels or choices
+change. One rule per field or layout item is supported in this release.
+The editor shows all fields to simplify editing; test rules on the published
+page. Hidden controls are disabled and their values are excluded from submission,
+validation, storage and email, including template placeholders (empty when
+hidden). Values are retained locally while toggling visibility until reset.
+The server rejects forged hidden-field data. Confirmation still requires at
+least one unconditional required Email field so a valid recipient is always
+available. Conditional visibility is not an authorization or confidentiality
+mechanism: all form labels and choices are part of the public page.

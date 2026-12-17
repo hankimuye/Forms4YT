@@ -1,21 +1,48 @@
 (function () {
     'use strict';
+    function syncConditions(form) {
+        const answers = new Map();
+        for (const field of form.querySelectorAll('[data-ytf-field]')) {
+            const {ytfField:id, ytfType:type, ytfSource:source, ytfOperator:operator, ytfChoice:choice} = field.dataset;
+            const sourceValues = answers.get(source) || [];
+            const matches = sourceValues.includes(choice);
+            const visible = !source || (sourceValues.length > 0 && (operator === 'matches' ? matches : !matches));
+            field.hidden = !visible;
+            field.classList.toggle('uk-hidden', !visible);
+            const controls = Array.from(field.querySelectorAll('input, select, textarea'));
+            for (const control of controls) control.disabled = !visible;
+            if (!visible) continue;
+            if (type === 'checkbox') answers.set(id, [controls[0] && controls[0].checked ? 'Yes' : 'No']);
+            else if (type === 'radio' || type === 'checkbox_group') answers.set(id, controls.filter(c => c.checked).map(c => c.value));
+            else if (type === 'select') answers.set(id, controls[0] && controls[0].value !== '' ? [controls[0].value] : []);
+        }
+    }
     function enableForms() {
-        document.querySelectorAll('[data-ytf-contact="live"] button[type="submit"]').forEach(button => {button.disabled = false;});
+        document.querySelectorAll('[data-ytf-contact="live"]').forEach(form => {
+            syncConditions(form);
+            const button = form.querySelector('button[type="submit"]');
+            if (button) button.disabled = false;
+        });
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enableForms, {once:true});
     else enableForms();
+    document.addEventListener('change', function (event) {
+        const form = event.target.closest('form[data-ytf-contact="live"]');
+        if (form) syncConditions(form);
+    });
     document.addEventListener('submit', async function (event) {
         const form = event.target;
         if (!(form instanceof HTMLFormElement) || !form.matches('[data-ytf-contact]')) return;
         event.preventDefault();
         if (form.dataset.ytfContact !== 'live' || form.dataset.busy === '1') return;
+        syncConditions(form);
         const button = form.querySelector('button[type="submit"]');
         const status = form.querySelector('.ytf-status');
         if (!button || !status) return;
         // A checkbox group is required as a whole; requiring each checkbox
         // individually would force the visitor to select every choice.
         for (const group of form.querySelectorAll('[data-ytf-required-group]')) {
+            if (group.closest('[data-ytf-field][hidden]')) continue;
             if (!group.querySelector('input[type="checkbox"]:checked')) {
                 status.className = 'uk-margin-small-top ytf-status uk-text-danger';
                 const legend = group.querySelector('legend');
@@ -39,6 +66,7 @@
             try { result = await response.json(); } catch (_) { result = null; }
             if (response.ok && result && result.success === true) {
                 form.reset();
+                syncConditions(form);
                 const data = result.data || {};
                 if (data.code === 'partial') {
                     status.classList.add('uk-text-warning');

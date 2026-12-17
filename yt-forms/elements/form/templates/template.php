@@ -1,9 +1,9 @@
 <?php
-use function YTForms\{text, field_schema, form_config, make_token, input_fields};
+use function YTForms\{text, field_schema, form_config, make_token, input_fields, condition_matches};
 $preview = (bool) \YOOtheme\app(\YOOtheme\Config::class)->get('app.isCustomizer', false);
-$fields = field_schema((array) ($children ?? []));
-$has_inputs = $fields && input_fields($fields);
 $error = null;
+$fields = field_schema((array) ($children ?? []),$error);
+$has_inputs = $fields && input_fields($fields);
 $config = $has_inputs ? form_config($props,$fields,$error) : null;
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
@@ -14,7 +14,7 @@ $el = $this->el('div',['class'=>['el-element']]);
 ?>
 <?= $el($props, $attrs) ?>
 <?php if (!$fields || (!$preview && !$has_inputs)) : ?>
-    <?php if ($preview) : ?><p class="uk-text-meta"><?= $fields===null?'Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field).':'Add fields in the Content tab to build your form.' ?></p>
+    <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($fields===null?($error??'Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field).'):'Add fields in the Content tab to build your form.') ?></p>
     <?php else : ?><p>This form is unavailable.</p><?php endif; ?>
 <?php else : ?>
 <form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php','relative')) ?>"
@@ -22,14 +22,19 @@ $el = $this->el('div',['class'=>['el-element']]);
     data-success="<?= esc_attr(text($props['success_message']??'','Thank you. Your message has been sent.')) ?>"
     data-error="<?= esc_attr(text($props['error_message']??'','Your message could not be sent. Please try again later.')) ?>">
     <div class="<?= esc_attr(trim($gap.' uk-child-width-1-1')) ?>" uk-grid>
-    <?php foreach ($fields as $f) :
+    <?php $initialAnswers=[]; foreach ($fields as $f) :
         $fid=$id.'-'.$f['id']; $name='ytf_fields['.$f['id'].']';
         $required=$f['required']?' required':''; $star=$f['required']?' *':'';
         $description=$f['help']!==''?' aria-describedby="'.esc_attr($fid.'-help').'"':'';
         $width='uk-width-'.$f['width'].'@s';
         $label=esc_html($f['label']).$star;
+        $condition=$f['condition']??null;
+        $initialVisible=!$condition || condition_matches($condition,$initialAnswers);
+        if ($initialVisible && $f['type']==='checkbox') $initialAnswers[$f['id']]=['No'];
+        $hidden=!$preview && !$initialVisible;
     ?>
-        <div class="<?= esc_attr($width) ?>">
+        <div class="<?= esc_attr($width.($hidden?' uk-hidden':'')) ?>" data-ytf-field="<?= esc_attr($f['id']) ?>" data-ytf-type="<?= esc_attr($f['type']) ?>"<?= $hidden?' hidden':'' ?>
+            <?php if ($condition): ?> data-ytf-source="<?= esc_attr($condition['source']) ?>" data-ytf-operator="<?= esc_attr($condition['operator']) ?>" data-ytf-choice="<?= esc_attr($condition['value']) ?>"<?php endif; ?>>
             <?php if ($f['type']==='heading'): ?>
                 <<?= $f['heading_level'] ?> class="uk-margin-remove"><?= esc_html($f['label']) ?></<?= $f['heading_level'] ?>>
             <?php elseif ($f['type']==='description'): ?>
@@ -61,6 +66,7 @@ $el = $this->el('div',['class'=>['el-element']]);
                         <?= $f['type']==='number'?'step="any"':($f['type']==='time'?'step="60"':'') ?> placeholder="<?= esc_attr($f['placeholder']) ?>"<?= $required.$description ?>>
                 <?php endif; ?>
             <?php endif; ?>
+            <?php if ($preview && $condition): ?><div class="uk-text-meta uk-margin-small-top">Conditional field (always visible in editor)</div><?php endif; ?>
             <?php if (!in_array($f['type'],['heading','description'],true) && $f['help']!==''): ?><div id="<?= esc_attr($fid.'-help') ?>" class="uk-text-meta uk-margin-small-top"><?= esc_html($f['help']) ?></div><?php endif; ?>
         </div>
     <?php endforeach; ?>

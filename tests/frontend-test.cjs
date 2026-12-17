@@ -8,11 +8,11 @@ class Form{
  getAttribute(name){return name==='action'?'/wp-admin/admin-ajax.php':null;}
  matches(){return true;}
  querySelector(q){return q.startsWith('button')?button:status}
- querySelectorAll(q){return groups;}
+ querySelectorAll(q){return q==='[data-ytf-required-group]'?groups:[];}
  reset(){reset++}
 }
 const form=new Form();
-const document={readyState:'complete',querySelectorAll:()=>[button],addEventListener:(event,fn)=>{if(event==='submit')submit=fn;}};
+const document={readyState:'complete',querySelectorAll:()=>[form],addEventListener:(event,fn)=>{if(event==='submit')submit=fn;}};
 let navigated=[];
 const window={location:{href:"https://example.com/form",origin:"https://example.com",assign:url=>navigated.push(url)}};
 const context={window,URL,document,HTMLFormElement:Form,FormData:class{constructor(){return formEntries}},URLSearchParams,console:{warn(){}},fetch:async(endpoint,opts)=>{calls++;url=endpoint;options=opts;if(response instanceof Error)throw response;return response;}};
@@ -25,9 +25,9 @@ vm.runInNewContext(script,context);
  await send({ok:false,status:403,json:async()=>{throw Error('HTML')}});assert.match(status.textContent,/http_403/);
  await send(new Error('network'));assert.match(status.textContent,/network/);
  await send({ok:false,status:400,json:async()=>({success:false,data:{code:'invalid'}})});assert.match(status.textContent,/check the required fields/);
- groups=[{querySelector(q){return q.endsWith(':checked')?null:q==='legend'?{textContent:'Interests *'}:{focus(){focused=true;}}}}];
+ groups=[{closest(){return null;},querySelector(q){return q.endsWith(':checked')?null:q==='legend'?{textContent:'Interests *'}:{focus(){focused=true;}}}}];
  await send({});assert.equal(calls,5);assert.equal(focused,true);assert.match(status.textContent,/Select at least one option: Interests/);
- groups=[{querySelector(){return {checked:true}}}];
+ groups=[{closest(){return null;},querySelector(){return {checked:true}}}];
  formEntries=[['action','ytf_form'],['ytf_fields[f2][]','Music'],['ytf_fields[f2][]','Art']];
  await send({ok:true,status:200,json:async()=>({success:true})});assert.equal(calls,6);assert.deepEqual(options.body.getAll('ytf_fields[f2][]'),['Music','Art']);
  await send({ok:true,status:200,json:async()=>({success:true,data:{code:'sent',redirect:'/thanks/'}})});assert.deepEqual(navigated,['https://example.com/thanks/']);

@@ -50,8 +50,8 @@ function turnstile_markup(array $config,string $token,bool $preview): void {
     }
     $keys=turnstile_keys();
     if (!$keys || $token==='') return;
-    printf('<div class="uk-margin" data-ytf-turnstile="%s" data-ytf-cdata="%s"></div><p class="uk-text-meta" data-ytf-turnstile-status role="status" aria-live="polite">Loading spam protection…</p>',
-        esc_attr($keys['site']),esc_attr(turnstile_binding($token)));
+    printf('<div class="uk-margin" data-ytf-turnstile="%s" data-ytf-cdata="%s"></div><p class="uk-text-meta" data-ytf-turnstile-status role="status" aria-live="polite">%s</p>',
+        esc_attr($keys['site']),esc_attr(turnstile_binding($token)),esc_html(visitor_text('Loading spam protection…')));
 }
 function turnstile_settings_fields(): void {
     $keys=turnstile_keys();

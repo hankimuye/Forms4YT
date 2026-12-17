@@ -17,19 +17,24 @@ $el = $this->el('div',['class'=>['el-element']]);
 <?= $el($props, $attrs) ?>
 <?php if (!$fields || (!$preview && !$has_inputs)) : ?>
     <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($fields===null?($error??'Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field).'):'Add fields in the Content tab to build your form.') ?></p>
-    <?php else : ?><p>This form is unavailable.</p><?php endif; ?>
+    <?php else : ?><p><?= esc_html(\YTForms\visitor_text('This form is unavailable.')) ?></p><?php endif; ?>
 <?php else : ?>
 <form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php','relative')) ?>"
     <?= $has_uploads?'enctype="multipart/form-data" data-ytf-uploads="1"':'' ?>
+    data-ytf-messages="<?= \YTForms\visitor_messages_attribute() ?>"
     data-ytf-spam="<?= esc_attr($config['actions']['spam_mode']??'standard') ?>"
     data-ytf-contact="<?= $token!==''?'live':'disabled' ?>"
-    data-success="<?= esc_attr(text($props['success_message']??'','Thank you. Your message has been sent.')) ?>"
-    data-error="<?= esc_attr(text($props['error_message']??'','Your message could not be sent. Please try again later.')) ?>">
+    data-success="<?= esc_attr(text($props['success_message']??'',\YTForms\visitor_text('Thank you. Your message has been sent.'))) ?>"
+    data-error="<?= esc_attr(text($props['error_message']??'',\YTForms\visitor_text('Your message could not be sent. Please try again later.'))) ?>">
+    <?php if (in_array(true,array_column($fields,'required'),true) || (($config['actions']['spam_mode']??'standard')==='question')): ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('Fields marked * are required.')) ?></p><?php endif; ?>
     <div class="<?= esc_attr(trim($gap.' uk-child-width-1-1')) ?>" uk-grid>
     <?php $initialAnswers=[]; foreach ($fields as $f) :
         $fid=$id.'-'.$f['id']; $name='ytf_fields['.$f['id'].']';
         $required=$f['required']?' required':''; $star=$f['required']?' *':'';
-        $description=$f['help']!==''?' aria-describedby="'.esc_attr($fid.'-help').'"':'';
+        $described=[]; if ($f['help']!=='') $described[]=$fid.'-help';
+        if ($f['type']==='file') $described[]=$fid.'-limits';
+        if ($f['type']==='checkbox_group' && $f['required']) $described[]=$fid.'-required';
+        $description=$described?' aria-describedby="'.esc_attr(implode(' ',$described)).'"':'';
         $width='uk-width-'.$f['width'].'@s';
         $label=esc_html($f['label']).$star;
         $condition=$f['condition']??null;
@@ -47,6 +52,7 @@ $el = $this->el('div',['class'=>['el-element']]);
                 <?php $group=$f['type']==='checkbox_group'; $inline=$f['choice_layout']==='inline'; ?>
                 <fieldset class="uk-fieldset"<?= $description ?><?= $group && $f['required']?' data-ytf-required-group="1"':'' ?>>
                     <legend class="uk-form-label"><?= $label ?></legend>
+                    <?php if ($group && $f['required']): ?><p id="<?= esc_attr($fid.'-required') ?>" class="uk-text-meta uk-margin-remove"><?= esc_html(\YTForms\visitor_text('Select at least one option.')) ?></p><?php endif; ?>
                     <?php if ($inline): ?><div class="uk-flex uk-flex-wrap"><?php endif; ?>
                     <?php foreach ($f['options'] as $i=>$option): ?>
                         <div class="<?= $inline?'uk-margin-small-top uk-margin-right':'uk-margin-small-top' ?>"><label><input class="<?= $group?'uk-checkbox':'uk-radio' ?>" type="<?= $group?'checkbox':'radio' ?>" name="<?= esc_attr($name.($group?'[]':'')) ?>" value="<?= esc_attr($option) ?>"<?= $group?'':$required ?>> <?= esc_html($option) ?></label></div>
@@ -62,10 +68,10 @@ $el = $this->el('div',['class'=>['el-element']]);
                 <?php elseif ($f['type']==='file'): ?>
                     <?php $extensions=array_keys(\YTForms\UPLOAD_PROFILES[$f['upload_profile']]); $accept='.'.implode(',.',$extensions); ?>
                     <input type="file" id="<?= esc_attr($fid) ?>" name="<?= esc_attr('ytf_files['.$f['id'].']') ?>" class="uk-input" accept="<?= esc_attr($accept) ?>" data-ytf-max-bytes="<?= $f['upload_mb']*1024*1024 ?>"<?= $required.$description ?>>
-                    <div class="uk-text-meta uk-margin-small-top"><?= esc_html(strtoupper(implode(', ',$extensions)).' · Max '.$f['upload_mb'].' MB') ?></div>
+                    <div id="<?= esc_attr($fid.'-limits') ?>" class="uk-text-meta uk-margin-small-top"><?= esc_html(strtoupper(implode(', ',$extensions)).' · '.sprintf(\YTForms\visitor_text('Max %d MB'),$f['upload_mb'])) ?></div>
                 <?php elseif ($f['type']==='select'): ?>
                     <select id="<?= esc_attr($fid) ?>" name="<?= esc_attr($name) ?>" class="<?= esc_attr('el-input uk-select'.$size) ?>"<?= $required.$description ?>>
-                        <option value=""><?= esc_html($f['placeholder']!==''?$f['placeholder']:'Select an option') ?></option>
+                        <option value=""><?= esc_html($f['placeholder']!==''?$f['placeholder']:\YTForms\visitor_text('Select an option')) ?></option>
                         <?php foreach ($f['options'] as $option): ?><option value="<?= esc_attr($option) ?>"><?= esc_html($option) ?></option><?php endforeach; ?>
                     </select>
                 <?php else: ?>
@@ -81,23 +87,23 @@ $el = $this->el('div',['class'=>['el-element']]);
     </div>
     <?php if (($config['actions']['spam_mode']??'standard')==='question'): ?>
     <div class="uk-margin">
-        <label class="uk-form-label" data-ytf-question aria-live="polite" for="<?= esc_attr($id.'-security') ?>">Security question — <?= $preview?'available on the published page':'focus the form to load' ?></label>
+        <label class="uk-form-label" for="<?= esc_attr($id.'-security') ?>"><span data-ytf-question aria-live="polite"><?= esc_html(\YTForms\visitor_text($preview?'Security question — available on the published page':'Security question — focus the form to load')) ?></span> *</label>
         <input id="<?= esc_attr($id.'-security') ?>" class="uk-input uk-form-width-small" name="ytf_answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
     </div>
     <?php endif; ?>
     <?php if ($config) \YTForms\turnstile_markup($config,$token,$preview); ?>
     <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
-        <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <label><?= esc_html(\YTForms\visitor_text('Leave this field empty')) ?> <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     </div>
     <input type="hidden" name="action" value="ytf_form">
     <input type="hidden" name="token" value="<?= esc_attr($token) ?>">
     <div class="uk-margin">
-        <button class="<?= esc_attr('el-button uk-button uk-button-'.$style.(!empty($props['button_fullwidth'])?' uk-width-1-1':'')) ?>" type="submit" disabled><?= esc_html(text($props['button_label']??'','Send message')) ?></button>
+        <button class="<?= esc_attr('el-button uk-button uk-button-'.$style.(!empty($props['button_fullwidth'])?' uk-width-1-1':'')) ?>" type="submit" disabled><?= esc_html(text($props['button_label']??'',\YTForms\visitor_text('Send message'))) ?></button>
         <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
     </div>
     <?php if ($preview): ?><p class="uk-text-meta"><?= esc_html($config?'Preview only. Publish the page to enable sending.':(!$has_inputs?'Add at least one input field to enable sending.':($error??'Check the form settings.'))) ?></p>
-    <?php elseif (!$token): ?><p class="uk-text-meta">This form is temporarily unavailable.</p><?php endif; ?>
-    <noscript><p>JavaScript is required to send this form.</p></noscript>
+    <?php elseif (!$token): ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('This form is temporarily unavailable.')) ?></p><?php endif; ?>
+    <noscript><p><?= esc_html(\YTForms\visitor_text('JavaScript is required to send this form.')) ?></p></noscript>
 </form>
 <?php endif; ?>
 <?= $el->end() ?>

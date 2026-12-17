@@ -1,15 +1,16 @@
 # Forms4YT (YT Forms)
 
 A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
-**0.9.0-beta.1** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
+**1.0.0-rc.1** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
 Form Builder, editable Contact Form starter, and WordPress mail diagnostic.
-This version adds optional Cloudflare Turnstile protection with server-side verification, alongside local invisible tickets and arithmetic questions. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This is a staging-test beta, not a
-production-ready release.
+This release candidate adds English/Dutch visitor UI localization and accessibility improvements. Optional Cloudflare Turnstile, local invisible tickets and arithmetic questions remain available. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This release candidate requires live staging acceptance before the stable release.
 
 - Source: `yt-forms/`
 - Installation, compatibility, security limitations and manual testing:
   [plugin readme](yt-forms/readme.txt)
 - Tests: `tests/`
+- Release checklist: [1.0 release candidate](docs/release-1.0-rc.1.md)
+- Visitor translation catalogue: `yt-forms/languages/` (POT, Dutch PO/MO).
 
 Newer versions remain enabled; compatibility is reviewed upon release. The last source-reviewed versions are 5.0.58 and 5.0.59. Test updates on staging.
 
@@ -22,7 +23,7 @@ into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
 stage="$(mktemp -d)"
 cp -R yt-forms "$stage/"
 cp LICENSE "$stage/yt-forms/"
-output="$PWD/YT_Forms_0.9.0-beta.1.zip"
+output="$PWD/YT_Forms_1.0.0-rc.1.zip"
 (cd "$stage" && zip -qr "$output" yt-forms)
 rm -r "$stage"
 ```
@@ -52,6 +53,10 @@ node tests/conditions-frontend-test.cjs
 node tests/uploads-frontend-test.cjs
 node tests/spam-frontend-test.cjs
 node tests/turnstile-frontend-test.cjs
+node tests/accessibility-frontend-test.cjs
+python3 tests/translations-test.py
+# Optional actual Chromium accessibility fixture:
+python3 tests/accessibility-browser-test.py
 # Optional real-browser test (Playwright and Chromium required):
 node tests/browser-submit-test.cjs
 node --check yt-forms/assets/contact.js

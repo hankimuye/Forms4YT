@@ -1,0 +1,141 @@
+msgid ""
+msgstr "Project-Id-Version: YT Forms 1.0.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "An attachment could not be accepted. Check its type, size and the server upload limit."
+msgstr ""
+
+msgid "Complete the verification before sending."
+msgstr ""
+
+msgid "Could not load Cloudflare Turnstile. Please try again."
+msgstr ""
+
+msgid "Could not load spam protection. Please try again."
+msgstr ""
+
+msgid "Email address"
+msgstr ""
+
+msgid "Fields marked * are required."
+msgstr ""
+
+msgid "File is empty or too large. Check the per-file limit and 5 MB total limit."
+msgstr ""
+
+msgid "I agree to the processing of my information to respond to my message."
+msgstr ""
+
+msgid "Incorrect security answer. Please answer the new question and try again."
+msgstr ""
+
+msgid "JavaScript is required to send this form."
+msgstr ""
+
+msgid "Leave this field empty"
+msgstr ""
+
+msgid "Loading security question…"
+msgstr ""
+
+msgid "Loading spam protection…"
+msgstr ""
+
+msgid "Max %d MB"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Please answer the new security question and submit again."
+msgstr ""
+
+msgid "Please check the required fields and try again."
+msgstr ""
+
+msgid "Please complete the spam verification, then try again."
+msgstr ""
+
+msgid "Refreshing spam protection…"
+msgstr ""
+
+msgid "Security question unavailable — focus the form to retry"
+msgstr ""
+
+msgid "Security question — available on the published page"
+msgstr ""
+
+msgid "Security question — focus the form to load"
+msgstr ""
+
+msgid "Select an option"
+msgstr ""
+
+msgid "Select at least one option."
+msgstr ""
+
+msgid "Select at least one option: "
+msgstr ""
+
+msgid "Send message"
+msgstr ""
+
+msgid "Sending…"
+msgstr ""
+
+msgid "Spam verification failed or expired. Please complete a new verification."
+msgstr ""
+
+msgid "Spam verification is temporarily unavailable. Please try again later."
+msgstr ""
+
+msgid "Subject"
+msgstr ""
+
+msgid "Thank you. Your message has been sent."
+msgstr ""
+
+msgid "This contact form is temporarily unavailable."
+msgstr ""
+
+msgid "This form is temporarily unavailable."
+msgstr ""
+
+msgid "This form is unavailable."
+msgstr ""
+
+msgid "Too many messages. Please wait before trying again."
+msgstr ""
+
+msgid "Verification complete."
+msgstr ""
+
+msgid "Verification expired or was too fast. Please try again."
+msgstr ""
+
+msgid "Verification is temporarily unavailable. Please try again later."
+msgstr ""
+
+msgid "Verification timed out. Please try again."
+msgstr ""
+
+msgid "Verification unavailable. Please try again."
+msgstr ""
+
+msgid "Verifying…"
+msgstr ""
+
+msgid "What is {a} + {b}?"
+msgstr ""
+
+msgid "Your message could not be sent. Please try again later."
+msgstr ""
+
+msgid "Your submission was received, but a follow-up action could not be completed. Please do not submit it again."
+msgstr ""
+
+msgid "required field"
+msgstr ""
+

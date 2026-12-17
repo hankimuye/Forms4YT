@@ -23,7 +23,7 @@ function issue_challenge(array $config,string $form_token,?int $now=null): ?arra
     $record=['form'=>hash('sha256',$form_token),'mode'=>$mode,'issued'=>$now,'answer'=>$a+$b];
     if (!set_transient(challenge_key($ticket),$record,CHALLENGE_TTL)) return null;
     $result=['ticket'=>$ticket,'expires_in'=>CHALLENGE_TTL,'wait_ms'=>(CHALLENGE_MIN_AGE*1000)+200];
-    if ($mode==='question') $result['question']='What is '.$a.' + '.$b.'?';
+    if ($mode==='question') { $result['question']='What is '.$a.' + '.$b.'?'; $result['operands']=[$a,$b]; }
     return $result;
 }
 function consume_challenge(array $config,string $form_token,$ticket,$answer,?int $now=null): string {

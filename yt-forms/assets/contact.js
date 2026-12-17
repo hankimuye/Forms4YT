@@ -1,5 +1,15 @@
 (function () {
     'use strict';
+    const translations=new WeakMap();
+    function translate(form,key) {
+        if (!translations.has(form)) {
+            let map={};
+            try { map=JSON.parse(form.dataset.ytfMessages || '{}') || {}; } catch (_) {}
+            translations.set(form,map);
+        }
+        const map=translations.get(form);
+        return Object.prototype.hasOwnProperty.call(map,key) && typeof map[key]==='string' ? map[key] : key;
+    }
     const verification = new WeakMap();
     const turnstileStates=new WeakMap();
     let turnstileLoader=null;
@@ -40,14 +50,14 @@
                 sitekey:box.dataset.ytfTurnstile,action:'ytf_submit',cData:box.dataset.ytfCdata,
                 theme:'auto',size:'flexible',appearance:'interaction-only','response-field':false,
                 'refresh-expired':'auto',
-                callback:token=>{state.token=token;state.failed=false;turnstileStatus(form,'Verification complete.');},
-                'expired-callback':()=>{state.token='';turnstileStatus(form,'Refreshing spam protection…');},
-                'timeout-callback':()=>{state.token='';state.failed=true;turnstileStatus(form,'Verification timed out. Please try again.');},
-                'error-callback':()=>{state.token='';state.failed=true;turnstileStatus(form,'Verification unavailable. Please try again.');}
+                callback:token=>{state.token=token;state.failed=false;turnstileStatus(form,translate(form,'Verification complete.'));},
+                'expired-callback':()=>{state.token='';turnstileStatus(form,translate(form,'Refreshing spam protection…'));},
+                'timeout-callback':()=>{state.token='';state.failed=true;turnstileStatus(form,translate(form,'Verification timed out. Please try again.'));},
+                'error-callback':()=>{state.token='';state.failed=true;turnstileStatus(form,translate(form,'Verification unavailable. Please try again.'));}
             });
         } catch (_) {
             turnstileStates.delete(form);
-            turnstileStatus(form,'Could not load Cloudflare Turnstile. Please try again.');
+            turnstileStatus(form,translate(form,'Could not load Cloudflare Turnstile. Please try again.'));
             return null;
         }
         return state;
@@ -56,7 +66,7 @@
         const state=turnstileStates.get(form);
         if (!state || state.id===null) return;
         state.token='';state.failed=false;
-        turnstileStatus(form,'Refreshing spam protection…');
+        turnstileStatus(form,translate(form,'Refreshing spam protection…'));
         try {state.api.reset(state.id);}
         catch (_) {
             try {state.api.remove(state.id);} catch (_) {}
@@ -78,7 +88,7 @@
         const answer=form.querySelector('input[name="ytf_answer"]');
         const label=form.querySelector('[data-ytf-question]');
         if (answer) answer.value='';
-        if (label) label.textContent='Security question — focus the form to load';
+        if (label) label.textContent=translate(form,'Security question — focus the form to load');
     }
     async function getVerification(form) {
         const state=verificationState(form);
@@ -86,7 +96,7 @@
         if (state.pending) return state.pending;
         const label=form.querySelector('[data-ytf-question]');
         const answer=form.querySelector('input[name="ytf_answer"]');
-        if (label) label.textContent='Loading security question…';
+        if (label) label.textContent=translate(form,'Loading security question…');
         if (answer) answer.value='';
         state.pending=(async()=>{
             const token=form.querySelector('input[name="token"]');
@@ -102,13 +112,17 @@
             state.ticket=data.ticket;
             state.expiresAt=Date.now()+(data.expires_in-30)*1000;
             state.readyAt=Date.now()+data.wait_ms;
-            if (label) label.textContent=data.question;
+            if (label) {
+                const operands=data.operands;
+                label.textContent=Array.isArray(operands) && operands.length===2 && operands.every(n=>Number.isInteger(n) && n>=1 && n<=9)
+                    ? translate(form,'What is {a} + {b}?').replace('{a}',operands[0]).replace('{b}',operands[1]) : data.question;
+            }
             return state;
         })();
         try { return await state.pending; }
         catch (error) {
             state.ticket='';
-            if (label) label.textContent='Security question unavailable — focus the form to retry';
+            if (label) label.textContent=translate(form,'Security question unavailable — focus the form to retry');
             throw error;
         } finally { state.pending=null; }
     }
@@ -145,7 +159,11 @@
     else enableForms();
     document.addEventListener('change', function (event) {
         const form = event.target.closest('form[data-ytf-contact="live"]');
-        if (form) syncConditions(form);
+        if (form) {
+            syncConditions(form);
+            const group=event.target.closest('[data-ytf-required-group]');
+            if (group && group.querySelector && group.querySelector('input[type="checkbox"]:checked') && group.removeAttribute) group.removeAttribute('aria-invalid');
+        }
     });
     document.addEventListener('submit', async function (event) {
         const form = event.target;
@@ -161,13 +179,15 @@
         for (const group of form.querySelectorAll('[data-ytf-required-group]')) {
             if (group.closest('[data-ytf-field][hidden]')) continue;
             if (!group.querySelector('input[type="checkbox"]:checked')) {
+                if (group.setAttribute) group.setAttribute('aria-invalid','true');
                 status.className = 'uk-margin-small-top ytf-status uk-text-danger';
                 const legend = group.querySelector('legend');
-                status.textContent = 'Select at least one option: ' + (legend ? legend.textContent.trim() : 'required field');
+                status.textContent = translate(form,'Select at least one option: ') + (legend ? legend.textContent.trim() : translate(form,'required field'));
                 const first = group.querySelector('input[type="checkbox"]');
                 if (first) first.focus();
                 return;
             }
+            if (group.removeAttribute) group.removeAttribute('aria-invalid');
         }
         const multipart = form.dataset.ytfUploads === '1';
         if (multipart) {
@@ -178,15 +198,16 @@
                 bytes+=file.size;
                 if (file.size < 1 || file.size > Number(input.dataset.ytfMaxBytes) || bytes > 5*1024*1024) {
                     status.className='uk-margin-small-top ytf-status uk-text-danger';
-                    status.textContent='File is empty or too large. Check the per-file limit and 5 MB total limit.';
+                    status.textContent=translate(form,'File is empty or too large. Check the per-file limit and 5 MB total limit.');
                     input.focus();
                     return;
                 }
             }
         }
         form.dataset.busy = '1';
-        button.disabled = true;
-        status.textContent = 'Sending…';
+        // Retain keyboard focus while the busy guard prevents duplicate submissions.
+        if (button.setAttribute) button.setAttribute('aria-disabled','true');
+        status.textContent = translate(form,'Sending…');
         status.className = 'uk-margin-small-top ytf-status';
         try {
             // A hidden input named "action" shadows HTMLFormElement.action in browsers.
@@ -198,9 +219,9 @@
                 const previous=verificationState(form).ticket;
                 let state;
                 try { state=await getVerification(form); }
-                catch (_) { status.classList.add('uk-text-danger'); status.textContent='Could not load spam protection. Please try again.'; return; }
+                catch (_) { status.classList.add('uk-text-danger'); status.textContent=translate(form,'Could not load spam protection. Please try again.'); return; }
                 if (form.dataset.ytfSpam==='question' && previous!==state.ticket) {
-                    status.textContent='Please answer the new security question and submit again.';
+                    status.textContent=translate(form,'Please answer the new security question and submit again.');
                     const answer=form.querySelector('input[name="ytf_answer"]');
                     if (answer) answer.focus();
                     return;
@@ -208,7 +229,7 @@
                 ticket=state.ticket;
                 const delay=state.readyAt-Date.now();
                 if (delay>0) {
-                    status.textContent='Verifying…';
+                    status.textContent=translate(form,'Verifying…');
                     await new Promise(resolve=>setTimeout(resolve,delay));
                 }
             }
@@ -216,11 +237,11 @@
             if (form.dataset.ytfSpam==='turnstile') {
                 const state=await initTurnstile(form);
                 if (!state || !state.token) {
-                    status.textContent='Please complete the spam verification, then try again.';
+                    status.textContent=translate(form,'Please complete the spam verification, then try again.');
                     if (state && state.failed) resetTurnstile(form);
                     else if (state && state.id!==null) {
                         // Allow an in-progress check to finish; auto refresh handles expiration.
-                        turnstileStatus(form,'Complete the verification before sending.');
+                        turnstileStatus(form,translate(form,'Complete the verification before sending.'));
                     }
                     return;
                 }
@@ -242,7 +263,7 @@
                 const data = result.data || {};
                 if (data.code === 'partial') {
                     status.classList.add('uk-text-warning');
-                    status.textContent = 'Your submission was received, but a follow-up action could not be completed. Please do not submit it again.';
+                    status.textContent = translate(form,'Your submission was received, but a follow-up action could not be completed. Please do not submit it again.');
                 } else {
                     status.classList.add('uk-text-success');
                     status.textContent = form.dataset.success;
@@ -259,7 +280,7 @@
                 status.classList.add('uk-text-danger');
                 const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload','spam_answer','spam_expired','spam_wait','spam_unavailable','turnstile_invalid','turnstile_unavailable'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
                 console.warn('YT Forms submission failed:', code, response.status);
-                status.textContent = code === 'turnstile_invalid' ? 'Spam verification failed or expired. Please complete a new verification.' : code === 'turnstile_unavailable' ? 'Spam verification is temporarily unavailable. Please try again later.' : code === 'spam_answer' ? 'Incorrect security answer. Please answer the new question and try again.' : code === 'spam_expired' || code === 'spam_wait' ? 'Verification expired or was too fast. Please try again.' : code === 'spam_unavailable' ? 'Verification is temporarily unavailable. Please try again later.' : code === 'upload' ? 'An attachment could not be accepted. Check its type, size and the server upload limit.' : code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
+                status.textContent = code === 'turnstile_invalid' ? translate(form,'Spam verification failed or expired. Please complete a new verification.') : code === 'turnstile_unavailable' ? translate(form,'Spam verification is temporarily unavailable. Please try again later.') : code === 'spam_answer' ? translate(form,'Incorrect security answer. Please answer the new question and try again.') : code === 'spam_expired' || code === 'spam_wait' ? translate(form,'Verification expired or was too fast. Please try again.') : code === 'spam_unavailable' ? translate(form,'Verification is temporarily unavailable. Please try again later.') : code === 'upload' ? translate(form,'An attachment could not be accepted. Check its type, size and the server upload limit.') : code === 'invalid' ? translate(form,'Please check the required fields and try again.') : code === 'rate' ? translate(form,'Too many messages. Please wait before trying again.') : form.dataset.error + ' (YT Forms: ' + code + ')';
                 if (form.dataset.ytfSpam==='question' && code!=='rate' && code!=='token') getVerification(form).catch(()=>{});
             }
         } catch (_) {
@@ -270,6 +291,7 @@
             status.textContent = form.dataset.error + ' (YT Forms: network)';
         } finally {
             delete form.dataset.busy;
+            if (button.removeAttribute) button.removeAttribute('aria-disabled');
             button.disabled = false;
         }
     });

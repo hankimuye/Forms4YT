@@ -1,0 +1,141 @@
+msgid ""
+msgstr "Project-Id-Version: YT Forms 1.0.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "An attachment could not be accepted. Check its type, size and the server upload limit."
+msgstr "Een bijlage kon niet worden geaccepteerd. Controleer het bestandstype, de grootte en de uploadlimiet van de server."
+
+msgid "Complete the verification before sending."
+msgstr "Voltooi de verificatie voordat u het formulier verzendt."
+
+msgid "Could not load Cloudflare Turnstile. Please try again."
+msgstr "Cloudflare Turnstile kon niet worden geladen. Probeer het opnieuw."
+
+msgid "Could not load spam protection. Please try again."
+msgstr "Spambeveiliging kon niet worden geladen. Probeer het opnieuw."
+
+msgid "Email address"
+msgstr "E-mailadres"
+
+msgid "Fields marked * are required."
+msgstr "Velden met een * zijn verplicht."
+
+msgid "File is empty or too large. Check the per-file limit and 5 MB total limit."
+msgstr "Het bestand is leeg of te groot. Controleer de limiet per bestand en de totale limiet van 5 MB."
+
+msgid "I agree to the processing of my information to respond to my message."
+msgstr "Ik ga akkoord met de verwerking van mijn gegevens om mijn bericht te beantwoorden."
+
+msgid "Incorrect security answer. Please answer the new question and try again."
+msgstr "Onjuist antwoord op de beveiligingsvraag. Beantwoord de nieuwe vraag en probeer het opnieuw."
+
+msgid "JavaScript is required to send this form."
+msgstr "JavaScript is vereist om dit formulier te verzenden."
+
+msgid "Leave this field empty"
+msgstr "Laat dit veld leeg"
+
+msgid "Loading security question…"
+msgstr "Beveiligingsvraag laden…"
+
+msgid "Loading spam protection…"
+msgstr "Spambeveiliging laden…"
+
+msgid "Max %d MB"
+msgstr "Max. %d MB"
+
+msgid "Message"
+msgstr "Bericht"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Please answer the new security question and submit again."
+msgstr "Beantwoord de nieuwe beveiligingsvraag en verzend het formulier opnieuw."
+
+msgid "Please check the required fields and try again."
+msgstr "Controleer de verplichte velden en probeer het opnieuw."
+
+msgid "Please complete the spam verification, then try again."
+msgstr "Voltooi de spamverificatie en probeer het opnieuw."
+
+msgid "Refreshing spam protection…"
+msgstr "Spambeveiliging vernieuwen…"
+
+msgid "Security question unavailable — focus the form to retry"
+msgstr "Beveiligingsvraag niet beschikbaar — ga naar het formulier om het opnieuw te proberen"
+
+msgid "Security question — available on the published page"
+msgstr "Beveiligingsvraag — beschikbaar op de gepubliceerde pagina"
+
+msgid "Security question — focus the form to load"
+msgstr "Beveiligingsvraag — ga naar het formulier om de vraag te laden"
+
+msgid "Select an option"
+msgstr "Selecteer een optie"
+
+msgid "Select at least one option."
+msgstr "Selecteer ten minste één optie."
+
+msgid "Select at least one option: "
+msgstr "Selecteer ten minste één optie: "
+
+msgid "Send message"
+msgstr "Bericht verzenden"
+
+msgid "Sending…"
+msgstr "Verzenden…"
+
+msgid "Spam verification failed or expired. Please complete a new verification."
+msgstr "De spamverificatie is mislukt of verlopen. Voltooi een nieuwe verificatie."
+
+msgid "Spam verification is temporarily unavailable. Please try again later."
+msgstr "Spamverificatie is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+
+msgid "Subject"
+msgstr "Onderwerp"
+
+msgid "Thank you. Your message has been sent."
+msgstr "Bedankt. Uw bericht is verzonden."
+
+msgid "This contact form is temporarily unavailable."
+msgstr "Dit contactformulier is tijdelijk niet beschikbaar."
+
+msgid "This form is temporarily unavailable."
+msgstr "Dit formulier is tijdelijk niet beschikbaar."
+
+msgid "This form is unavailable."
+msgstr "Dit formulier is niet beschikbaar."
+
+msgid "Too many messages. Please wait before trying again."
+msgstr "Te veel berichten. Wacht even voordat u het opnieuw probeert."
+
+msgid "Verification complete."
+msgstr "Verificatie voltooid."
+
+msgid "Verification expired or was too fast. Please try again."
+msgstr "De verificatie is verlopen of te snel uitgevoerd. Probeer het opnieuw."
+
+msgid "Verification is temporarily unavailable. Please try again later."
+msgstr "Verificatie is tijdelijk niet beschikbaar. Probeer het later opnieuw."
+
+msgid "Verification timed out. Please try again."
+msgstr "De verificatie is verlopen. Probeer het opnieuw."
+
+msgid "Verification unavailable. Please try again."
+msgstr "Verificatie niet beschikbaar. Probeer het opnieuw."
+
+msgid "Verifying…"
+msgstr "Verifiëren…"
+
+msgid "What is {a} + {b}?"
+msgstr "Hoeveel is {a} + {b}?"
+
+msgid "Your message could not be sent. Please try again later."
+msgstr "Uw bericht kon niet worden verzonden. Probeer het later opnieuw."
+
+msgid "Your submission was received, but a follow-up action could not be completed. Please do not submit it again."
+msgstr "Uw inzending is ontvangen, maar een vervolgactie kon niet worden voltooid. Verzend het formulier niet opnieuw."
+
+msgid "required field"
+msgstr "verplicht veld"
+

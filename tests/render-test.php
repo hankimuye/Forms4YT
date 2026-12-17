@@ -125,4 +125,21 @@ namespace {
     $GLOBALS['preview']=true;
     $preview=$view->render($turnProps,$children);
     check(strpos($preview,'data-ytf-turnstile=')===false && strpos($preview,'data-ytf-contact="disabled"')!==false,'no widget in editor preview');
+    function __($source,$domain) {
+        return $domain==='yt-forms'?($GLOBALS['test_translations'][$source]??$source):$source;
+    }
+    $GLOBALS['preview']=false;
+    $GLOBALS['test_translations']=['Sending…'=>'Verzenden…','Fields marked * are required.'=>'Velden met een * zijn verplicht.','Select at least one option.'=>'Selecteer minstens één optie.','Max %d MB'=>'Max. %d MB','What is {a} + {b}?'=>'Hoeveel is {a} + {b}?'];
+    $local=$view->render(array_replace($props,['button_label'=>'Eigen tekst']),[
+        $child('checkbox_group','Mijn keuzes',['required'=>true,'options'=>"A\nB",'help'=>'Kies zorgvuldig']),
+        $child('file','Upload',['help'=>'PDF','upload_profile'=>'pdf','upload_mb'=>'2']),
+    ]);
+    check(strpos($local,'Velden met een * zijn verplicht.')!==false && strpos($local,'Selecteer minstens één optie.')!==false,'localized required instructions');
+    check(strpos($local,'Eigen tekst')!==false && strpos($local,'Mijn keuzes')!==false,'user-authored content unchanged');
+    preg_match('/data-ytf-messages="([^"]*)"/',$local,$m);
+    $dict=json_decode(html_entity_decode($m[1],ENT_QUOTES),true);
+    check(($dict['Sending…']??'')==='Verzenden…' && ($dict['What is {a} + {b}?']??'')==='Hoeveel is {a} + {b}?','localized script dictionary');
+    check(preg_match('/<fieldset[^>]*aria-describedby="[^"]+-help [^"]+-required"/',$local)===1,'group help and requirement linked');
+    check(preg_match('/<input type="file"[^>]*aria-describedby="[^"]+-help [^"]+-limits"/',$local)===1,'upload help and limits linked');
+    check(strpos($local,'Max. 2 MB')!==false,'localized upload limit');
 }

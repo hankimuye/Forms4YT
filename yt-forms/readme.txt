@@ -1,10 +1,11 @@
 === YT Forms ===
-Version: 0.9.0-beta.1
+Version: 1.0.0-rc.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 0.9.0-beta.1 adds optional Cloudflare Turnstile verification; local verification and security questions remain available.
+Version 1.0.0-rc.1 adds localizable visitor prompts, Dutch translations and accessible required-group and upload instructions.
+Version 0.9.0-beta.1 added optional Cloudflare Turnstile verification; local verification and security questions remain available.
 Version 0.7.2-beta.1 removed the upper version gate; 5.0.58 or newer is required.
 Version 0.7.1-beta.1 enabled YOOtheme Pro 5.0.59 compatibility, retaining 5.0.58.
 Version 0.7.0-beta.1 added PDF/JPEG/PNG uploads as owner email attachments.
@@ -218,3 +219,23 @@ Removing keys disables affected forms until keys are restored or the mode change
 For privacy, disclose the external widget and its browser checks as applicable.
 Old cached signed configurations keep their old mode until expiry; purge cache
 when changing modes or keys. Existing forms default to Standard unless changed.
+
+VISITOR TRANSLATIONS AND ACCESSIBILITY
+English is the default. The Dutch (nl_NL) translation of built-in visitor
+prompts, errors, required-field instructions and spam verification messages
+is loaded via the WordPress site locale. Change editable labels, button text,
+success/error text, email templates, placeholders and choices in the builder
+for each language. Existing saved content is never automatically translated.
+The builder and administrative screens remain English in this candidate.
+Translate the supplied POT/PO with a gettext editor and compile an MO named
+yt-forms-<locale>.mo (WordPress translation directory or plugin languages).
+The client uses the translation dictionary from its rendered form so cached
+pages must be served by language. Clear page caches after a translation update.
+Keyboard focus stays on the submit button while an in-flight guard blocks
+duplicate submission. Required checkbox groups show an instruction, focus the
+first choice on failure, and indicate invalid state until a choice is selected.
+Upload hints and existing help are linked to their controls. The status area
+announces sending and result messages. Test with keyboard and screen reader,
+including mobile, chosen theme styles, conditional fields and Turnstile.
+This is not a WCAG conformance claim; actual theme contrast and assistive
+technology testing remain required.

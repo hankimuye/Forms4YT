@@ -2,10 +2,11 @@
 /**
  * Plugin Name: YT Forms
  * Description: Custom forms for the YOOtheme Pro 5.0.58 or newer page builder.
- * Version: 0.9.0-beta.1
+ * Version: 1.0.0-rc.1
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * Text Domain: yt-forms
+ * Domain Path: /languages
  */
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
@@ -20,8 +21,10 @@ add_action('admin_init', __NAMESPACE__ . '\\storage_admin_init');
 add_action('ytf_cleanup_submissions', __NAMESPACE__ . '\\cleanup_submissions');
 add_action('admin_post_ytf_delete_submission', __NAMESPACE__ . '\\delete_submission_action');
 
-const VERSION = '0.9.0-beta.1';
+const VERSION = '1.0.0-rc.1';
 const MIN_THEME_VERSION = '5.0.58';
+function load_translations(): void { load_plugin_textdomain('yt-forms',false,dirname(plugin_basename(__FILE__)).'/languages'); }
+add_action('init',__NAMESPACE__.'\\load_translations');
 function supports_theme(): bool {
     $theme = wp_get_theme(get_template());
     return $theme->exists() && $theme->get('Name') === 'YOOtheme'
@@ -47,7 +50,7 @@ add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\frontend_script');
 function notice(): void {
     if (!current_user_can('manage_options')) return;
     if (!supports_theme() || !crypto_available()) {
-        echo '<div class="notice notice-warning"><p>YT Forms beta requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met.</p></div>';
+        echo '<div class="notice notice-warning"><p>YT Forms requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met.</p></div>';
     }
 }
 add_action('admin_notices', __NAMESPACE__ . '\\notice');

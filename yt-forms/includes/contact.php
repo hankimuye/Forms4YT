@@ -1,0 +1,113 @@
+<?php
+namespace YTForms;
+if (!defined('ABSPATH')) exit;
+
+function crypto_available(): bool {
+    return function_exists('openssl_encrypt') && function_exists('openssl_decrypt')
+        && in_array('aes-256-gcm', openssl_get_cipher_methods(), true);
+}
+function key(): string {
+    return hash_hmac('sha256', 'ytf-contact-token-v1:' . get_current_blog_id(), wp_salt('auth'), true);
+}
+function text($value, string $fallback = ''): string {
+    $clean = is_string($value) ? sanitize_text_field($value) : '';
+    return $clean !== '' ? $clean : $fallback;
+}
+function mail_config(array $props): ?array {
+    $recipient = text($props['recipient'] ?? '');
+    if ($recipient === '') $recipient = (string) get_option('admin_email');
+    if (!is_email($recipient)) return null;
+    $prefix = text($props['mail_subject'] ?? '', 'Website contact form');
+    if (strlen($prefix) > 400) return null;
+    return [
+        'recipient' => $recipient,
+        'prefix' => $prefix,
+        'name_required' => !empty($props['name_required']),
+        'show_subject' => !empty($props['show_subject']),
+        'show_consent' => !empty($props['show_consent']),
+    ];
+}
+function make_token(array $config): string {
+    if (!crypto_available()) return '';
+    $iv = random_bytes(12);
+    $config['expires'] = time() + 7 * DAY_IN_SECONDS;
+    $encoded = wp_json_encode($config);
+    if (!is_string($encoded)) return '';
+    $cipher = openssl_encrypt($encoded, 'aes-256-gcm', key(), OPENSSL_RAW_DATA, $iv, $tag, 'ytf:v1', 16);
+    return $cipher === false ? '' : base64_encode($iv . $tag . $cipher);
+}
+function read_token(string $token): ?array {
+    if (!crypto_available() || strlen($token) > 4096) return null;
+    $raw = base64_decode($token, true);
+    if ($raw === false || strlen($raw) < 29) return null;
+    $plain = openssl_decrypt(substr($raw, 28), 'aes-256-gcm', key(), OPENSSL_RAW_DATA, substr($raw, 0, 12), substr($raw, 12, 16), 'ytf:v1');
+    if ($plain === false) return null;
+    $config = json_decode($plain, true);
+    if (!is_array($config) || !isset($config['recipient'], $config['prefix'], $config['name_required'], $config['show_subject'], $config['show_consent'])
+        || !is_string($config['recipient']) || !is_email($config['recipient']) || !is_string($config['prefix'])
+        || !isset($config['expires']) || !is_int($config['expires']) || $config['expires'] < time()
+        || !is_bool($config['name_required']) || !is_bool($config['show_subject']) || !is_bool($config['show_consent'])) return null;
+    return $config;
+}
+function post_string(string $key): ?string {
+    if (!isset($_POST[$key])) return '';
+    return is_string($_POST[$key]) ? wp_unslash($_POST[$key]) : null;
+}
+function validate_submission(array $config, array $fields): ?array {
+    foreach (['name','email','subject','message','consent','website'] as $k) {
+        if (!isset($fields[$k]) || !is_string($fields[$k])) return null;
+    }
+    if (trim($fields['website']) !== '' || strlen($fields['name']) > 400 || strlen($fields['email']) > 254
+        || strlen($fields['subject']) > 400 || strlen($fields['message']) > 20000 || strlen($fields['consent']) > 3) return null;
+    $name = sanitize_text_field($fields['name']);
+    $email = trim($fields['email']);
+    $subject = $config['show_subject'] ? sanitize_text_field($fields['subject']) : '';
+    $message = sanitize_textarea_field($fields['message']);
+    if (($config['name_required'] && $name === '') || $message === '' || !is_email($email)
+        || preg_match('/[\r\n]/', $fields['email']) || ($config['show_consent'] && $fields['consent'] !== '1')) return null;
+    return ['name' => $name, 'email' => $email, 'subject' => $subject, 'message' => $message];
+}
+function origin_key(string $url): string {
+    $parts = wp_parse_url($url);
+    if (!is_array($parts) || !isset($parts['scheme'], $parts['host'])) return '';
+    $scheme = strtolower($parts['scheme']);
+    $port = $parts['port'] ?? ($scheme === 'https' ? 443 : 80);
+    return $scheme . '://' . strtolower($parts['host']) . ':' . $port;
+}
+function origin_allowed(): bool {
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin === '') return true; // Non-browser clients remain subject to token and rate limits.
+    if (!is_string($origin)) return false;
+    $key = origin_key($origin);
+    return $key !== '' && in_array($key, [origin_key(home_url()), origin_key(site_url())], true);
+}
+function limited(string $scope, int $max): bool {
+    // Best-effort transient counters, not a substitute for perimeter rate limiting.
+    $key = 'ytf_rl_' . hash_hmac('sha256', $scope, wp_salt('nonce'));
+    $count = (int) get_transient($key);
+    if ($count >= $max) return true;
+    set_transient($key, $count + 1, 10 * MINUTE_IN_SECONDS);
+    return false;
+}
+function submit_contact(): void {
+    if (!supports_theme() || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !origin_allowed()) {
+        wp_send_json_error(['code' => 'unavailable'], 403);
+    }
+    $token = post_string('token');
+    $config = is_string($token) ? read_token($token) : null;
+    if (!$config) wp_send_json_error(['code' => 'unavailable'], 403);
+    $fields = [];
+    foreach (['name','email','subject','message','consent','website'] as $field) $fields[$field] = post_string($field);
+    $data = validate_submission($config, $fields);
+    if (!$data) wp_send_json_error(['code' => 'invalid'], 400);
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    if (limited('ip:' . $ip, 4) || limited('site', 60)) wp_send_json_error(['code' => 'rate'], 429);
+    $subject = sanitize_text_field($config['prefix']);
+    if ($data['subject'] !== '') $subject .= ': ' . $data['subject'];
+    $body = "Name: {$data['name']}\nEmail: {$data['email']}\n";
+    if ($config['show_consent']) $body .= "Privacy acknowledgement: yes\n";
+    $body .= "\nMessage:\n{$data['message']}";
+    $sent = wp_mail($config['recipient'], $subject, $body, ['Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $data['email']]);
+    if (!$sent) wp_send_json_error(['code' => 'delivery'], 500);
+    wp_send_json_success(['code' => 'sent']);
+}

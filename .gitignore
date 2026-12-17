@@ -1,0 +1,8 @@
+*.zip
+/reference/
+/build/
+/dist/
+/vendor/
+/node_modules/
+.env
+.DS_Store

@@ -1,0 +1,57 @@
+<?php
+use function YTForms\{text, mail_config, make_token};
+$preview = (bool) \YOOtheme\app(\YOOtheme\Config::class)->get('app.isCustomizer', false);
+$config = mail_config($props);
+$token = (!$preview && $config) ? make_token($config) : '';
+$id = wp_unique_id('ytf-');
+$size = in_array($props['form_size'], ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
+$style = in_array($props['button_style'], ['primary','secondary','default','danger'], true) ? $props['button_style'] : 'primary';
+$rows = in_array((string) $props['message_rows'], ['4','6','8','10'], true) ? (int) $props['message_rows'] : 6;
+$el = $this->el('div', ['class' => ['el-element']]);
+$label = static function ($key, $fallback) use ($props) { return esc_html(text($props[$key] ?? '', $fallback)); };
+$input_class = 'el-input uk-input' . $size;
+$required = !empty($props['name_required']);
+$columns = $props['layout'] === 'columns';
+?>
+<?= $el($props, $attrs) ?>
+<form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php')) ?>"
+    data-ytf-contact="<?= $token !== '' ? 'live' : 'disabled' ?>"
+    data-success="<?= esc_attr(text($props['success_message'] ?? '', 'Thank you. Your message has been sent.')) ?>"
+    data-error="<?= esc_attr(text($props['error_message'] ?? '', 'Your message could not be sent. Please try again later.')) ?>">
+    <div<?= $columns ? ' class="uk-grid-small uk-child-width-1-2@s" uk-grid' : '' ?>>
+        <div class="<?= $columns ? '' : 'uk-margin' ?>">
+            <label class="uk-form-label" for="<?= esc_attr($id . '-name') ?>"><?= $label('name_label', 'Name') ?><?= $required ? ' *' : '' ?></label>
+            <input id="<?= esc_attr($id . '-name') ?>" type="text" name="name" class="<?= esc_attr($input_class) ?>" autocomplete="name" maxlength="100"<?= $required ? ' required' : '' ?>>
+        </div>
+        <div class="<?= $columns ? '' : 'uk-margin' ?>">
+            <label class="uk-form-label" for="<?= esc_attr($id . '-email') ?>"><?= $label('email_label', 'Email address') ?> *</label>
+            <input id="<?= esc_attr($id . '-email') ?>" type="email" name="email" class="<?= esc_attr($input_class) ?>" autocomplete="email" maxlength="254" required>
+        </div>
+    </div>
+    <?php if (!empty($props['show_subject'])) : ?>
+        <div class="uk-margin">
+            <label class="uk-form-label" for="<?= esc_attr($id . '-subject') ?>"><?= $label('subject_label', 'Subject') ?></label>
+            <input id="<?= esc_attr($id . '-subject') ?>" type="text" name="subject" class="<?= esc_attr($input_class) ?>" maxlength="100">
+        </div>
+    <?php endif; ?>
+    <div class="uk-margin">
+        <label class="uk-form-label" for="<?= esc_attr($id . '-message') ?>"><?= $label('message_label', 'Message') ?> *</label>
+        <textarea id="<?= esc_attr($id . '-message') ?>" name="message" rows="<?= $rows ?>" class="<?= esc_attr('el-input uk-textarea' . $size) ?>" maxlength="5000" required></textarea>
+    </div>
+    <?php if (!empty($props['show_consent'])) : ?>
+        <div class="uk-margin">
+            <label><input class="uk-checkbox" type="checkbox" name="consent" value="1" required> <?= $label('consent_text', 'I agree to the processing of my information to respond to my message.') ?> *</label>
+        </div>
+    <?php endif; ?>
+    <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
+        <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+    </div>
+    <input type="hidden" name="action" value="ytf_contact">
+    <input type="hidden" name="token" value="<?= esc_attr($token) ?>">
+    <button class="<?= esc_attr('el-button uk-button uk-button-' . $style . (!empty($props['button_fullwidth']) ? ' uk-width-1-1' : '')) ?>" type="submit" disabled><?= $label('button_label', 'Send message') ?></button>
+    <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
+    <?php if ($preview) : ?><p class="uk-text-meta"><?= $config ? 'Preview only. Publish the page to enable sending.' : 'Enter a valid recipient email address and a shorter email subject prefix.' ?></p>
+    <?php elseif (!$token) : ?><p class="uk-text-meta">This contact form is temporarily unavailable.</p><?php endif; ?>
+    <noscript><p>JavaScript is required to send this form.</p></noscript>
+</form>
+<?= $el->end() ?>

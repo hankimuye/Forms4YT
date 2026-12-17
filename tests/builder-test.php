@@ -1,0 +1,16 @@
+<?php
+$theme = getenv('YOOTHEME_PATH');
+if (!$theme || !is_file($theme.'/packages/builder/src/Builder.php')) { fwrite(STDERR, "Set YOOTHEME_PATH to the extracted YOOtheme Pro 5.0.58 installation.\n"); exit(2); }
+require $theme.'/packages/builder/src/Builder.php';
+require $theme.'/packages/builder/src/Builder/ElementType.php';
+$builder=new \YOOtheme\Builder(static function($file){return ['file'=>$file]+require $file;}, static function(){});
+$module=require __DIR__.'/../yt-forms/module.php';
+$module['extend'][\YOOtheme\Builder::class]($builder);
+$type=$builder->getType('ytf_contact');
+if (!$type || $type->name!=='ytf_contact' || !$type->element || $type->defaults['name_label']!=='Name' || !is_file($type->templates['render'])) throw new Exception('Builder registration failure');
+foreach ($type->fieldset['default']['fields'] as $tab) {
+ foreach ($tab['fields'] as $item) {
+   foreach (is_array($item)?$item['fields']:[$item] as $field) if (!array_key_exists($field,$type->fields)) throw new Exception('Missing field '.$field);
+ }
+}
+echo "PASS actual YOOtheme Builder registration, type, defaults, templates, fieldset references\n";

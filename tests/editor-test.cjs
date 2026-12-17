@@ -1,0 +1,18 @@
+const fs = require('node:fs'); const vm = require('node:vm'); const assert = require('node:assert/strict');
+const script = fs.readFileSync('yt-forms/assets/editor.js','utf8');
+let callback; let eventName; let count=0; let onReady;
+const context = {window:{},document:{readyState:'loading',addEventListener:(event,fn)=>onReady=fn}};
+vm.runInNewContext(script,context);
+context.window.Vue={events:{on:(name,fn)=>{eventName=name;callback=fn;count++;}}};
+onReady(); onReady();
+assert.equal(eventName,'elementsModalTabs');assert.equal(count,1);
+const result=callback({result:[{name:'Another extension'}]});assert.equal(result[0].name,'Forms');assert.equal(result[1].name,'Another extension');
+assert.equal(callback({result:[{name:'Forms'}]}),undefined);
+const component=result[0].component;
+const h=(tag, props, children)=>({tag,props,children});
+let emitted;const instance={builder:{types:{ytf_contact:{name:'ytf_contact',icon:'test.svg'}},make:name=>({type:name,props:{}})},$emit:(...args)=>{emitted=args;}};
+const view=component.render.call(instance,h);
+view.children[1].children[0].props.on.click();
+assert.equal(emitted[0],'resolve');assert.equal(emitted[1].type,'ytf_contact');
+const missing=component.render.call({builder:{types:{}}},h);assert.equal(missing.props.attrs.role,'alert');
+console.log('PASS editor registration timing, native hook, ordering, duplicate protection, insertion contract, missing-element handling');

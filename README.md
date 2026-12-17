@@ -1,0 +1,47 @@
+# Forms4YT (YT Forms)
+
+A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
+The initial **0.1.0-beta.1** targets YOOtheme Pro 5.0.58 and includes a configurable
+Contact Form in the native Forms tab. This is a staging-test beta, not a
+production-ready release.
+
+- Source: `yt-forms/`
+- Installation, compatibility, security limitations and manual testing:
+  [plugin readme](yt-forms/readme.txt)
+- Tests: `tests/`
+
+## Build
+
+From the repository root, copy the plugin directory and the repository LICENSE
+into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
+
+```sh
+stage="$(mktemp -d)"
+cp -R yt-forms "$stage/"
+cp LICENSE "$stage/yt-forms/"
+output="$PWD/YT_Forms_0.1.0-beta.1.zip"
+(cd "$stage" && zip -qr "$output" yt-forms)
+rm -r "$stage"
+```
+
+Upload the ZIP in WordPress > Plugins > Add New > Upload Plugin. Use a staging
+page, save it and confirm email delivery outside the editor.
+
+## Development tests
+
+From the repository root with PHP (OpenSSL enabled) and Node.js installed:
+
+```sh
+find yt-forms -name '*.php' -exec php -l {} \;
+php tests/contact-test.php
+node tests/editor-test.cjs
+node --check yt-forms/assets/contact.js
+YOOTHEME_PATH=/path/to/yootheme php tests/builder-test.php
+```
+
+The last test requires a legitimate local copy of YOOtheme Pro 5.0.58. That theme
+is not included here. Other tests use stubs and do not replace live WordPress
+testing or SMTP verification.
+
+The repository's existing GNU GPL v3 license is retained. YOOtheme Pro is a
+separate dependency and is not distributed with this plugin.

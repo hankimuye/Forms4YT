@@ -20,6 +20,7 @@ function wp_send_json_error($d,$s=400) {throw new JsonResponse($d,$s);}
 function wp_send_json_success($d) {throw new JsonResponse($d,200);}
 function wp_mail($to,$subject,$body,$headers) { $GLOBALS['mail'] = [$to,$subject,$body,$headers]; return $GLOBALS['mail_ok']??true; }
 require __DIR__.'/../yt-forms/includes/contact.php';
+require __DIR__.'/../yt-forms/includes/forms.php';
 function check($value,$label) { if (!$value) throw new Exception('FAIL '.$label); echo "PASS $label\n"; }
 $config=YTForms\mail_config(['show_subject'=>true,'name_required'=>true,'show_consent'=>true]);
 check($config['recipient']==='admin@example.com','default recipient');
@@ -51,3 +52,53 @@ check(invoke_endpoint($data,$token)->status===200,'endpoint accepts valid messag
 check($GLOBALS['mail'][0]==='admin@example.com' && $GLOBALS['mail'][3][1]==='Reply-To: jane@example.com','recipient and reply-to trusted');
 $GLOBALS['mail_ok']=false;check(invoke_endpoint($data,$token)->status===500,'delivery failure returned');
 check(invoke_endpoint(array_replace($data,['email'=>[]]),$token)->status===400,'array injection prevented');
+
+// Reset previous test counters to isolate new form submissions.
+$GLOBALS['transients']=[]; $GLOBALS['mail_ok']=true;
+$makeField=static function($type,$label,$required=false,$options='') {return (object)['type'=>'ytf_field','props'=>['field_type'=>$type,'label'=>$label,'required'=>$required,'options'=>$options]];};
+$children=[
+ $makeField('text','Name',true),$makeField('email','Email',true),$makeField('tel','Telephone'),
+ $makeField('number','Quantity',true),$makeField('textarea','Message'),$makeField('select','Country',true,"Netherlands\nBelgium"),
+ $makeField('radio','Choice',true,"A\nB"),$makeField('checkbox','Consent',true),$makeField('date','Date',true),
+];
+$schema=YTForms\field_schema($children);
+check(count($schema)===9 && $schema[8]['id']==='f9','all field types normalized');
+check(YTForms\field_schema([])===[],'blank form supported');
+check(YTForms\field_schema([$makeField('invalid','Invalid')])===null,'unsupported field rejected');
+check(YTForms\field_schema([$makeField('radio','No options')])===null,'empty choices rejected');
+check(YTForms\field_schema([$makeField('radio','Duplicate',false,"A\nA")])===null,'duplicate choices rejected');
+check(YTForms\field_schema(array_fill(0,21,$children[0]))===null,'field count limited');
+check(YTForms\field_schema([$makeField('select','Over limit',false,implode("\n",range(1,13)))])===null,'choice count limited');
+$cfg=YTForms\form_config(['recipient'=>'contact@example.com','mail_subject'=>'Test'],$schema);
+$token2=YTForms\make_token($cfg);
+check(YTForms\read_token($token2)['kind']==='form','form token round trip');
+check(strpos(base64_decode($token2),'contact@example.com')===false,'recipient encrypted');
+check(!isset($cfg['fields'][0]['placeholder']),'only submission fields signed');
+$input=['f1'=>'Klaas','f2'=>'visitor@example.com','f3'=>'+31 123','f4'=>'2.5','f5'=>"Hello\nthere",'f6'=>'Netherlands','f7'=>'B','f8'=>'1','f9'=>'2026-12-17'];
+$submission=YTForms\validate_form($cfg,$input);
+check($submission['reply']==='visitor@example.com','first email is Reply-To');
+check(strpos($submission['body'],"Quantity:\n2.5")!==false,'number included');
+check(strpos($submission['body'],"Message:\nHello\nthere")!==false,'multiline preserved');
+check(strpos($submission['body'],"Consent:\nYes")!==false,'checkbox included');
+foreach (['f1'=>'','f2'=>"x@example.com\r\nBcc: other@example.com",'f4'=>'not numeric','f6'=>'Other','f7'=>'C','f8'=>'','f9'=>'2026-02-31','f3'=>['invalid'],'extra'=>'unexpected'] as $key=>$value) {
+ check(YTForms\validate_form($cfg,array_replace($input,[$key=>$value]))===null,'invalid field rejected '.$key);
+}
+$optional=$schema; $optional[7]['required']=false; $noConsent=YTForms\form_config([],$optional);
+check(strpos(YTForms\validate_form($noConsent,array_replace($input,['f8'=>'']))['body'],"Consent:\nNo")!==false,'optional unchecked recorded as no');
+$single=YTForms\form_config([],YTForms\field_schema([$makeField('text','Comment',true)]));
+check(YTForms\validate_form($single,['f1'=>'Hi'])['reply']==='','forms without email supported');
+function invoke_form($data,$token,$website='') {
+ $_POST=['token'=>$token,'website'=>$website,'ytf_fields'=>$data]; $_SERVER['REQUEST_METHOD']='POST';
+ try {YTForms\submit_form();} catch(JsonResponse $e) {return $e;}
+ throw new Exception('no response');
+}
+check(invoke_form($input,$token2)->status===200,'custom form endpoint success');
+check($GLOBALS['mail'][0]==='contact@example.com' && $GLOBALS['mail'][3][1]==='Reply-To: visitor@example.com','custom recipient and reply-to');
+check(invoke_form($input,$token2,'bot')->status===400,'custom honeypot');
+check(invoke_form($input,$token)->status===403,'legacy token cannot submit to custom endpoint');
+check(invoke_endpoint($data,$token2)->status===403,'custom token cannot submit to legacy endpoint');
+check(invoke_form(array_replace($input,['f6'=>'bad']),$token2)->status===400,'choice enforced at endpoint');
+$GLOBALS['mail_ok']=false; $error=invoke_form($input,$token2);
+check($error->status===500 && $error->data['code']==='delivery','specific mail transport failure');
+$_SERVER['HTTP_ORIGIN']='https://evil.example';$error=invoke_form($input,$token2);
+check($error->status===403 && $error->data['code']==='origin','specific origin error');

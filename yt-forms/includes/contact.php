@@ -31,22 +31,27 @@ function make_token(array $config): string {
     if (!crypto_available()) return '';
     $iv = random_bytes(12);
     $config['expires'] = time() + 7 * DAY_IN_SECONDS;
-    $encoded = wp_json_encode($config);
+    $encoded = wp_json_encode($config, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     if (!is_string($encoded)) return '';
     $cipher = openssl_encrypt($encoded, 'aes-256-gcm', key(), OPENSSL_RAW_DATA, $iv, $tag, 'ytf:v1', 16);
-    return $cipher === false ? '' : base64_encode($iv . $tag . $cipher);
+    if ($cipher === false) return '';
+    $token = base64_encode($iv . $tag . $cipher);
+    return strlen($token) <= 65536 ? $token : '';
 }
 function read_token(string $token): ?array {
-    if (!crypto_available() || strlen($token) > 4096) return null;
+    if (!crypto_available() || strlen($token) > 65536) return null;
     $raw = base64_decode($token, true);
     if ($raw === false || strlen($raw) < 29) return null;
     $plain = openssl_decrypt(substr($raw, 28), 'aes-256-gcm', key(), OPENSSL_RAW_DATA, substr($raw, 0, 12), substr($raw, 12, 16), 'ytf:v1');
     if ($plain === false) return null;
     $config = json_decode($plain, true);
-    if (!is_array($config) || !isset($config['recipient'], $config['prefix'], $config['name_required'], $config['show_subject'], $config['show_consent'])
-        || !is_string($config['recipient']) || !is_email($config['recipient']) || !is_string($config['prefix'])
-        || !isset($config['expires']) || !is_int($config['expires']) || $config['expires'] < time()
-        || !is_bool($config['name_required']) || !is_bool($config['show_subject']) || !is_bool($config['show_consent'])) return null;
+    if (!is_array($config) || !is_string($config['recipient'] ?? null) || !is_email($config['recipient'])
+        || !is_string($config['prefix'] ?? null) || strlen($config['prefix']) > 400
+        || !isset($config['expires']) || !is_int($config['expires']) || $config['expires'] < time()) return null;
+    if (($config['kind'] ?? '') === 'form') {
+        if (!valid_form_token($config)) return null;
+    } elseif (isset($config['kind']) || !is_bool($config['name_required'] ?? null)
+        || !is_bool($config['show_subject'] ?? null) || !is_bool($config['show_consent'] ?? null)) return null;
     return $config;
 }
 function post_string(string $key): ?string {
@@ -89,25 +94,45 @@ function limited(string $scope, int $max): bool {
     set_transient($key, $count + 1, 10 * MINUTE_IN_SECONDS);
     return false;
 }
-function submit_contact(): void {
-    if (!supports_theme() || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !origin_allowed()) {
-        wp_send_json_error(['code' => 'unavailable'], 403);
+function verify_submission_request(): void {
+    if (!supports_theme() || ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') wp_send_json_error(['code'=>'unavailable'],403);
+    if (!origin_allowed()) wp_send_json_error(['code'=>'origin'],403);
+}
+function enforce_rate_limit(): void {
+    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
+    if (limited('ip:' . $ip, 4) || limited('site', 60)) wp_send_json_error(['code'=>'rate'],429);
+}
+function send_mail(string $recipient,string $subject,string $body,string $reply=''): bool {
+    if (!is_email($recipient)) return false;
+    $headers=['Content-Type: text/plain; charset=UTF-8'];
+    if ($reply !== '') {
+        if (!is_email($reply) || preg_match('/[\r\n]/',$reply)) return false;
+        $headers[]='Reply-To: '.$reply;
     }
+    try {
+        return (bool) wp_mail($recipient,sanitize_text_field($subject),$body,$headers);
+    } catch (\Throwable $e) {
+        return false;
+    }
+}
+function deliver_mail(string $recipient,string $subject,string $body,string $reply=''): void {
+    if (!send_mail($recipient,$subject,$body,$reply)) wp_send_json_error(['code'=>'delivery'],500);
+    wp_send_json_success(['code'=>'sent']);
+}
+function submit_contact(): void {
+    verify_submission_request();
     $token = post_string('token');
     $config = is_string($token) ? read_token($token) : null;
-    if (!$config) wp_send_json_error(['code' => 'unavailable'], 403);
+    if (!$config || isset($config['kind'])) wp_send_json_error(['code'=>'token'],403);
     $fields = [];
     foreach (['name','email','subject','message','consent','website'] as $field) $fields[$field] = post_string($field);
     $data = validate_submission($config, $fields);
     if (!$data) wp_send_json_error(['code' => 'invalid'], 400);
-    $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
-    if (limited('ip:' . $ip, 4) || limited('site', 60)) wp_send_json_error(['code' => 'rate'], 429);
+    enforce_rate_limit();
     $subject = sanitize_text_field($config['prefix']);
     if ($data['subject'] !== '') $subject .= ': ' . $data['subject'];
     $body = "Name: {$data['name']}\nEmail: {$data['email']}\n";
     if ($config['show_consent']) $body .= "Privacy acknowledgement: yes\n";
     $body .= "\nMessage:\n{$data['message']}";
-    $sent = wp_mail($config['recipient'], $subject, $body, ['Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $data['email']]);
-    if (!$sent) wp_send_json_error(['code' => 'delivery'], 500);
-    wp_send_json_success(['code' => 'sent']);
+    deliver_mail($config['recipient'],$subject,$body,$data['email']);
 }

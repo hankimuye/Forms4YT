@@ -1,0 +1,63 @@
+<?php
+namespace YOOtheme {
+    class Config {}
+    function app($id) {return new class {public function get($key,$default){return $GLOBALS['preview'];}};}
+}
+namespace {
+    define('ABSPATH',__DIR__);
+    define('DAY_IN_SECONDS',86400);
+    function wp_salt($scheme){return 'test-render-only';}
+    function get_current_blog_id(){return 1;}
+    function get_option($s){return 'admin@example.com';}
+    function is_email($s){return filter_var($s,FILTER_VALIDATE_EMAIL);}
+    function sanitize_text_field($v){return trim(strip_tags($v));}
+    function wp_json_encode($v,$flags=0){return json_encode($v,$flags);}
+    function wp_unique_id($p){static $id=0;return $p.(++$id);}
+    function esc_html($v){return htmlspecialchars($v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+    function esc_attr($v){return esc_html($v);}
+    function esc_url($v){return esc_html($v);}
+    function admin_url($p,$scheme='admin'){return '/wp-admin/'.$p;}
+    require __DIR__.'/../yt-forms/includes/contact.php';
+    require __DIR__.'/../yt-forms/includes/forms.php';
+    class ViewStub {
+        function el($tag,$attrs){return new class {
+            function __invoke($props,$attrs){return '<div>';}
+            function end(){return '</div>';}
+        };}
+        function render($props,$children){$attrs=[];ob_start();require __DIR__.'/../yt-forms/elements/form/templates/template.php';return ob_get_clean();}
+    }
+    function check($value,$label){if(!$value)throw new \Exception('FAIL '.$label);echo "PASS $label\n";}
+    $type=require __DIR__.'/../yt-forms/elements/form/element.php';
+    $props=$type['defaults'];
+    $child=static function($type,$label,$extra=[]){return (object)['type'=>'ytf_field','props'=>['field_type'=>$type,'label'=>$label]+$extra];};
+    $children=[
+        $child('text','Name',['required'=>true,'field_width'=>'1-2']),
+        $child('email','Email',['field_width'=>'1-2']),
+        $child('textarea','Message',['placeholder'=>'"<hello>','rows'=>'8']),
+        $child('select','Country',['options'=>"N & L\nBelgium"]),
+        $child('radio','Choice',['options'=>"One\nTwo",'required'=>true]),
+        $child('checkbox','Consent',['required'=>true]),
+        $child('number','Number'),$child('date','Date'),$child('tel','Telephone'),
+    ];
+    $view=new ViewStub;$GLOBALS['preview']=false;
+    $html=$view->render($props,$children);
+    check(strpos($html,'data-ytf-contact="live"')!==false,'live form');
+    check(strpos($html,'action="/wp-admin/admin-ajax.php"')!==false,'relative AJAX endpoint');
+    check(substr_count($html,'uk-width-1-2@s')===2,'responsive half widths');
+    check(strpos($html,'<textarea')!==false && strpos($html,'rows="8"')!==false,'textarea rows');
+    check(strpos($html,'N &amp; L')!==false,'escaped choice');
+    check(strpos($html,'type="radio"')!==false && strpos($html,'type="checkbox"')!==false,'choice controls');
+    check(strpos($html,'type="number"')!==false && strpos($html,'type="date"')!==false && strpos($html,'type="tel"')!==false,'typed controls');
+    check(preg_match('/name="token" value="([^"]+)"/',$html,$m)===1,'live token emitted');
+    $cfg=YTForms\read_token(html_entity_decode($m[1],ENT_QUOTES));
+    check(count($cfg['fields'])===9 && $cfg['fields'][3]['options'][0]==='N & L','token matches rendered schema');
+    $second=$view->render($props,$children);
+    preg_match('/id="(ytf-\d+-f1)"/',$html,$ids);preg_match('/id="(ytf-\d+-f1)"/',$second,$ids2);
+    check($ids[1]!==$ids2[1],'multiple forms have unique field IDs');
+    $GLOBALS['preview']=true;
+    $preview=$view->render($props,$children);
+    check(strpos($preview,'data-ytf-contact="disabled"')!==false && strpos($preview,'name="token" value=""')!==false,'preview cannot submit');
+    check(strpos($view->render($props,[]),'Add fields')!==false,'blank editor instruction');
+    $GLOBALS['preview']=false;
+    check(strpos($view->render($props,[]),'<form')===false,'blank published form unavailable');
+}

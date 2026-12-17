@@ -1,0 +1,26 @@
+const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
+const script=fs.readFileSync('yt-forms/assets/contact.js','utf8');
+let submit;let response;let calls=0;let options;let reset=0;
+const button={disabled:true};
+const status={textContent:'',className:'',classList:{add(){}}};
+class Form{
+ constructor(){this.dataset={ytfContact:'live',success:'Sent',error:'Failed'};this.action='/wp-admin/admin-ajax.php'}
+ matches(){return true;}
+ querySelector(q){return q.startsWith('button')?button:status}
+ reset(){reset++}
+}
+const form=new Form();
+const document={readyState:'complete',querySelectorAll:()=>[button],addEventListener:(event,fn)=>{if(event==='submit')submit=fn;}};
+const context={document,HTMLFormElement:Form,FormData:class{constructor(){return [['action','ytf_form']]}},URLSearchParams,console:{warn(){}},fetch:async(url,opts)=>{calls++;options=opts;if(response instanceof Error)throw response;return response;}};
+vm.runInNewContext(script,context);
+(async()=>{
+ assert.equal(button.disabled,false);
+ async function send(r){response=r;await submit({target:form,preventDefault(){}});assert.equal(button.disabled,false);assert.equal(form.dataset.busy,undefined)}
+ await send({ok:true,status:200,json:async()=>({success:true})});assert.equal(status.textContent,'Sent');assert.equal(reset,1);assert.equal(options.body.toString(),'action=ytf_form');
+ await send({ok:false,status:500,json:async()=>({success:false,data:{code:'delivery'}})});assert.match(status.textContent,/delivery/);assert.equal(reset,1);
+ await send({ok:false,status:403,json:async()=>{throw Error('HTML')}});assert.match(status.textContent,/http_403/);
+ await send(new Error('network'));assert.match(status.textContent,/network/);
+ await send({ok:false,status:400,json:async()=>({success:false,data:{code:'invalid'}})});assert.match(status.textContent,/check the required fields/);
+ form.dataset.ytfContact='disabled';await send({});assert.equal(calls,5);
+ console.log('PASS frontend success, delivery failure, blocked endpoint, network failure, validation, disabled preview');
+})().catch(err=>{console.error(err);process.exit(1)});

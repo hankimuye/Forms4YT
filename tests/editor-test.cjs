@@ -10,9 +10,15 @@ const result=callback({result:[{name:'Another extension'}]});assert.equal(result
 assert.equal(callback({result:[{name:'Forms'}]}),undefined);
 const component=result[0].component;
 const h=(tag, props, children)=>({tag,props,children});
-let emitted;const instance={builder:{types:{ytf_contact:{name:'ytf_contact',icon:'test.svg'}},make:name=>({type:name,props:{}})},$emit:(...args)=>{emitted=args;}};
+let emitted;const instance={builder:{types:{ytf_form:{name:'ytf_form',icon:'test.svg'},ytf_field:{name:'ytf_field'}},make:name=>({type:name,props:{field_width:'1-1'},children:[]})},$emit:(...args)=>{emitted=args;}};
+instance.choose=component.methods.choose.bind(instance);
 const view=component.render.call(instance,h);
 view.children[1].children[0].props.on.click();
-assert.equal(emitted[0],'resolve');assert.equal(emitted[1].type,'ytf_contact');
+assert.equal(emitted[0],'resolve');assert.equal(emitted[1].type,'ytf_form');assert.equal(emitted[1].children.length,0);
+view.children[1].children[1].props.on.click();
+assert.equal(emitted[1].children.length,4);
+assert.equal(emitted[1].children[1].props.field_type,'email');
+assert.equal(emitted[1].children[3].props.field_type,'textarea');
+assert.equal(emitted[1].children[3].props.required,true);
 const missing=component.render.call({builder:{types:{}}},h);assert.equal(missing.props.attrs.role,'alert');
 console.log('PASS editor registration timing, native hook, ordering, duplicate protection, insertion contract, missing-element handling');

@@ -14,3 +14,12 @@ foreach ($type->fieldset['default']['fields'] as $tab) {
  }
 }
 echo "PASS actual YOOtheme Builder registration, type, defaults, templates, fieldset references\n";
+$form=$builder->getType('ytf_form'); $field=$builder->getType('ytf_field');
+if (!$form->element || !$form->container || $form->fields['fields']['item']!=='ytf_field' || $field->element || !is_file($form->templates['render'])) throw new Exception('Form/field configuration failed');
+foreach ($form->fieldset['default']['fields'] as $tab) {
+ foreach ($tab['fields'] as $item) {
+   foreach (is_array($item)?$item['fields']:[$item] as $name) if (!array_key_exists($name,$form->fields)) throw new Exception('Missing form field '.$name);
+ }
+}
+foreach ($field->fieldset['default']['fields'] as $name) if (!array_key_exists($name,$field->fields)) throw new Exception('Missing field property '.$name);
+echo "PASS native container and field definition, content-items references\n";

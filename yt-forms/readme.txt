@@ -1,51 +1,64 @@
 === YT Forms ===
-Version: 0.1.0-beta.1
+Version: 0.2.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-First beta: a configurable native Contact Form builder element.
-The Forms tab is appended to the three built-in element-library tabs via
-YOOtheme's elementsModalTabs extension event. Contact Form is also available
-in Elements > Forms as a fallback. No theme files are replaced or modified.
+Create custom email forms directly in the native Forms tab.
+Choose Blank Form or Contact Form (an editable starting layout). Add, edit,
+duplicate, remove and drag fields in the Content tab using the native item list.
+Field types: text, email, telephone, number, textarea, dropdown, radio buttons,
+single checkbox and date. Choose labels, placeholders (where applicable),
+help text, required status, choices (one per line) and responsive field widths.
+One third, half and full widths stack on phones. Up to 20 fields, 12 distinct
+choices per dropdown/radio field. A blank form is disabled until fields are added.
+The first populated email field is the Reply-To address; an email field is
+not required. The original 0.1 Contact Form element still renders and submits
+without migration. New Contact Form presets are fully editable Form Builder
+instances; the older fixed element remains under Elements > Forms.
 
 INSTALL AND TEST ON A STAGING SITE
-1. Upload this ZIP through Plugins > Add New > Upload Plugin; activate YT Forms.
-2. Open YOOtheme > Pages and open an existing or test page in the Builder.
-3. Add an element; select Forms (after My Presets), then Contact Form.
-4. Configure the recipient (one address; blank uses WordPress admin email),
-   labels, optional subject/privacy acknowledgement, success/error text and
-   layout/styling. Required email and message cannot be disabled in this release.
-5. Save, leave the editor, and open the published page in a private window.
-6. Send a test message. Verify actual receipt, including Reply-To, and test
-   required fields, optional subject, privacy acknowledgement and a second form
-   on the same page. Confirm the editor preview cannot submit.
-7. Test on a mobile viewport and test both field layouts. If mail fails, check
-   the site's SMTP/mail configuration and any spam filters.
+1. Upload this ZIP through Plugins > Add New > Upload Plugin; activate or replace YT Forms.
+2. Go to Tools > YT Forms and click Send test email. Check the administration
+   email inbox and spam folder. This tests WordPress independently of the form.
+3. Open YOOtheme > Pages and open a test page in the Builder.
+4. Add an element; select Forms (after My Presets), then Blank Form or Contact Form.
+5. In Content, click Add Field, configure it, and drag it to reorder.
+   Set recipient (one address; blank uses WordPress admin email), email subject,
+   button label, messages and appearance. Existing contact forms can be tested too.
+6. Save, leave the editor, clear page cache and open the published page in a private window.
+7. Test actual receipt, Reply-To, field validation, choice validation, the mobile
+   layout, multiple forms, and preview (no submission).
+8. If an error appears, note its YT Forms code. See Tools > YT Forms for the
+   explanation. If the independent mail test fails, check hosting/mail service
+   or configure an SMTP plugin. If the mail test succeeds and a form still fails,
+   investigate its recipient, error code, request or server mail logs.
+   The mail test does not guarantee delivery to other recipients.
 
 DELIVERY AND PRIVACY
 The visitor's email is Reply-To; sender is managed by WordPress/mail plugins.
 The plugin does not retain message submissions in the WordPress database.
-Mail systems and other installed plugins may independently log or retain mail.
-Encrypted authenticated configuration prevents changing recipient via POST.
-A hidden honeypot, server-side validation, same-origin check when Origin is
-present, and best-effort per-IP/site transient limits provide basic spam defense.
-The transient counters are keyed using a salted hash and may race under load.
+Mail systems and installed plugins may independently log or retain mail.
+Encrypted authenticated configuration prevents changing recipient and field
+schema via POST. Basic spam defense: a hidden honeypot, server-side validation,
+origin check when Origin is present and best-effort per-IP/site transient limits.
+Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
 (which also invalidates existing sessions). No attachments, CAPTCHA, database
-inbox, autoresponder, or arbitrary field ordering in this beta.
+inbox, autoresponder, checkbox groups, conditional logic or multipage forms yet.
 JavaScript is required for asynchronous submission; no sending in preview.
 WordPress reporting wp_mail success is not a guarantee of actual inbox delivery.
-The optional acknowledgement text is customizable; this is not a legal
-compliance guarantee.
+Optional checkbox labels can describe privacy acknowledgement, but this is not
+a legal compliance guarantee.
 
 COMPATIBILITY
 Targeted to 5.0.58; the extension fails closed on other YOOtheme versions.
 Do not update YOOtheme on a production site relying on these forms until
 the new version is qualified. Deactivation removes the custom element renderer.
-Use a staging/test page before production. Editor and mail delivery are not
-yet tested on a live WordPress installation. PHP syntax, mocked WordPress
-submission, actual theme Builder registration, and simulated native editor
-tab insertion have been tested. There are no external scripts or services.
+Use staging before production. Editor and mail delivery are not yet tested on
+a live site for this version. Tests cover PHP syntax, mocked WordPress
+submission, actual theme Builder registration, simulated native editor tab
+insertion, rendered form schema and controls, and frontend response handling.
+There are no external scripts or services.

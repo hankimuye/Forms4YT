@@ -1,0 +1,22 @@
+<?php
+// Share the contact form's existing visual and delivery settings.
+$base = require __DIR__ . '/../contact/element.php';
+$base['name'] = 'ytf_form';
+$base['title'] = 'Form Builder';
+$base['container'] = true;
+$base['templates'] = ['render' => __DIR__.'/templates/template.php', 'content' => __DIR__.'/templates/content.php'];
+foreach (['name_label','name_required','email_label','show_subject','subject_label','message_label','show_consent','consent_text','layout','message_rows'] as $name) {
+    unset($base['defaults'][$name],$base['fields'][$name]);
+}
+$base['defaults']['mail_subject'] = 'Website form submission';
+$base['fields']['fields'] = [
+    'label' => 'Fields', 'type' => 'content-items', 'button' => 'Add Field', 'title' => 'label', 'item' => 'ytf_field',
+];
+$base['fields']['mail_subject']['label'] = 'Email subject';
+$base['fieldset']['default']['fields'][0]['fields'] = [
+    'fields',
+    ['label'=>'Email delivery','type'=>'group','divider'=>true,'fields'=>['recipient','mail_subject']],
+    ['label'=>'Messages','type'=>'group','fields'=>['button_label','success_message','error_message']],
+];
+$base['fieldset']['default']['fields'][1]['fields'] = array_values(array_diff($base['fieldset']['default']['fields'][1]['fields'], ['layout','message_rows']));
+return $base;

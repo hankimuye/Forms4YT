@@ -14,7 +14,7 @@ $required = !empty($props['name_required']);
 $columns = $props['layout'] === 'columns';
 ?>
 <?= $el($props, $attrs) ?>
-<form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php')) ?>"
+<form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php', 'relative')) ?>"
     data-ytf-contact="<?= $token !== '' ? 'live' : 'disabled' ?>"
     data-success="<?= esc_attr(text($props['success_message'] ?? '', 'Thank you. Your message has been sent.')) ?>"
     data-error="<?= esc_attr(text($props['error_message'] ?? '', 'Your message could not be sent. Please try again later.')) ?>">

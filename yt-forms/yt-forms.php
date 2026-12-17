@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: YT Forms
- * Description: Contact forms for the YOOtheme Pro 5.0.58 page builder.
- * Version: 0.1.0-beta.1
+ * Description: Custom forms for the YOOtheme Pro 5.0.58 page builder.
+ * Version: 0.2.0-beta.1
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * Text Domain: yt-forms
@@ -10,8 +10,10 @@
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
 require_once __DIR__ . '/includes/contact.php';
+require_once __DIR__ . '/includes/forms.php';
+require_once __DIR__ . '/includes/diagnostics.php';
 
-const VERSION = '0.1.0-beta.1';
+const VERSION = '0.2.0-beta.1';
 function supports_theme(): bool {
     $theme = wp_get_theme(get_template());
     return $theme->exists() && $theme->get('Name') === 'YOOtheme'
@@ -43,3 +45,5 @@ function notice(): void {
 add_action('admin_notices', __NAMESPACE__ . '\\notice');
 add_action('wp_ajax_ytf_contact', __NAMESPACE__ . '\\submit_contact');
 add_action('wp_ajax_nopriv_ytf_contact', __NAMESPACE__ . '\\submit_contact');
+add_action('wp_ajax_ytf_form', __NAMESPACE__ . '\\submit_form');
+add_action('wp_ajax_nopriv_ytf_form', __NAMESPACE__ . '\\submit_form');

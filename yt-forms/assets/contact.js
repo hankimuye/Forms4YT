@@ -18,20 +18,23 @@
         status.textContent = 'Sending…';
         status.className = 'uk-margin-small-top ytf-status';
         try {
-            const response = await fetch(form.action, {method: 'POST', credentials: 'same-origin', body: new FormData(form), cache: 'no-store'});
-            const result = await response.json();
-            if (response.ok && result.success === true) {
+            const response = await fetch(form.action, {method: 'POST', credentials: 'same-origin', body: new URLSearchParams(new FormData(form)), cache: 'no-store'});
+            let result;
+            try { result = await response.json(); } catch (_) { result = null; }
+            if (response.ok && result && result.success === true) {
                 status.classList.add('uk-text-success');
                 status.textContent = form.dataset.success;
                 form.reset();
             } else {
                 status.classList.add('uk-text-danger');
-                const code = result.data && result.data.code;
-                status.textContent = code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error;
+                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
+                console.warn('YT Forms submission failed:', code, response.status);
+                status.textContent = code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
             }
         } catch (_) {
             status.classList.add('uk-text-danger');
-            status.textContent = form.dataset.error;
+            console.warn('YT Forms submission failed: network');
+            status.textContent = form.dataset.error + ' (YT Forms: network)';
         } finally {
             delete form.dataset.busy;
             button.disabled = false;

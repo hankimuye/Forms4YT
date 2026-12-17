@@ -1,6 +1,7 @@
 <?php
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/actions.php';
 
 function crypto_available(): bool {
     return function_exists('openssl_encrypt') && function_exists('openssl_decrypt')
@@ -19,8 +20,11 @@ function mail_config(array $props): ?array {
     if (!is_email($recipient)) return null;
     $prefix = text($props['mail_subject'] ?? '', 'Website contact form');
     if (strlen($prefix) > 400) return null;
+    $actions = submission_actions_config($props);
+    if ($actions===null) return null;
     return [
         'recipient' => $recipient,
+        'actions' => $actions,
         'prefix' => $prefix,
         'name_required' => !empty($props['name_required']),
         'show_subject' => !empty($props['show_subject']),
@@ -48,6 +52,7 @@ function read_token(string $token): ?array {
     if (!is_array($config) || !is_string($config['recipient'] ?? null) || !is_email($config['recipient'])
         || !is_string($config['prefix'] ?? null) || strlen($config['prefix']) > 400
         || !isset($config['expires']) || !is_int($config['expires']) || $config['expires'] < time()) return null;
+    if (array_key_exists('actions',$config) && !valid_actions($config['actions'])) return null;
     if (($config['kind'] ?? '') === 'form') {
         if (!valid_form_token($config)) return null;
     } elseif (isset($config['kind']) || !is_bool($config['name_required'] ?? null)
@@ -134,5 +139,5 @@ function submit_contact(): void {
     $body = "Name: {$data['name']}\nEmail: {$data['email']}\n";
     if ($config['show_consent']) $body .= "Privacy acknowledgement: yes\n";
     $body .= "\nMessage:\n{$data['message']}";
-    deliver_mail($config['recipient'],$subject,$body,$data['email']);
+    finish_submission($config,$subject,$body,$data['email']);
 }

@@ -61,7 +61,7 @@ function form_config(array $props,array $fields): ?array {
     // Keep only submission-related configuration in the encrypted token.
     $signed = [];
     foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options']));
-    $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed];
+    $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed,'actions'=>$base['actions']];
     return valid_form_token($config)?$config:null;
 }
 function valid_form_token(array $config): bool {
@@ -72,6 +72,10 @@ function valid_form_token(array $config): bool {
             || !is_array($field['options']??null) || count($field['options'])>MAX_CHOICES) return false;
         foreach ($field['options'] as $option) if (!is_string($option) || $option==='' || strlen($option)>120) return false;
         if (in_array($field['type'],CHOICE_TYPES,true) && (!$field['options'] || count(array_unique($field['options']))!==count($field['options']))) return false;
+    }
+    if (!empty($config['actions']['confirmation'])) {
+        foreach ($config['fields'] as $field) if ($field['type']==='email' && $field['required']) return true;
+        return false;
     }
     return true;
 }
@@ -167,5 +171,5 @@ function submit_form(): void {
     $data=validate_form($config,$values);
     if (!$data) wp_send_json_error(['code'=>'invalid'],400);
     enforce_rate_limit();
-    deliver_mail($config['recipient'],$config['prefix'],$data['body'],$data['reply']);
+    finish_submission($config,$config['prefix'],$data['body'],$data['reply']);
 }

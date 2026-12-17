@@ -1,10 +1,12 @@
 === YT Forms ===
-Version: 0.3.0-beta.1
+Version: 0.4.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-Version 0.3.0-beta.1 adds checkbox groups, time and URL fields, headings and
+Version 0.4.0-beta.1 adds optional confirmation emails, same-site redirects and
+submission storage with retention and an administrator-only inbox.
+Version 0.3.0-beta.1 added checkbox groups, time and URL fields, headings and
 descriptions, inline choices, more field widths and configurable spacing.
 The 0.2.1 fix for the submission URL is retained.
 
@@ -33,10 +35,15 @@ INSTALL AND TEST ON A STAGING SITE
 5. In Content, click Add Field, configure it, and drag it to reorder.
    Set recipient (one address; blank uses WordPress admin email), email subject,
    button label, messages and appearance. Existing contact forms can be tested too.
-6. Save, leave the editor, clear page cache and open the published page in a private window.
-7. Test actual receipt, Reply-To, field validation, multiple checkbox selections, time, URL, the mobile
+6. In Actions, optionally enable confirmation (requires a required email field),
+   redirect to a page on the same origin, or save submissions with a retention
+   period of 7, 30, 90 or 365 days (default 30). All are disabled by default.
+   Test each option independently and together. View and delete saved messages
+   through Tools > YT Forms Submissions. Check both email inboxes.
+7. Save, leave the editor, clear page cache and open the published page in a private window.
+8. Test actual receipt, Reply-To, field validation, multiple checkbox selections, time, URL, the mobile
    layout, multiple forms, and preview (no submission).
-8. If an error appears, note its YT Forms code. See Tools > YT Forms for the
+9. If an error appears, note its YT Forms code. See Tools > YT Forms for the
    explanation. If the independent mail test fails, check hosting/mail service
    or configure an SMTP plugin. If the mail test succeeds and a form still fails,
    investigate its recipient, error code, request or server mail logs.
@@ -44,7 +51,25 @@ INSTALL AND TEST ON A STAGING SITE
 
 DELIVERY AND PRIVACY
 The visitor's email is Reply-To; sender is managed by WordPress/mail plugins.
-The plugin does not retain message submissions in the WordPress database.
+Storage is opt-in per form. If enabled, sanitized submission text, form label,
+UTC timestamps and mail action statuses are saved in a site-specific WordPress
+database table (no visitor IP or token). Notification and confirmation content
+are not encrypted in the database; secure your database and backups. Only users
+with manage_options can access or delete stored messages through the plugin.
+Expired rows are hidden and deleted by daily WP-Cron or when an administrator
+opens the submissions page. Cleanup requires the plugin to remain active and
+WP-Cron to run; backups and external mail systems may retain data longer.
+Disabling storage does not erase existing records. No automatic deletion on
+plugin deactivation or uninstall. Retention is set at the time of submission.
+The primary notification is always attempted; confirmation uses a fixed
+administrator-authored plain-text message and the first completed email field.
+Confirmation is best-effort rate limited to two per destination per ten minutes.
+If storage is enabled, saving is attempted before mail. A storage failure stops
+delivery; if a message was saved but notification failed, or a confirmation
+fails, the visitor receives a partial-success warning with no redirect. Do not
+retry such a submission automatically. If storage is off and the notification
+fails, the form reports failure. Redirects require all enabled actions to succeed
+and are restricted to the site's origin.
 Mail systems and installed plugins may independently log or retain mail.
 Encrypted authenticated configuration prevents changing recipient and field
 schema via POST. Basic spam defense: a hidden honeypot, server-side validation,
@@ -53,8 +78,9 @@ Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
-(which also invalidates existing sessions). No attachments, CAPTCHA, database
-inbox, autoresponder, conditional logic or multipage forms yet.
+(which also invalidates existing sessions). No attachments, CAPTCHA, conditional logic, bulk export or multipage forms yet.
+Previously issued tokens can continue using old action settings for up to 7 days;
+clear page caches promptly when changing settings.
 JavaScript is required for asynchronous submission; no sending in preview.
 WordPress reporting wp_mail success is not a guarantee of actual inbox delivery.
 Optional checkbox labels can describe privacy acknowledgement, but this is not

@@ -8,6 +8,9 @@ return [
         'content' => __DIR__ . '/templates/content.php',
     ],
     'defaults' => [
+        'confirmation_enabled' => false, 'confirmation_subject' => 'Thank you for your message',
+        'confirmation_body' => 'We have received your message and will respond as soon as possible.',
+        'redirect_enabled' => false, 'redirect_url' => '', 'storage_enabled' => false, 'retention_days' => '30',
         'recipient' => '', 'mail_subject' => 'Website contact form',
         'name_label' => 'Name', 'email_label' => 'Email address',
         'subject_label' => 'Subject', 'message_label' => 'Message',
@@ -19,6 +22,13 @@ return [
         'form_size' => '', 'message_rows' => '6', 'margin_top' => 'default', 'margin_bottom' => 'default',
     ],
     'fields' => [
+        'confirmation_enabled' => ['type'=>'checkbox','text'=>'Send a confirmation email to the visitor'],
+        'confirmation_subject' => ['label'=>'Confirmation subject','show'=>'confirmation_enabled'],
+        'confirmation_body' => ['label'=>'Confirmation message','type'=>'textarea','show'=>'confirmation_enabled','description'=>'Plain text only. Sent to the first completed email field. A required email field is needed.'],
+        'redirect_enabled' => ['type'=>'checkbox','text'=>'Redirect after successful submission'],
+        'redirect_url' => ['label'=>'Destination','show'=>'redirect_enabled','description'=>'Use a path starting with / or a full URL on this same website.','attrs'=>['placeholder'=>'/thank-you/']],
+        'storage_enabled' => ['type'=>'checkbox','text'=>'Save submissions in WordPress'],
+        'retention_days' => ['label'=>'Retention period','type'=>'select','show'=>'storage_enabled','options'=>['7 days'=>'7','30 days'=>'30','90 days'=>'90','365 days'=>'365'],'description'=>'Saved messages are accessible under Tools → YT Forms Submissions.'],
         'recipient' => ['label' => 'Recipient email', 'description' => 'Leave empty to use the WordPress administration email. Use one address only.', 'attrs' => ['placeholder' => 'name@example.com']],
         'mail_subject' => ['label' => 'Email subject prefix'],
         'name_label' => ['label' => 'Name label'],
@@ -53,6 +63,11 @@ return [
             ['label' => 'Messages', 'type' => 'group', 'fields' => ['button_label', 'success_message', 'error_message']],
         ]],
         ['title' => 'Settings', 'fields' => ['layout', 'form_size', 'message_rows', 'button_style', 'button_fullwidth', 'margin_top', 'margin_bottom', 'maxwidth', 'maxwidth_breakpoint', 'block_align', 'block_align_breakpoint', 'block_align_fallback', 'visibility']],
+        ['title' => 'Actions', 'fields' => [
+            ['label'=>'Confirmation email','type'=>'group','divider'=>true,'fields'=>['confirmation_enabled','confirmation_subject','confirmation_body']],
+            ['label'=>'Redirect','type'=>'group','divider'=>true,'fields'=>['redirect_enabled','redirect_url']],
+            ['label'=>'Submission storage','type'=>'group','fields'=>['storage_enabled','retention_days']],
+        ]],
         ['title' => 'Advanced', 'fields' => ['name', 'status', 'id', 'class', 'attributes', 'css']],
     ]]],
 ];

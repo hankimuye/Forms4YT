@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Forms
  * Description: Custom forms for the YOOtheme Pro 5.0.58 page builder.
- * Version: 0.3.0-beta.1
+ * Version: 0.4.0-beta.1
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * Text Domain: yt-forms
@@ -12,8 +12,13 @@ if (!defined('ABSPATH')) exit;
 require_once __DIR__ . '/includes/contact.php';
 require_once __DIR__ . '/includes/forms.php';
 require_once __DIR__ . '/includes/diagnostics.php';
+require_once __DIR__ . '/includes/storage.php';
+add_action('admin_menu', __NAMESPACE__ . '\\storage_menu');
+add_action('admin_init', __NAMESPACE__ . '\\storage_admin_init');
+add_action('ytf_cleanup_submissions', __NAMESPACE__ . '\\cleanup_submissions');
+add_action('admin_post_ytf_delete_submission', __NAMESPACE__ . '\\delete_submission_action');
 
-const VERSION = '0.3.0-beta.1';
+const VERSION = '0.4.0-beta.1';
 function supports_theme(): bool {
     $theme = wp_get_theme(get_template());
     return $theme->exists() && $theme->get('Name') === 'YOOtheme'

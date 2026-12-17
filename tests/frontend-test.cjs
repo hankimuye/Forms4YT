@@ -13,7 +13,9 @@ class Form{
 }
 const form=new Form();
 const document={readyState:'complete',querySelectorAll:()=>[button],addEventListener:(event,fn)=>{if(event==='submit')submit=fn;}};
-const context={document,HTMLFormElement:Form,FormData:class{constructor(){return formEntries}},URLSearchParams,console:{warn(){}},fetch:async(endpoint,opts)=>{calls++;url=endpoint;options=opts;if(response instanceof Error)throw response;return response;}};
+let navigated=[];
+const window={location:{href:"https://example.com/form",origin:"https://example.com",assign:url=>navigated.push(url)}};
+const context={window,URL,document,HTMLFormElement:Form,FormData:class{constructor(){return formEntries}},URLSearchParams,console:{warn(){}},fetch:async(endpoint,opts)=>{calls++;url=endpoint;options=opts;if(response instanceof Error)throw response;return response;}};
 vm.runInNewContext(script,context);
 (async()=>{
  assert.equal(button.disabled,false);
@@ -28,6 +30,10 @@ vm.runInNewContext(script,context);
  groups=[{querySelector(){return {checked:true}}}];
  formEntries=[['action','ytf_form'],['ytf_fields[f2][]','Music'],['ytf_fields[f2][]','Art']];
  await send({ok:true,status:200,json:async()=>({success:true})});assert.equal(calls,6);assert.deepEqual(options.body.getAll('ytf_fields[f2][]'),['Music','Art']);
- form.dataset.ytfContact='disabled';await send({});assert.equal(calls,6);
+ await send({ok:true,status:200,json:async()=>({success:true,data:{code:'sent',redirect:'/thanks/'}})});assert.deepEqual(navigated,['https://example.com/thanks/']);
+ await send({ok:true,status:200,json:async()=>({success:true,data:{code:'partial',redirect:'/ignored/'}})});assert.match(status.textContent,/received/);assert.equal(navigated.length,1);
+ await send({ok:true,status:200,json:async()=>({success:true,data:{code:'sent',redirect:'https://evil.example/'}})});assert.equal(navigated.length,1);
+ await send({ok:false,status:500,json:async()=>({success:false,data:{code:'storage'}})});assert.match(status.textContent,/storage/);
+ form.dataset.ytfContact='disabled';await send({});assert.equal(calls,10);
  console.log('PASS clobbered form.action, frontend success, delivery failure, blocked endpoint, network failure, validation, required checkbox groups, disabled preview');
 })().catch(err=>{console.error(err);process.exit(1)});

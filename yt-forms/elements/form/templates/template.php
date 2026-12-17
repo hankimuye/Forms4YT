@@ -73,7 +73,7 @@ $el = $this->el('div',['class'=>['el-element']]);
         <button class="<?= esc_attr('el-button uk-button uk-button-'.$style.(!empty($props['button_fullwidth'])?' uk-width-1-1':'')) ?>" type="submit" disabled><?= esc_html(text($props['button_label']??'','Send message')) ?></button>
         <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
     </div>
-    <?php if ($preview): ?><p class="uk-text-meta"><?= $config?'Preview only. Publish the page to enable sending.':(!$has_inputs?'Add at least one input field to enable sending.':'Check the recipient email and subject.') ?></p>
+    <?php if ($preview): ?><p class="uk-text-meta"><?= $config?'Preview only. Publish the page to enable sending.':(!$has_inputs?'Add at least one input field to enable sending.':'Check the recipient, subject and Actions settings. Confirmation requires a required email field.') ?></p>
     <?php elseif (!$token): ?><p class="uk-text-meta">This form is temporarily unavailable.</p><?php endif; ?>
     <noscript><p>JavaScript is required to send this form.</p></noscript>
 </form>

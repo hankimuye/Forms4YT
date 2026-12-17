@@ -18,7 +18,7 @@ function set_transient($k,$v,$t) { $GLOBALS['transients'][$k] = $v; return true;
 class JsonResponse extends Exception { public $data; public $status; public function __construct($data,$status) {$this->data=$data;$this->status=$status;} }
 function wp_send_json_error($d,$s=400) {throw new JsonResponse($d,$s);}
 function wp_send_json_success($d) {throw new JsonResponse($d,200);}
-function wp_mail($to,$subject,$body,$headers) { $GLOBALS['mail'] = [$to,$subject,$body,$headers]; return $GLOBALS['mail_ok']??true; }
+function wp_mail($to,$subject,$body,$headers) { $GLOBALS['mail'] = [$to,$subject,$body,$headers]; if (!empty($GLOBALS['mail_sequence'])) return array_shift($GLOBALS['mail_sequence']); return $GLOBALS['mail_ok']??true; }
 require __DIR__.'/../yt-forms/includes/contact.php';
 require __DIR__.'/../yt-forms/includes/forms.php';
 function check($value,$label) { if (!$value) throw new Exception('FAIL '.$label); echo "PASS $label\n"; }

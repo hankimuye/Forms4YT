@@ -30,12 +30,14 @@ function diagnostics_page(): void {
         <h2>Form submission errors</h2>
         <ul>
             <li><code>delivery</code>: WordPress did not accept the email. Run the mail test above.</li>
+            <li><code>storage</code>: saving the submission failed; no email was sent. Check the WordPress database.</li>
+            <li><code>partial</code>: submission was received, but one or more follow-up actions failed. Do not resend automatically.</li>
             <li><code>token</code>: reload the published page and clear its page cache.</li>
             <li><code>origin</code>: the page origin does not match the WordPress site URL.</li>
             <li><code>http_403</code>, <code>http_500</code> or other HTTP errors: check security plugins, firewall and server logs.</li>
             <li><code>network</code>: the browser could not reach the submission endpoint.</li>
         </ul>
-        <p>YT Forms does not retain message contents or SMTP credentials.</p>
+        <p>YT Forms saves message contents only when storage is enabled for a form. Administrators can view and delete saved messages under Tools → YT Forms Submissions. SMTP credentials are not stored by this plugin.</p>
     </div>
     <?php
 }

@@ -38,12 +38,26 @@
             let result;
             try { result = await response.json(); } catch (_) { result = null; }
             if (response.ok && result && result.success === true) {
-                status.classList.add('uk-text-success');
-                status.textContent = form.dataset.success;
                 form.reset();
+                const data = result.data || {};
+                if (data.code === 'partial') {
+                    status.classList.add('uk-text-warning');
+                    status.textContent = 'Your submission was received, but a follow-up action could not be completed. Please do not submit it again.';
+                } else {
+                    status.classList.add('uk-text-success');
+                    status.textContent = form.dataset.success;
+                    if (data.code === 'sent' && typeof data.redirect === 'string' && data.redirect) {
+                        try {
+                            const destination = new URL(data.redirect, window.location.href);
+                            if (destination.origin === window.location.origin && ['http:', 'https:'].includes(destination.protocol)) {
+                                window.location.assign(destination.href);
+                            }
+                        } catch (_) { /* Keep success message if destination is invalid. */ }
+                    }
+                }
             } else {
                 status.classList.add('uk-text-danger');
-                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
+                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
                 console.warn('YT Forms submission failed:', code, response.status);
                 status.textContent = code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
             }

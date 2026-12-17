@@ -50,7 +50,7 @@ $columns = $props['layout'] === 'columns';
     <input type="hidden" name="token" value="<?= esc_attr($token) ?>">
     <button class="<?= esc_attr('el-button uk-button uk-button-' . $style . (!empty($props['button_fullwidth']) ? ' uk-width-1-1' : '')) ?>" type="submit" disabled><?= $label('button_label', 'Send message') ?></button>
     <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
-    <?php if ($preview) : ?><p class="uk-text-meta"><?= $config ? 'Preview only. Publish the page to enable sending.' : 'Enter a valid recipient email address and a shorter email subject prefix.' ?></p>
+    <?php if ($preview) : ?><p class="uk-text-meta"><?= $config ? 'Preview only. Publish the page to enable sending.' : 'Check the recipient, email subject and Actions settings.' ?></p>
     <?php elseif (!$token) : ?><p class="uk-text-meta">This contact form is temporarily unavailable.</p><?php endif; ?>
     <noscript><p>JavaScript is required to send this form.</p></noscript>
 </form>

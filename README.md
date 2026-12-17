@@ -3,9 +3,9 @@
 ![Forms4YT logo](branding/icon.svg)
 
 A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
-**1.0.0-rc.4** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
+**1.0.0-rc.5** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
 Form Builder, editable Contact Form starter, and WordPress mail diagnostic.
-The WordPress Plugins list provides Settings and Submissions shortcuts. The storage setting also explains where saved submissions appear. An optional submit-button icon with left/right placement uses YOOtheme’s native icon picker. This release candidate also adds WordPress locale-based English/Dutch visitor, builder and administrative UI localization, plus accessibility improvements. Optional Cloudflare Turnstile, local invisible tickets and arithmetic questions remain available. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This release candidate requires live staging acceptance before the stable release.
+The Forms4YT logo appears in WordPress settings and in the native builder element icons. The WordPress Plugins list provides Settings and Submissions shortcuts. The storage setting also explains where saved submissions appear. An optional submit-button icon with left/right placement uses YOOtheme’s native icon picker. This release candidate also adds WordPress locale-based English/Dutch visitor, builder and administrative UI localization, plus accessibility improvements. Optional Cloudflare Turnstile, local invisible tickets and arithmetic questions remain available. Restricted file uploads as owner email attachments remain available. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This release candidate requires live staging acceptance before the stable release.
 
 - Source: `yt-forms/`
 - Installation, compatibility, security limitations and manual testing:
@@ -25,7 +25,7 @@ into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
 stage="$(mktemp -d)"
 cp -R yt-forms "$stage/"
 cp LICENSE "$stage/yt-forms/"
-output="$PWD/YT_Forms_1.0.0-rc.4.zip"
+output="$PWD/YT_Forms_1.0.0-rc.5.zip"
 (cd "$stage" && zip -qr "$output" yt-forms)
 rm -r "$stage"
 ```
@@ -59,6 +59,7 @@ node tests/spam-frontend-test.cjs
 node tests/turnstile-frontend-test.cjs
 node tests/accessibility-frontend-test.cjs
 python3 tests/translations-test.py
+python3 tests/branding-test.py
 # Optional actual Chromium accessibility fixture:
 python3 tests/accessibility-browser-test.py
 # Optional real-browser test (Playwright and Chromium required):

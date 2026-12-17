@@ -1,9 +1,10 @@
 === YT Forms ===
-Version: 1.0.0-rc.4
+Version: 1.0.0-rc.5
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
+Version 1.0.0-rc.5 adds the Forms4YT logo in WordPress settings and matching native-sized outline icons in the YOOtheme builder; field icons retain their own motif.
 Version 1.0.0-rc.4 adds Settings and Submissions shortcuts directly beneath YT Forms in the WordPress Plugins list, and shows the storage location before storage is enabled. Both shortcuts are administrator-only and localized.
 Version 1.0.0-rc.3 adds an optional native icon picker under form Settings → Button icon and Icon position (left/right). Existing buttons remain text-only. The icon is decorative; the text label and actual submit element are retained. The installed YOOtheme icon library is used, including registered third-party icons when available.
 Version 1.0.0-rc.2 extends WordPress locale support to builder and administration; new presets use the site language.

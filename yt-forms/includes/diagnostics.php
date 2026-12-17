@@ -12,7 +12,10 @@ function diagnostics_page(): void {
     $status = isset($_GET['ytf_test']) && is_string($_GET['ytf_test']) ? sanitize_key($_GET['ytf_test']) : '';
     ?>
     <div class="wrap">
-        <h1><?= esc_html(visitor_text('YT Forms – Mail test')) ?></h1>
+        <h1 style="display:flex;align-items:center;gap:12px">
+            <img src="<?= esc_url(plugins_url('assets/brand.svg', dirname(__DIR__).'/yt-forms.php')) ?>" alt="" aria-hidden="true" width="40" height="40">
+            <?= esc_html(visitor_text('YT Forms – Mail test')) ?>
+        </h1>
         <p><?= esc_html(visitor_text('Test WordPress email independently of any form. The test uses the same mail function as YT Forms.')) ?></p>
         <?php if ($status==='sent'): ?>
             <div class="notice notice-success"><p><?= esc_html(visitor_text('WordPress accepted the test email. Check your inbox and spam folder; acceptance does not guarantee delivery.')) ?></p></div>

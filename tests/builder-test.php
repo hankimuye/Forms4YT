@@ -28,3 +28,10 @@ foreach ([$type,$form] as $entry) {
  if (($entry->fields['button_icon']['type']??'')!=='icon' || ($entry->defaults['button_icon']??null)!=='' || ($entry->fields['button_icon_align']['enable']??'')!=='button_icon' || !in_array('button_icon',$entry->fieldset['default']['fields'][1]['fields'],true)) throw new Exception('Submit icon builder contract missing');
 }
 echo "PASS native icon fields for both form types with empty defaults\n";
+
+foreach (['contact'=>$type,'form'=>$form] as $element=>$entry) {
+ foreach (['icon'=>'form-logo.svg','iconSmall'=>'form-logo-small.svg'] as $name=>$file) {
+  if ($entry->$name!=='${url:images/'.$file.'}' || !is_file(__DIR__.'/../yt-forms/elements/'.$element.'/images/'.$file)) throw new Exception('Missing builder logo '.$element.' '.$name);
+ }
+}
+echo "PASS both form builder icon references resolve to bundled branding assets\n";

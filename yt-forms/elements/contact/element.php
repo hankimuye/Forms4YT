@@ -1,7 +1,7 @@
 <?php
 return [
     'name' => 'ytf_contact', 'title' => 'Contact Form', 'group' => 'Forms',
-    'icon' => '${url:images/icon.svg}', 'iconSmall' => '${url:images/iconSmall.svg}',
+    'icon' => '${url:images/form-logo.svg}', 'iconSmall' => '${url:images/form-logo-small.svg}',
     'element' => true, 'width' => 500,
     'templates' => [
         'render' => __DIR__ . '/templates/template.php',

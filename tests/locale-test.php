@@ -13,6 +13,7 @@ function esc_attr($s){return esc_html($s);}
 function esc_url($s){return esc_html($s);}
 function wp_nonce_field($s){}
 function admin_url($s){return '/wp-admin/'.$s;}
+function plugins_url($s,$file){return '/wp-content/plugins/yt-forms/'.$s;}
 function submit_button($s){echo esc_html($s);}
 function add_action(...$args){}
 function sanitize_key($s){return $s;}
@@ -41,6 +42,7 @@ check($dict['ui']['Forms']==='Forms' && $dict['content']['Name']==='Naam' && $GL
 $GLOBALS['locale']='nl_NL';
 ob_start();YTForms\diagnostics_page();$html=ob_get_clean();
 check(strpos($html,'YT Forms – E-mailtest')!==false && strpos($html,'Sitesleutel')!==false,'admin pages localized');
+check(strpos($html,'src="/wp-content/plugins/yt-forms/assets/brand.svg" alt="" aria-hidden="true"')!==false && is_file(__DIR__.'/../yt-forms/assets/brand.svg'),'settings page logo markup and bundled file');
 check(strpos($html,'secret_must_not_appear_123')===false,'stored secret never rendered');
 check(YTForms\storage_status_label('sent')==='Verzonden' && YTForms\storage_status_label('unknown')==='unknown','status display localized, raw unknown preserved');
 

@@ -14,13 +14,13 @@ function text($value, string $fallback = ''): string {
     $clean = is_string($value) ? sanitize_text_field($value) : '';
     return $clean !== '' ? $clean : $fallback;
 }
-function mail_config(array $props): ?array {
+function mail_config(array $props, ?string &$error = null): ?array {
     $recipient = text($props['recipient'] ?? '');
     if ($recipient === '') $recipient = (string) get_option('admin_email');
-    if (!is_email($recipient)) return null;
+    if (!is_email($recipient)) { $error='Content → Email delivery: enter one valid recipient email address.'; return null; }
     $prefix = text($props['mail_subject'] ?? '', 'Website contact form');
-    if (strlen($prefix) > 400) return null;
-    $actions = submission_actions_config($props);
+    if (strlen($prefix) > 400) { $error='Content → Email delivery: shorten the email subject to 400 bytes or fewer.'; return null; }
+    $actions = submission_actions_config($props,$error);
     if ($actions===null) return null;
     return [
         'recipient' => $recipient,

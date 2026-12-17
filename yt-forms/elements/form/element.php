@@ -15,9 +15,12 @@ $base['fields']['fields'] = [
     'label' => 'Fields', 'type' => 'content-items', 'button' => 'Add Field', 'title' => 'label', 'item' => 'ytf_field',
 ];
 $base['fields']['mail_subject']['label'] = 'Email subject';
+$base['fields']['mail_subject']['description'] = 'Include field values using exact labels, e.g. {{First name}}.';
+$base['defaults']['notification_body'] = '';
+$base['fields']['notification_body'] = ['label'=>'Notification message','type'=>'textarea','description'=>'Leave blank for the complete submission. Use {{Field label}} (exact, unique label) or {{all_fields}} for all submitted fields. Plain text, sent only to the configured recipient.'];
 $base['fieldset']['default']['fields'][0]['fields'] = [
     'fields',
-    ['label'=>'Email delivery','type'=>'group','divider'=>true,'fields'=>['recipient','mail_subject']],
+    ['label'=>'Email delivery','type'=>'group','divider'=>true,'fields'=>['recipient','mail_subject','notification_body']],
     ['label'=>'Messages','type'=>'group','fields'=>['button_label','success_message','error_message']],
 ];
 $base['fieldset']['default']['fields'][1]['fields'] = array_values(array_diff($base['fieldset']['default']['fields'][1]['fields'], ['layout','message_rows']));

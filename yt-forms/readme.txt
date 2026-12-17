@@ -1,10 +1,12 @@
 === YT Forms ===
-Version: 0.4.0-beta.1
+Version: 0.5.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-Version 0.4.0-beta.1 adds optional confirmation emails, same-site redirects and
+Version 0.5.0-beta.1 adds administrator-only CSV export, dynamic notification
+subjects and messages, and specific preview validation messages.
+Version 0.4.0-beta.1 added optional confirmation emails, same-site redirects and
 submission storage with retention and an administrator-only inbox.
 Version 0.3.0-beta.1 added checkbox groups, time and URL fields, headings and
 descriptions, inline choices, more field widths and configurable spacing.
@@ -78,7 +80,7 @@ Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
-(which also invalidates existing sessions). No attachments, CAPTCHA, conditional logic, bulk export or multipage forms yet.
+(which also invalidates existing sessions). No attachments, CAPTCHA, conditional logic, multipage forms yet.
 Previously issued tokens can continue using old action settings for up to 7 days;
 clear page caches promptly when changing settings.
 JavaScript is required for asynchronous submission; no sending in preview.
@@ -95,3 +97,20 @@ a live site for this version. Tests cover PHP syntax, mocked WordPress
 submission, actual theme Builder registration, simulated native editor tab
 insertion, rendered form schema and controls, and frontend response handling.
 There are no external scripts or services.
+
+NOTIFICATION TEMPLATES AND CSV
+In Form Builder > Content > Email delivery, enter a subject and optional
+plain-text Notification message. Use {{First name}} or any exact unique
+input label; label changes require updating placeholders. {{all_fields}}
+is available once in the message (not in subjects). A blank notification
+message sends all fields, as before. Templates support up to 20 placeholders.
+Submitted values are substituted once and cannot set recipients or headers.
+The original full submission is saved independently of the notification text.
+Visitor confirmation emails remain fixed text to limit abuse.
+In Tools > YT Forms Submissions select Export all saved submissions (CSV).
+The export contains non-expired records, one per row, with the original
+submission in one multiline column (including historic records). Formula-like
+cells are prefixed with an apostrophe to reduce spreadsheet formula injection
+risk. Import columns as text and do not enable external content or formulas.
+Downloads are not covered by database retention: handle them securely.
+Redirect validation checks syntax and origin, not whether the page exists.

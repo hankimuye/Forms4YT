@@ -20,16 +20,20 @@ function safe_redirect_path($value): ?string {
     return $path.(isset($parts['query'])?'?'.$parts['query']:'').(isset($parts['fragment'])?'#'.$parts['fragment']:'');
 }
 
-function submission_actions_config(array $props): ?array {
+function submission_actions_config(array $props, ?string &$error = null): ?array {
     $confirmation = !empty($props['confirmation_enabled']);
     $storage = !empty($props['storage_enabled']);
     $redirect = !empty($props['redirect_enabled']) ? safe_redirect_path($props['redirect_url']??'') : '';
-    if ($redirect===null || (!empty($props['redirect_enabled']) && $redirect==='')) return null;
+    if ($redirect===null || (!empty($props['redirect_enabled']) && $redirect==='')) { $error='Actions → Redirect: enter a valid path starting with / or a full URL on this website (same origin).'; return null; }
     $subject = $confirmation ? text($props['confirmation_subject']??'') : '';
     $body = $confirmation && is_string($props['confirmation_body']??null) ? sanitize_textarea_field($props['confirmation_body']) : '';
     $days = $storage ? (int)($props['retention_days']??30) : 30;
     $actions = ['confirmation'=>$confirmation,'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
         'storage'=>$storage,'days'=>$days,'label'=>text($props['name']??'',text($props['mail_subject']??'','Website form'))];
+    if ($confirmation && ($subject==='' || strlen($subject)>400)) { $error='Actions → Confirmation: enter a subject (maximum 400 bytes).'; return null; }
+    if ($confirmation && ($body==='' || strlen($body)>10000)) { $error='Actions → Confirmation: enter a message (maximum 10,000 bytes).'; return null; }
+    if (!in_array($days,RETENTION_DAYS,true)) { $error='Actions → Storage: select a valid retention period.'; return null; }
+    if (strlen($actions['label'])>400) { $error='Shorten the form name to 400 bytes or fewer.'; return null; }
     return valid_actions($actions) ? $actions : null;
 }
 
@@ -43,7 +47,7 @@ function valid_actions($actions): bool {
         && is_string($actions['label']??null) && strlen($actions['label'])<=400;
 }
 
-function run_submission_actions(array $config,string $subject,string $body,string $reply=''): array {
+function run_submission_actions(array $config,string $subject,string $body,string $reply='',?string $mail_body=null): array {
     $actions = $config['actions'] ?? [];
     $id = 0;
     $confirmation = !empty($actions['confirmation']);
@@ -51,7 +55,7 @@ function run_submission_actions(array $config,string $subject,string $body,strin
         $id = store_submission($actions['label'],$body,$actions['days'],$confirmation);
         if (!$id) return ['code'=>'storage'];
     }
-    $sent = send_mail($config['recipient'],$subject,$body,$reply);
+    $sent = send_mail($config['recipient'],$subject,$mail_body??$body,$reply);
     $confirmation_status = $confirmation ? 'skipped' : 'disabled';
     if ($sent && $confirmation) {
         $confirmation_status = 'failed';
@@ -68,8 +72,8 @@ function run_submission_actions(array $config,string $subject,string $body,strin
     return $result;
 }
 
-function finish_submission(array $config,string $subject,string $body,string $reply=''): void {
-    $result = run_submission_actions($config,$subject,$body,$reply);
+function finish_submission(array $config,string $subject,string $body,string $reply='',?string $mail_body=null): void {
+    $result = run_submission_actions($config,$subject,$body,$reply,$mail_body);
     if (in_array($result['code'],['storage','delivery'],true)) wp_send_json_error($result,500);
     wp_send_json_success($result);
 }

@@ -103,6 +103,10 @@ function storage_page(): void {
     $pages = max(1,(int)ceil($count/50));
     $page = min($page,$pages);
     $rows = $wpdb->get_results($wpdb->prepare("SELECT id, created_at, expires_at, form_label, mail_status, confirmation_status FROM $table WHERE expires_at > %s ORDER BY id DESC LIMIT 50 OFFSET %d",$now,($page-1)*50),ARRAY_A);
+    echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="ytf_export_submissions">';
+    wp_nonce_field('ytf_export_submissions');
+    submit_button('Export all saved submissions (CSV)','secondary','submit',false);
+    echo '</form><p>CSV files contain personal information. Store and share them securely.</p>';
     echo '<p>'.esc_html((string)$count).' saved submissions</p><table class="widefat striped"><thead><tr><th>Form</th><th>Received (UTC)</th><th>Expires (UTC)</th><th>Notification</th><th>Confirmation</th></tr></thead><tbody>';
     foreach ((array)$rows as $row) {
         echo '<tr><td><a href="'.esc_url(add_query_arg('submission',$row['id'],$base)).'">'.esc_html($row['form_label']).'</a></td>';

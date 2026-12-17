@@ -2,6 +2,8 @@
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
 
+require_once __DIR__.'/notification.php';
+
 const FIELD_TYPES = ['text','email','tel','number','textarea','select','radio','checkbox','checkbox_group','date','time','url'];
 const DISPLAY_TYPES = ['heading','description'];
 const CHOICE_TYPES = ['select','radio','checkbox_group'];
@@ -54,14 +56,24 @@ function field_schema(array $children): ?array {
 function input_fields(array $fields): array {
     return array_values(array_filter($fields,static function($field){return in_array($field['type'],FIELD_TYPES,true);}));
 }
-function form_config(array $props,array $fields): ?array {
-    $base = mail_config($props);
+function form_config(array $props,array $fields,?string &$error=null): ?array {
+    $base = mail_config($props,$error);
     $fields=input_fields($fields);
     if (!$base || !$fields || count($fields)>MAX_FIELDS) return null;
     // Keep only submission-related configuration in the encrypted token.
     $signed = [];
     foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options']));
-    $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed,'actions'=>$base['actions']];
+    $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed,'actions'=>$base['actions'],'notification_templates'=>true];
+    if (!empty($config['actions']['confirmation']) && !has_required_email($signed)) {
+        $error='Actions → Confirmation: add an Email field and mark it Required.';
+        return null;
+    }
+    $raw = $props['notification_body']??'';
+    $body = is_string($raw) && $raw!==''?sanitize_textarea_field($raw):'';
+    if (strlen($body)>10000) { $error='Content → Email delivery: shorten the notification message (maximum 10,000 bytes).'; return null; }
+    if ($body!=='') $config['notification_body']=$body;
+    if (!valid_notification_template($config['prefix'],$signed,false,$error) ||
+        !valid_notification_template($body,$signed,true,$error)) return null;
     return valid_form_token($config)?$config:null;
 }
 function valid_form_token(array $config): bool {
@@ -73,10 +85,15 @@ function valid_form_token(array $config): bool {
         foreach ($field['options'] as $option) if (!is_string($option) || $option==='' || strlen($option)>120) return false;
         if (in_array($field['type'],CHOICE_TYPES,true) && (!$field['options'] || count(array_unique($field['options']))!==count($field['options']))) return false;
     }
-    if (!empty($config['actions']['confirmation'])) {
-        foreach ($config['fields'] as $field) if ($field['type']==='email' && $field['required']) return true;
-        return false;
-    }
+    if (!empty($config['actions']['confirmation']) && !has_required_email($config['fields'])) return false;
+    $template=$config['notification_body']??'';
+    // Legacy tokens without the new body setting also used literal subjects.
+    if (isset($config['notification_templates']) && $config['notification_templates']!==true) return false;
+    if (!empty($config['notification_templates'])) {
+        if (!is_string($template) || strlen($template)>10000 ||
+            !valid_notification_template($config['prefix'],$config['fields'],false) ||
+            !valid_notification_template($template,$config['fields'],true)) return false;
+    } elseif (isset($config['notification_body'])) return false;
     return true;
 }
 function list_values(array $values): bool {
@@ -86,7 +103,7 @@ function validate_form(array $config,array $posted): ?array {
     if (!valid_form_token($config)) return null;
     $allowed = array_column($config['fields'],'id');
     if (array_diff(array_keys($posted),$allowed)) return null;
-    $body = []; $reply = '';
+    $body = []; $reply = ''; $values=[];
     foreach ($config['fields'] as $f) {
         $type=$f['type'];
         $present=array_key_exists($f['id'],$posted);
@@ -100,6 +117,7 @@ function validate_form(array $config,array $posted): ?array {
             }
             // Use the configured option order, not caller-supplied ordering.
             $value=implode("\n",array_intersect($f['options'],$seen));
+            $values[$f['id']]=$value;
             $body[]=$f['label'].":\n".$value;
             continue;
         }
@@ -140,9 +158,10 @@ function validate_form(array $config,array $posted): ?array {
                     break;
             }
         }
+        $values[$f['id']]=$value;
         $body[]=$f['label'].":\n".$value;
     }
-    return ['body'=>implode("\n\n",$body),'reply'=>$reply];
+    return ['body'=>implode("\n\n",$body),'reply'=>$reply,'values'=>$values];
 }
 function submit_form(): void {
     verify_submission_request();
@@ -171,5 +190,11 @@ function submit_form(): void {
     $data=validate_form($config,$values);
     if (!$data) wp_send_json_error(['code'=>'invalid'],400);
     enforce_rate_limit();
-    finish_submission($config,$config['prefix'],$data['body'],$data['reply']);
+    $subject=$config['prefix']; $mail_body=null;
+    if (!empty($config['notification_templates'])) {
+        $subject=notification_subject(expand_notification($subject,$config['fields'],$data['values'],$data['body']));
+        if ($subject==='') $subject='Website form submission';
+        if (!empty($config['notification_body'])) $mail_body=expand_notification($config['notification_body'],$config['fields'],$data['values'],$data['body']);
+    }
+    finish_submission($config,$subject,$data['body'],$data['reply'],$mail_body);
 }

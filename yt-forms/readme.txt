@@ -1,10 +1,11 @@
 === YT Forms ===
-Version: 0.7.1-beta.1
+Version: 0.7.2-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
-Target theme: YOOtheme Pro WordPress 5.0.58 or 5.0.59
+Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 0.7.1-beta.1 enables YOOtheme Pro 5.0.59 compatibility, retaining 5.0.58.
+Version 0.7.2-beta.1 removes the upper version gate; 5.0.58 or newer is required.
+Version 0.7.1-beta.1 enabled YOOtheme Pro 5.0.59 compatibility, retaining 5.0.58.
 Version 0.7.0-beta.1 added PDF/JPEG/PNG uploads as owner email attachments.
 Version 0.6.0-beta.1 added conditional visibility for input fields, headings
 and descriptions, enforced on both frontend and server.
@@ -95,9 +96,10 @@ Optional checkbox labels can describe privacy acknowledgement, but this is not
 a legal compliance guarantee.
 
 COMPATIBILITY
-Targeted to 5.0.58 and 5.0.59; the extension fails closed on other YOOtheme versions.
-Do not update YOOtheme on a production site relying on these forms until
-the new version is qualified. Deactivation removes the custom element renderer.
+Requires 5.0.58 or newer with no upper version gate. New theme releases remain
+enabled, but are not automatically certified compatible. Versions 5.0.58 and
+5.0.59 are source-reviewed. Test updates on staging. Deactivation removes the
+custom element renderer.
 Use staging before production. Editor and mail delivery are not yet tested on
 a live site for this version. Tests cover PHP syntax, mocked WordPress
 submission, actual theme Builder registration, simulated native editor tab

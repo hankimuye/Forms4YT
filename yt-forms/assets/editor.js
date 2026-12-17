@@ -1,4 +1,4 @@
-/* YT Forms: YOOtheme Pro 5.0.58/5.0.59 editor adapter. */
+/* YT Forms: YOOtheme Pro 5.0.58+ editor adapter. */
 (function () {
     'use strict';
     let ready = false;

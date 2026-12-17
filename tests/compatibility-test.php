@@ -8,7 +8,7 @@ function wp_get_theme($name){return new class {
 };}
 function add_action(...$args){}
 require __DIR__.'/../yt-forms/yt-forms.php';
-foreach (['5.0.58'=>true,'5.0.59'=>true,'5.0.57'=>false,'5.0.60'=>false,'5.1.0'=>false] as $version=>$expected) {
+foreach (['5.0.58'=>true,'5.0.59'=>true,'5.0.57'=>false,'5.0.60'=>true,'5.1.0'=>true,'6.0.0'=>true,'5.0.58-beta.1'=>false] as $version=>$expected) {
     $themeVersion=$version;
     if (YTForms\supports_theme()!==$expected) throw new Exception('Compatibility mismatch '.$version);
     echo "PASS compatibility gate $version\n";

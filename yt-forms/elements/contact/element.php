@@ -8,6 +8,7 @@ return [
         'content' => __DIR__ . '/templates/content.php',
     ],
     'defaults' => [
+        'spam_mode' => 'standard',
         'confirmation_enabled' => false, 'confirmation_copy' => false, 'confirmation_subject' => 'Thank you for your message',
         'confirmation_body' => 'We have received your message and will respond as soon as possible.',
         'redirect_enabled' => false, 'redirect_url' => '', 'storage_enabled' => false, 'retention_days' => '30',
@@ -22,6 +23,7 @@ return [
         'form_size' => '', 'message_rows' => '6', 'margin_top' => 'default', 'margin_bottom' => 'default',
     ],
     'fields' => [
+        'spam_mode' => ['label'=>'Protection level','type'=>'select','options'=>['Standard — honeypot and rate limits'=>'standard','Enhanced — invisible verification'=>'enhanced','Enhanced + security question'=>'question'],'description'=>'Enhanced protection obtains a short-lived verification ticket from WordPress. The optional arithmetic question adds visitor friction. No third-party service.'],
         'confirmation_enabled' => ['type'=>'checkbox','text'=>'Send a confirmation email to the visitor'],
         'confirmation_copy' => ['type'=>'checkbox','text'=>'Include a copy of the submission','show'=>'confirmation_enabled','description'=>'Includes every submitted field in the visitor email. Only enable for forms without confidential or sensitive fields. The visitor email address is not verified.'],
         'confirmation_subject' => ['label'=>'Confirmation subject','show'=>'confirmation_enabled'],
@@ -67,7 +69,8 @@ return [
         ['title' => 'Actions', 'fields' => [
             ['label'=>'Confirmation email','type'=>'group','divider'=>true,'fields'=>['confirmation_enabled','confirmation_subject','confirmation_body','confirmation_copy']],
             ['label'=>'Redirect','type'=>'group','divider'=>true,'fields'=>['redirect_enabled','redirect_url']],
-            ['label'=>'Submission storage','type'=>'group','fields'=>['storage_enabled','retention_days']],
+            ['label'=>'Submission storage','type'=>'group','divider'=>true,'fields'=>['storage_enabled','retention_days']],
+            ['label'=>'Spam protection','type'=>'group','fields'=>['spam_mode']],
         ]],
         ['title' => 'Advanced', 'fields' => ['name', 'status', 'id', 'class', 'attributes', 'css']],
     ]]],

@@ -243,6 +243,7 @@ function submit_form(): void {
             $values[$key]=wp_unslash($value);
         }
     }
+    enforce_spam_challenge($config,$token);
     $file_form=in_array('file',$types,true);
     if ($file_form) enforce_rate_limit(); // Rate-limit before expensive content inspection.
     $uploads=parse_uploads($config,$_FILES??[]);

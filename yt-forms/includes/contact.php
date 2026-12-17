@@ -1,6 +1,7 @@
 <?php
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/spam.php';
 require_once __DIR__ . '/actions.php';
 
 function crypto_available(): bool {
@@ -134,6 +135,7 @@ function submit_contact(): void {
     foreach (['name','email','subject','message','consent','website'] as $field) $fields[$field] = post_string($field);
     $data = validate_submission($config, $fields);
     if (!$data) wp_send_json_error(['code' => 'invalid'], 400);
+    enforce_spam_challenge($config,$token);
     enforce_rate_limit();
     $subject = sanitize_text_field($config['prefix']);
     if ($data['subject'] !== '') $subject .= ': ' . $data['subject'];

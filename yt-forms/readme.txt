@@ -1,10 +1,11 @@
 === YT Forms ===
-Version: 0.7.2-beta.1
+Version: 0.8.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 0.7.2-beta.1 removes the upper version gate; 5.0.58 or newer is required.
+Version 0.8.0-beta.1 adds optional local spam verification and security questions.
+Version 0.7.2-beta.1 removed the upper version gate; 5.0.58 or newer is required.
 Version 0.7.1-beta.1 enabled YOOtheme Pro 5.0.59 compatibility, retaining 5.0.58.
 Version 0.7.0-beta.1 added PDF/JPEG/PNG uploads as owner email attachments.
 Version 0.6.0-beta.1 added conditional visibility for input fields, headings
@@ -87,7 +88,7 @@ Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
-(which also invalidates existing sessions). No CAPTCHA or multipage forms yet.
+(which also invalidates existing sessions). No third-party CAPTCHA or multipage forms yet.
 Previously issued tokens can continue using old action settings for up to 7 days;
 clear page caches promptly when changing settings.
 JavaScript is required for asynchronous submission; no sending in preview.
@@ -170,3 +171,27 @@ recoverable. Mail transport and recipient mailboxes may retain copies.
 No upload to Media Library, no public download URLs, and no editable allowlist
 of arbitrary extensions. Add web-server request size/rate limits in production:
 application-level checks happen after PHP receives the upload.
+
+SPAM PROTECTION
+Actions > Spam protection > Protection level:
+- Standard (default): existing honeypot, form token, validation, origin checks
+  and best-effort rate limits. Existing forms continue working unchanged.
+- Enhanced: additionally requires a dynamically issued, short-lived ticket.
+  A two-second minimum age is enforced before submission; the browser waits
+  automatically when needed. No visible challenge for visitors.
+- Enhanced + security question: also requires a simple randomized arithmetic
+  answer. Incorrect answers consume the ticket and require a new question.
+Tickets are bound to the encrypted form token, expire after 20 minutes, and
+are consumed before processing submission actions. No external service,
+cookie or visitor fingerprint is used. Challenge state is stored temporarily
+in WordPress transients and never included in the submission or emails.
+Challenge issuance and verification attempts have separate per-IP and site
+best-effort limits (20 per IP and 300 site-wide per ten-minute window),
+in addition to existing submission and confirmation limits. If the cache
+evicts a ticket it fails closed and the visitor can obtain a fresh ticket.
+Replay prevention depends on the transient backend's deletion semantics.
+These measures deter basic bots and duplicate ticket use, not sophisticated
+automation; arithmetic is solvable by bots. Rate limits remain best-effort.
+Test after enabling a mode and purge cached page HTML, as older cached form
+tokens preserve their earlier settings until they expire. Keep WordPress
+AJAX POST requests uncached. For high-volume abuse, add host/CDN/WAF controls.

@@ -16,6 +16,7 @@ $columns = $props['layout'] === 'columns';
 ?>
 <?= $el($props, $attrs) ?>
 <form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php', 'relative')) ?>"
+    data-ytf-spam="<?= esc_attr($config['actions']['spam_mode']??'standard') ?>"
     data-ytf-contact="<?= $token !== '' ? 'live' : 'disabled' ?>"
     data-success="<?= esc_attr(text($props['success_message'] ?? '', 'Thank you. Your message has been sent.')) ?>"
     data-error="<?= esc_attr(text($props['error_message'] ?? '', 'Your message could not be sent. Please try again later.')) ?>">
@@ -43,6 +44,12 @@ $columns = $props['layout'] === 'columns';
         <div class="uk-margin">
             <label><input class="uk-checkbox" type="checkbox" name="consent" value="1" required> <?= $label('consent_text', 'I agree to the processing of my information to respond to my message.') ?> *</label>
         </div>
+    <?php endif; ?>
+    <?php if (($config['actions']['spam_mode']??'standard')==='question'): ?>
+    <div class="uk-margin">
+        <label class="uk-form-label" data-ytf-question aria-live="polite" for="<?= esc_attr($id.'-security') ?>">Security question — <?= $preview?'available on the published page':'focus the form to load' ?></label>
+        <input id="<?= esc_attr($id.'-security') ?>" class="uk-input uk-form-width-small" name="ytf_answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
+    </div>
     <?php endif; ?>
     <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
         <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>

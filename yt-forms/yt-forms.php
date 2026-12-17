@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Forms
  * Description: Custom forms for the YOOtheme Pro 5.0.58 or newer page builder.
- * Version: 0.7.2-beta.1
+ * Version: 0.8.0-beta.1
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * Text Domain: yt-forms
@@ -20,7 +20,7 @@ add_action('admin_init', __NAMESPACE__ . '\\storage_admin_init');
 add_action('ytf_cleanup_submissions', __NAMESPACE__ . '\\cleanup_submissions');
 add_action('admin_post_ytf_delete_submission', __NAMESPACE__ . '\\delete_submission_action');
 
-const VERSION = '0.7.2-beta.1';
+const VERSION = '0.8.0-beta.1';
 const MIN_THEME_VERSION = '5.0.58';
 function supports_theme(): bool {
     $theme = wp_get_theme(get_template());
@@ -55,3 +55,6 @@ add_action('wp_ajax_ytf_contact', __NAMESPACE__ . '\\submit_contact');
 add_action('wp_ajax_nopriv_ytf_contact', __NAMESPACE__ . '\\submit_contact');
 add_action('wp_ajax_ytf_form', __NAMESPACE__ . '\\submit_form');
 add_action('wp_ajax_nopriv_ytf_form', __NAMESPACE__ . '\\submit_form');
+
+add_action('wp_ajax_ytf_challenge', __NAMESPACE__ . '\\challenge_endpoint');
+add_action('wp_ajax_nopriv_ytf_challenge', __NAMESPACE__ . '\\challenge_endpoint');

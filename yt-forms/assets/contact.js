@@ -1,5 +1,58 @@
 (function () {
     'use strict';
+    const verification = new WeakMap();
+    function protectedForm(form) {
+        return ['enhanced','question'].includes(form.dataset.ytfSpam);
+    }
+    function verificationState(form) {
+        if (!verification.has(form)) verification.set(form,{ticket:'',expiresAt:0,readyAt:0,pending:null});
+        return verification.get(form);
+    }
+    function resetVerification(form) {
+        if (!protectedForm(form)) return;
+        const state=verificationState(form);
+        state.ticket=''; state.expiresAt=0; state.readyAt=0;
+        const answer=form.querySelector('input[name="ytf_answer"]');
+        const label=form.querySelector('[data-ytf-question]');
+        if (answer) answer.value='';
+        if (label) label.textContent='Security question — focus the form to load';
+    }
+    async function getVerification(form) {
+        const state=verificationState(form);
+        if (state.ticket && Date.now()<state.expiresAt) return state;
+        if (state.pending) return state.pending;
+        const label=form.querySelector('[data-ytf-question]');
+        const answer=form.querySelector('input[name="ytf_answer"]');
+        if (label) label.textContent='Loading security question…';
+        if (answer) answer.value='';
+        state.pending=(async()=>{
+            const token=form.querySelector('input[name="token"]');
+            const endpoint=form.getAttribute('action');
+            if (!token || !endpoint) throw new Error('Missing verification endpoint');
+            const response=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',
+                body:new URLSearchParams({action:'ytf_challenge',token:token.value})});
+            const result=await response.json();
+            const data=result && result.data;
+            if (!response.ok || !result.success || !data || !/^[a-f0-9]{48}$/.test(data.ticket) ||
+                !Number.isInteger(data.expires_in) || data.expires_in<60 || !Number.isInteger(data.wait_ms) ||
+                data.wait_ms<0 || data.wait_ms>5000 || (label && typeof data.question!=='string')) throw new Error('Verification unavailable');
+            state.ticket=data.ticket;
+            state.expiresAt=Date.now()+(data.expires_in-30)*1000;
+            state.readyAt=Date.now()+data.wait_ms;
+            if (label) label.textContent=data.question;
+            return state;
+        })();
+        try { return await state.pending; }
+        catch (error) {
+            state.ticket='';
+            if (label) label.textContent='Security question unavailable — focus the form to retry';
+            throw error;
+        } finally { state.pending=null; }
+    }
+    document.addEventListener('focusin',function(event){
+        const form=event.target.closest('form[data-ytf-contact="live"]');
+        if (form && protectedForm(form) && form.dataset.busy!=='1') getVerification(form).catch(()=>{});
+    });
     function syncConditions(form) {
         const answers = new Map();
         for (const field of form.querySelectorAll('[data-ytf-field]')) {
@@ -76,9 +129,33 @@
             // Read the actual HTML attribute; keep the WordPress routing input in the payload.
             const endpoint = form.getAttribute('action');
             if (!endpoint) throw new Error('Missing form endpoint');
-            const response = await fetch(endpoint, {method: 'POST', credentials: 'same-origin', body: multipart ? new FormData(form) : new URLSearchParams(new FormData(form)), cache: 'no-store'});
+            let ticket='';
+            if (protectedForm(form)) {
+                const previous=verificationState(form).ticket;
+                let state;
+                try { state=await getVerification(form); }
+                catch (_) { status.classList.add('uk-text-danger'); status.textContent='Could not load spam protection. Please try again.'; return; }
+                if (form.dataset.ytfSpam==='question' && previous!==state.ticket) {
+                    status.textContent='Please answer the new security question and submit again.';
+                    const answer=form.querySelector('input[name="ytf_answer"]');
+                    if (answer) answer.focus();
+                    return;
+                }
+                ticket=state.ticket;
+                const delay=state.readyAt-Date.now();
+                if (delay>0) {
+                    status.textContent='Verifying…';
+                    await new Promise(resolve=>setTimeout(resolve,delay));
+                }
+            }
+            const formData=new FormData(form);
+            if (ticket) formData.set('ytf_challenge',ticket);
+            // Do not automatically replay a submission after any response or network error.
+            // A consumed/expired ticket requires a fresh challenge.
+            const response = await fetch(endpoint, {method: 'POST', credentials: 'same-origin', body: multipart ? formData : new URLSearchParams(formData), cache: 'no-store'});
             let result;
             try { result = await response.json(); } catch (_) { result = null; }
+            if (ticket) resetVerification(form);
             if (response.ok && result && result.success === true) {
                 form.reset();
                 syncConditions(form);
@@ -100,11 +177,13 @@
                 }
             } else {
                 status.classList.add('uk-text-danger');
-                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
+                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload','spam_answer','spam_expired','spam_wait','spam_unavailable'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
                 console.warn('YT Forms submission failed:', code, response.status);
-                status.textContent = code === 'upload' ? 'An attachment could not be accepted. Check its type, size and the server upload limit.' : code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
+                status.textContent = code === 'spam_answer' ? 'Incorrect security answer. Please answer the new question and try again.' : code === 'spam_expired' || code === 'spam_wait' ? 'Verification expired or was too fast. Please try again.' : code === 'spam_unavailable' ? 'Verification is temporarily unavailable. Please try again later.' : code === 'upload' ? 'An attachment could not be accepted. Check its type, size and the server upload limit.' : code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
+                if (form.dataset.ytfSpam==='question' && code!=='rate' && code!=='token') getVerification(form).catch(()=>{});
             }
         } catch (_) {
+            resetVerification(form);
             status.classList.add('uk-text-danger');
             console.warn('YT Forms submission failed: network');
             status.textContent = form.dataset.error + ' (YT Forms: network)';

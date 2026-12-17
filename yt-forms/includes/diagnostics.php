@@ -32,6 +32,8 @@ function diagnostics_page(): void {
             <li><code>delivery</code>: WordPress did not accept the email. Run the mail test above.</li>
             <li><code>storage</code>: saving the submission failed; no email was sent. Check the WordPress database.</li>
             <li><code>partial</code>: submission was received, but one or more follow-up actions failed. Do not resend automatically.</li>
+            <li><code>spam_expired</code> / <code>spam_answer</code> / <code>spam_wait</code>: verification expired, answer was incorrect or submission was too fast. Try a fresh verification.</li>
+            <li><code>spam_unavailable</code>: WordPress could not issue a verification ticket. Check AJAX and transient cache support.</li>
             <li><code>token</code>: reload the published page and clear its page cache.</li>
             <li><code>origin</code>: the page origin does not match the WordPress site URL.</li>
             <li><code>http_403</code>, <code>http_500</code> or other HTTP errors: check security plugins, firewall and server logs.</li>

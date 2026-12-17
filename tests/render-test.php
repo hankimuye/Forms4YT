@@ -106,4 +106,11 @@ namespace {
     check(strpos($upload,'enctype="multipart/form-data" data-ytf-uploads="1"')!==false,'upload form multipart');
     check(strpos($upload,'name="ytf_files[f1]"')!==false && strpos($upload,'accept=".pdf"')!==false && strpos($upload,'data-ytf-max-bytes="1048576"')!==false,'file input policy rendered');
 
+    $GLOBALS['preview']=false;
+    $spamProps=array_replace($props,['spam_mode'=>'question']);
+    $protected=$view->render($spamProps,[$child('text','Name')]);
+    check(strpos($protected,'data-ytf-spam="question"')!==false && strpos($protected,'name="ytf_answer"')!==false,'question markup emitted');
+    $enhanced=$view->render(array_replace($props,['spam_mode'=>'enhanced']),[$child('text','Name')]);
+    check(strpos($enhanced,'data-ytf-spam="enhanced"')!==false && strpos($enhanced,'name="ytf_answer"')===false,'invisible mode has no answer field');
+
 }

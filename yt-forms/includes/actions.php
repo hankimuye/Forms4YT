@@ -28,7 +28,9 @@ function submission_actions_config(array $props, ?string &$error = null): ?array
     $subject = $confirmation ? text($props['confirmation_subject']??'') : '';
     $body = $confirmation && is_string($props['confirmation_body']??null) ? sanitize_textarea_field($props['confirmation_body']) : '';
     $days = $storage ? (int)($props['retention_days']??30) : 30;
-    $actions = ['confirmation'=>$confirmation,'confirmation_copy'=>$confirmation && !empty($props['confirmation_copy']),'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
+    $spam_mode=$props['spam_mode']??'standard';
+    if (!in_array($spam_mode,SPAM_MODES,true)) { $error='Actions → Spam protection: choose a valid protection level.'; return null; }
+    $actions = ['spam_mode'=>$spam_mode,'confirmation'=>$confirmation,'confirmation_copy'=>$confirmation && !empty($props['confirmation_copy']),'subject'=>$subject,'body'=>$body,'redirect'=>$redirect,
         'storage'=>$storage,'days'=>$days,'label'=>text($props['name']??'',text($props['mail_subject']??'','Website form'))];
     if ($confirmation && ($subject==='' || strlen($subject)>400)) { $error='Actions → Confirmation: enter a subject (maximum 400 bytes).'; return null; }
     if ($confirmation && ($body==='' || strlen($body)>10000)) { $error='Actions → Confirmation: enter a message (maximum 10,000 bytes).'; return null; }
@@ -38,7 +40,7 @@ function submission_actions_config(array $props, ?string &$error = null): ?array
 }
 
 function valid_actions($actions): bool {
-    return is_array($actions) && is_bool($actions['confirmation']??null) && is_bool($actions['storage']??null)
+    return is_array($actions) && (!array_key_exists('spam_mode',$actions) || in_array($actions['spam_mode'],SPAM_MODES,true)) && is_bool($actions['confirmation']??null) && is_bool($actions['storage']??null)
         && (!array_key_exists('confirmation_copy',$actions) || (is_bool($actions['confirmation_copy']) && ($actions['confirmation'] || !$actions['confirmation_copy'])))
         && is_string($actions['subject']??null) && strlen($actions['subject'])<=400
         && is_string($actions['body']??null) && strlen($actions['body'])<=10000

@@ -1,5 +1,7 @@
 # Forms4YT (YT Forms)
 
+![Forms4YT logo](branding/icon.svg)
+
 A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
 **1.0.0-rc.4** requires YOOtheme Pro 5.0.58 or newer and includes a configurable field-by-field
 Form Builder, editable Contact Form starter, and WordPress mail diagnostic.

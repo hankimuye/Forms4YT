@@ -1,8 +1,11 @@
 === YT Forms ===
-Version: 0.2.0-beta.1
+Version: 0.2.1-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
+
+Version 0.2.1-beta.1 corrects the submission URL when the hidden WordPress
+action field shadows the form action property.
 
 Create custom email forms directly in the native Forms tab.
 Choose Blank Form or Contact Form (an editable starting layout). Add, edit,

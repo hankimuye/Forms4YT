@@ -18,7 +18,11 @@
         status.textContent = 'Sending…';
         status.className = 'uk-margin-small-top ytf-status';
         try {
-            const response = await fetch(form.action, {method: 'POST', credentials: 'same-origin', body: new URLSearchParams(new FormData(form)), cache: 'no-store'});
+            // A hidden input named "action" shadows HTMLFormElement.action in browsers.
+            // Read the actual HTML attribute; keep the WordPress routing input in the payload.
+            const endpoint = form.getAttribute('action');
+            if (!endpoint) throw new Error('Missing form endpoint');
+            const response = await fetch(endpoint, {method: 'POST', credentials: 'same-origin', body: new URLSearchParams(new FormData(form)), cache: 'no-store'});
             let result;
             try { result = await response.json(); } catch (_) { result = null; }
             if (response.ok && result && result.success === true) {

@@ -27,6 +27,7 @@ function diagnostics_page(): void {
             <?php wp_nonce_field('ytf_test_mail'); ?>
             <?php submit_button('Send test email'); ?>
         </form>
+        <?php turnstile_settings_fields(); ?>
         <h2>Form submission errors</h2>
         <ul>
             <li><code>delivery</code>: WordPress did not accept the email. Run the mail test above.</li>
@@ -34,6 +35,7 @@ function diagnostics_page(): void {
             <li><code>partial</code>: submission was received, but one or more follow-up actions failed. Do not resend automatically.</li>
             <li><code>spam_expired</code> / <code>spam_answer</code> / <code>spam_wait</code>: verification expired, answer was incorrect or submission was too fast. Try a fresh verification.</li>
             <li><code>spam_unavailable</code>: WordPress could not issue a verification ticket. Check AJAX and transient cache support.</li>
+            <li><code>turnstile_invalid</code> / <code>turnstile_unavailable</code>: Turnstile rejected the token or could not verify it. Check keys, allowed hostname and connectivity to Cloudflare.</li>
             <li><code>token</code>: reload the published page and clear its page cache.</li>
             <li><code>origin</code>: the page origin does not match the WordPress site URL.</li>
             <li><code>http_403</code>, <code>http_500</code> or other HTTP errors: check security plugins, firewall and server logs.</li>

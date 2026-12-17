@@ -3,6 +3,7 @@ use function YTForms\{text, mail_config, make_token};
 $preview = (bool) \YOOtheme\app(\YOOtheme\Config::class)->get('app.isCustomizer', false);
 $error = null;
 $config = mail_config($props,$error);
+if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error='Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'; $config=null; }
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
 $size = in_array($props['form_size'], ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
@@ -51,6 +52,7 @@ $columns = $props['layout'] === 'columns';
         <input id="<?= esc_attr($id.'-security') ?>" class="uk-input uk-form-width-small" name="ytf_answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
     </div>
     <?php endif; ?>
+    <?php if ($config) \YTForms\turnstile_markup($config,$token,$preview); ?>
     <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
         <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     </div>

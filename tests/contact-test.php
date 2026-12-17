@@ -7,9 +7,9 @@ function get_current_blog_id() { return 1; }
 function sanitize_text_field($s) { return trim(preg_replace('/\s+/', ' ', strip_tags($s))); }
 function sanitize_textarea_field($s) { return trim(strip_tags($s)); }
 function is_email($s) { return filter_var($s,FILTER_VALIDATE_EMAIL) ?: false; }
-function get_option($s) { return 'admin@example.com'; }
+function get_option($s,$default=false) { return $s==='ytf_turnstile_keys' ? ($GLOBALS['test_turnstile_keys']??$default) : 'admin@example.com'; }
 function wp_json_encode($v) { return json_encode($v); }
-function wp_parse_url($u) { return parse_url($u); }
+function wp_parse_url($u,$component=-1) { return parse_url($u,$component); }
 function home_url() { return 'https://example.com'; }
 function site_url() { return 'https://example.com/wp'; }
 function wp_unslash($s) { return stripslashes($s); }

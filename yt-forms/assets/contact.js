@@ -1,6 +1,69 @@
 (function () {
     'use strict';
     const verification = new WeakMap();
+    const turnstileStates=new WeakMap();
+    let turnstileLoader=null;
+    function loadTurnstile() {
+        if (turnstileLoader) return turnstileLoader;
+        if (window.turnstile && typeof window.turnstile.render==='function') return Promise.resolve(window.turnstile);
+        if (!turnstileLoader) {
+            turnstileLoader=new Promise((resolve,reject)=>{
+                const script=document.createElement('script');
+                script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+                script.async=true;
+                const fail=()=>{clearTimeout(timer);script.remove();reject(new Error('Turnstile unavailable'));};
+                const timer=setTimeout(fail,15000);
+                script.onerror=fail;
+                script.onload=()=>{
+                    if (!window.turnstile || typeof window.turnstile.ready!=='function') { fail(); return; }
+                    window.turnstile.ready(()=>{clearTimeout(timer);resolve(window.turnstile);});
+                };
+                document.head.appendChild(script);
+            }).catch(error=>{turnstileLoader=null;throw error;});
+        }
+        return turnstileLoader;
+    }
+    function turnstileStatus(form,text) {
+        const node=form.querySelector('[data-ytf-turnstile-status]');
+        if (node) node.textContent=text;
+    }
+    async function initTurnstile(form) {
+        if (form.dataset.ytfSpam!=='turnstile') return null;
+        if (turnstileStates.has(form)) return turnstileStates.get(form);
+        const box=form.querySelector('[data-ytf-turnstile]');
+        if (!box) return null;
+        const state={id:null,token:'',api:null,failed:false};
+        turnstileStates.set(form,state);
+        try {
+            state.api=await loadTurnstile();
+            state.id=state.api.render(box,{
+                sitekey:box.dataset.ytfTurnstile,action:'ytf_submit',cData:box.dataset.ytfCdata,
+                theme:'auto',size:'flexible',appearance:'interaction-only','response-field':false,
+                'refresh-expired':'auto',
+                callback:token=>{state.token=token;state.failed=false;turnstileStatus(form,'Verification complete.');},
+                'expired-callback':()=>{state.token='';turnstileStatus(form,'Refreshing spam protection…');},
+                'timeout-callback':()=>{state.token='';state.failed=true;turnstileStatus(form,'Verification timed out. Please try again.');},
+                'error-callback':()=>{state.token='';state.failed=true;turnstileStatus(form,'Verification unavailable. Please try again.');}
+            });
+        } catch (_) {
+            turnstileStates.delete(form);
+            turnstileStatus(form,'Could not load Cloudflare Turnstile. Please try again.');
+            return null;
+        }
+        return state;
+    }
+    function resetTurnstile(form) {
+        const state=turnstileStates.get(form);
+        if (!state || state.id===null) return;
+        state.token='';state.failed=false;
+        turnstileStatus(form,'Refreshing spam protection…');
+        try {state.api.reset(state.id);}
+        catch (_) {
+            try {state.api.remove(state.id);} catch (_) {}
+            turnstileStates.delete(form);
+            initTurnstile(form).catch(()=>{});
+        }
+    }
     function protectedForm(form) {
         return ['enhanced','question'].includes(form.dataset.ytfSpam);
     }
@@ -73,6 +136,7 @@
     function enableForms() {
         document.querySelectorAll('[data-ytf-contact="live"]').forEach(form => {
             syncConditions(form);
+            if (form.dataset.ytfSpam==='turnstile') initTurnstile(form).catch(()=>{});
             const button = form.querySelector('button[type="submit"]');
             if (button) button.disabled = false;
         });
@@ -148,7 +212,22 @@
                     await new Promise(resolve=>setTimeout(resolve,delay));
                 }
             }
+            let turnstileToken='';
+            if (form.dataset.ytfSpam==='turnstile') {
+                const state=await initTurnstile(form);
+                if (!state || !state.token) {
+                    status.textContent='Please complete the spam verification, then try again.';
+                    if (state && state.failed) resetTurnstile(form);
+                    else if (state && state.id!==null) {
+                        // Allow an in-progress check to finish; auto refresh handles expiration.
+                        turnstileStatus(form,'Complete the verification before sending.');
+                    }
+                    return;
+                }
+                turnstileToken=state.token;
+            }
             const formData=new FormData(form);
+            if (turnstileToken) formData.set('ytf_turnstile',turnstileToken);
             if (ticket) formData.set('ytf_challenge',ticket);
             // Do not automatically replay a submission after any response or network error.
             // A consumed/expired ticket requires a fresh challenge.
@@ -156,6 +235,7 @@
             let result;
             try { result = await response.json(); } catch (_) { result = null; }
             if (ticket) resetVerification(form);
+            if (turnstileToken) resetTurnstile(form);
             if (response.ok && result && result.success === true) {
                 form.reset();
                 syncConditions(form);
@@ -177,13 +257,14 @@
                 }
             } else {
                 status.classList.add('uk-text-danger');
-                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload','spam_answer','spam_expired','spam_wait','spam_unavailable'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
+                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload','spam_answer','spam_expired','spam_wait','spam_unavailable','turnstile_invalid','turnstile_unavailable'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
                 console.warn('YT Forms submission failed:', code, response.status);
-                status.textContent = code === 'spam_answer' ? 'Incorrect security answer. Please answer the new question and try again.' : code === 'spam_expired' || code === 'spam_wait' ? 'Verification expired or was too fast. Please try again.' : code === 'spam_unavailable' ? 'Verification is temporarily unavailable. Please try again later.' : code === 'upload' ? 'An attachment could not be accepted. Check its type, size and the server upload limit.' : code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
+                status.textContent = code === 'turnstile_invalid' ? 'Spam verification failed or expired. Please complete a new verification.' : code === 'turnstile_unavailable' ? 'Spam verification is temporarily unavailable. Please try again later.' : code === 'spam_answer' ? 'Incorrect security answer. Please answer the new question and try again.' : code === 'spam_expired' || code === 'spam_wait' ? 'Verification expired or was too fast. Please try again.' : code === 'spam_unavailable' ? 'Verification is temporarily unavailable. Please try again later.' : code === 'upload' ? 'An attachment could not be accepted. Check its type, size and the server upload limit.' : code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
                 if (form.dataset.ytfSpam==='question' && code!=='rate' && code!=='token') getVerification(form).catch(()=>{});
             }
         } catch (_) {
             resetVerification(form);
+            resetTurnstile(form);
             status.classList.add('uk-text-danger');
             console.warn('YT Forms submission failed: network');
             status.textContent = form.dataset.error + ' (YT Forms: network)';

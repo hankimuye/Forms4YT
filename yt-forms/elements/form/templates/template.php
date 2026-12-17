@@ -6,6 +6,7 @@ $fields = field_schema((array) ($children ?? []),$error);
 $has_inputs = $fields && input_fields($fields);
 $has_uploads = $fields && in_array('file',array_column($fields,'type'),true);
 $config = $has_inputs ? form_config($props,$fields,$error) : null;
+if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error='Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'; $config=null; }
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
 $size = in_array($props['form_size']??'', ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
@@ -84,6 +85,7 @@ $el = $this->el('div',['class'=>['el-element']]);
         <input id="<?= esc_attr($id.'-security') ?>" class="uk-input uk-form-width-small" name="ytf_answer" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" required>
     </div>
     <?php endif; ?>
+    <?php if ($config) \YTForms\turnstile_markup($config,$token,$preview); ?>
     <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
         <label>Leave this field empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     </div>

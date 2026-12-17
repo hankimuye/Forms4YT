@@ -8,7 +8,7 @@ namespace {
     define('DAY_IN_SECONDS',86400);
     function wp_salt($scheme){return 'test-render-only';}
     function get_current_blog_id(){return 1;}
-    function get_option($s){return 'admin@example.com';}
+    function get_option($s,$default=false){return $s==='ytf_turnstile_keys'?($GLOBALS['test_turnstile_keys']??$default):'admin@example.com';}
     function is_email($s){return filter_var($s,FILTER_VALIDATE_EMAIL);}
     function sanitize_text_field($v){return trim(strip_tags($v));}
     function wp_json_encode($v,$flags=0){return json_encode($v,$flags);}
@@ -113,4 +113,16 @@ namespace {
     $enhanced=$view->render(array_replace($props,['spam_mode'=>'enhanced']),[$child('text','Name')]);
     check(strpos($enhanced,'data-ytf-spam="enhanced"')!==false && strpos($enhanced,'name="ytf_answer"')===false,'invisible mode has no answer field');
 
+    $turnProps=array_replace($props,['spam_mode'=>'turnstile']);
+    $GLOBALS['preview']=false;
+    $missing=$view->render($turnProps,$children);
+    check(strpos($missing,'data-ytf-contact="disabled"')!==false,'Turnstile without keys fails closed');
+    $GLOBALS['test_turnstile_keys']=['site'=>'real_site_dummy_123','secret'=>'secret_not_rendered_123'];
+    $rendered=$view->render($turnProps,$children);
+    check(strpos($rendered,'data-ytf-turnstile="real_site_dummy_123"')!==false && strpos($rendered,'secret_not_rendered_123')===false,'only public site key rendered');
+    preg_match('/name="token" value="([^"]+)"/',$rendered,$m);
+    check(strpos($rendered,'data-ytf-cdata="'.YTForms\turnstile_binding(html_entity_decode($m[1],ENT_QUOTES)).'"')!==false,'widget binds to exact form token');
+    $GLOBALS['preview']=true;
+    $preview=$view->render($turnProps,$children);
+    check(strpos($preview,'data-ytf-turnstile=')===false && strpos($preview,'data-ytf-contact="disabled"')!==false,'no widget in editor preview');
 }

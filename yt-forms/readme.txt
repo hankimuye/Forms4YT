@@ -1,10 +1,10 @@
 === YT Forms ===
-Version: 0.8.0-beta.1
+Version: 0.9.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 0.8.0-beta.1 adds optional local spam verification and security questions.
+Version 0.9.0-beta.1 adds optional Cloudflare Turnstile verification; local verification and security questions remain available.
 Version 0.7.2-beta.1 removed the upper version gate; 5.0.58 or newer is required.
 Version 0.7.1-beta.1 enabled YOOtheme Pro 5.0.59 compatibility, retaining 5.0.58.
 Version 0.7.0-beta.1 added PDF/JPEG/PNG uploads as owner email attachments.
@@ -179,11 +179,11 @@ Actions > Spam protection > Protection level:
 - Enhanced: additionally requires a dynamically issued, short-lived ticket.
   A two-second minimum age is enforced before submission; the browser waits
   automatically when needed. No visible challenge for visitors.
+- Cloudflare Turnstile: uses an administrator-configured widget and server-side validation.
 - Enhanced + security question: also requires a simple randomized arithmetic
   answer. Incorrect answers consume the ticket and require a new question.
 Tickets are bound to the encrypted form token, expire after 20 minutes, and
-are consumed before processing submission actions. No external service,
-cookie or visitor fingerprint is used. Challenge state is stored temporarily
+are consumed before processing submission actions. The local modes use no external service, cookie or visitor fingerprint. Challenge state is stored temporarily
 in WordPress transients and never included in the submission or emails.
 Challenge issuance and verification attempts have separate per-IP and site
 best-effort limits (20 per IP and 300 site-wide per ten-minute window),
@@ -195,3 +195,26 @@ automation; arithmetic is solvable by bots. Rate limits remain best-effort.
 Test after enabling a mode and purge cached page HTML, as older cached form
 tokens preserve their earlier settings until they expire. Keep WordPress
 AJAX POST requests uncached. For high-volume abuse, add host/CDN/WAF controls.
+
+CLOUDFLARE TURNSTILE (OPTIONAL)
+1. Create a Managed widget for the published website hostname in the Cloudflare dashboard.
+2. In WordPress Tools > YT Forms, enter the site key and secret key.
+   The secret is stored in the WordPress database (not autoloaded), is never
+   rendered, and can be changed or removed by a manage_options administrator.
+3. Choose Cloudflare Turnstile under Actions > Spam protection for each form.
+4. Save, purge page caches, and test the published form. The builder is preview-only.
+Only selected forms load Cloudflare JavaScript. The form's encrypted configuration
+token is bound to the returned verification via an opaque SHA-256 digest.
+WordPress verifies the token at Siteverify before sending mail or storing messages:
+success, expected hostname (home URL), action, and form binding must all match.
+Requests do not include form field data or the visitor IP as an explicit parameter.
+A missing, invalid, expired or reused verification is rejected, as is a network
+or Cloudflare API failure. No automatic submission retry or fallback is performed.
+The built-in honeypot and rate limits continue to apply. Separate best-effort
+verification attempt limits are 20 per IP and 300 site-wide per ten-minute window.
+Cloudflare dummy test keys are intentionally rejected. Use real staging keys for
+an end-to-end test. Do not select this mode until the keys are configured.
+Removing keys disables affected forms until keys are restored or the mode changes.
+For privacy, disclose the external widget and its browser checks as applicable.
+Old cached signed configurations keep their old mode until expiry; purge cache
+when changing modes or keys. Existing forms default to Standard unless changed.

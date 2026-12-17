@@ -2,7 +2,8 @@
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
 
-const SPAM_MODES=['standard','enhanced','question'];
+require_once __DIR__.'/turnstile.php';
+const SPAM_MODES=['standard','enhanced','question','turnstile'];
 const CHALLENGE_TTL=20*60;
 const CHALLENGE_MIN_AGE=2;
 
@@ -48,7 +49,7 @@ function challenge_endpoint(): void {
     if (!empty($_FILES)) wp_send_json_error(['code'=>'invalid'],400);
     $token=post_string('token');
     $config=is_string($token)?read_token($token):null;
-    if (!$config || spam_mode($config)==='standard') wp_send_json_error(['code'=>'token'],403);
+    if (!$config || !in_array(spam_mode($config),['enhanced','question'],true)) wp_send_json_error(['code'=>'token'],403);
     $ip=(string)($_SERVER['REMOTE_ADDR']??'unknown');
     if (limited('challenge-ip:'.$ip,20) || limited('challenge-site',300)) wp_send_json_error(['code'=>'rate'],429);
     $result=null;
@@ -58,6 +59,7 @@ function challenge_endpoint(): void {
 }
 function enforce_spam_challenge(array $config,string $token): void {
     if (spam_mode($config)==='standard') return;
+    if (spam_mode($config)==='turnstile') { enforce_turnstile($token); return; }
     $ip=(string)($_SERVER['REMOTE_ADDR']??'unknown');
     if (limited('challenge-attempt:'.$ip,20) || limited('challenge-attempt-site',300)) wp_send_json_error(['code'=>'rate'],429);
     $result=consume_challenge($config,$token,post_string('ytf_challenge'),post_string('ytf_answer'));

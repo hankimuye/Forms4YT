@@ -9,6 +9,8 @@ foreach (['name_label','name_required','email_label','show_subject','subject_lab
     unset($base['defaults'][$name],$base['fields'][$name]);
 }
 $base['defaults']['mail_subject'] = 'Website form submission';
+$base['defaults']['grid_gap'] = 'small';
+$base['fields']['grid_gap'] = ['label'=>'Field spacing','type'=>'select','options'=>['Small'=>'small','Medium'=>'medium','Default'=>'default','Large'=>'large']];
 $base['fields']['fields'] = [
     'label' => 'Fields', 'type' => 'content-items', 'button' => 'Add Field', 'title' => 'label', 'item' => 'ytf_field',
 ];
@@ -19,4 +21,5 @@ $base['fieldset']['default']['fields'][0]['fields'] = [
     ['label'=>'Messages','type'=>'group','fields'=>['button_label','success_message','error_message']],
 ];
 $base['fieldset']['default']['fields'][1]['fields'] = array_values(array_diff($base['fieldset']['default']['fields'][1]['fields'], ['layout','message_rows']));
+array_unshift($base['fieldset']['default']['fields'][1]['fields'], 'grid_gap');
 return $base;

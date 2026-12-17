@@ -60,4 +60,29 @@ namespace {
     check(strpos($view->render($props,[]),'Add fields')!==false,'blank editor instruction');
     $GLOBALS['preview']=false;
     check(strpos($view->render($props,[]),'<form')===false,'blank published form unavailable');
+
+    function sanitize_textarea_field($v){return trim(strip_tags($v));}
+    $extra=[
+        $child('heading','Section',['heading_level'=>'h2']),
+        $child('checkbox_group','Pick choices',['options'=>"A & B\nC",'required'=>true,'choice_layout'=>'inline','field_width'=>'2-3']),
+        $child('description','Instruction',['static_text'=>"Plain text\n<script>alert(1)</script>"]),
+        $child('time','Time',['field_width'=>'1-3']),
+        $child('url','Website',['field_width'=>'3-4'])
+    ];
+    $full=$view->render(array_replace($props,['grid_gap'=>'medium']),$extra);
+    check(strpos($full,'<h2 class="uk-margin-remove">Section</h2>')!==false,'heading rendered at chosen semantic level');
+    check(strpos($full,'Plain text<br')!==false && strpos($full,'<script>')===false,'description plain text and line breaks');
+    check(strpos($full,'name="ytf_fields[f1][]"')!==false && substr_count($full,'name="ytf_fields[f1][]"')===2,'checkbox group array input names');
+    check(strpos($full,'data-ytf-required-group="1"')!==false && !preg_match('/name="ytf_fields\[f1\]\[\]"[^>]* required/',$full),'required as a group rather than all choices');
+    check(strpos($full,'uk-flex uk-flex-wrap')!==false,'inline choice layout');
+    check(strpos($full,'uk-grid-medium')!==false && strpos($full,'uk-width-2-3@s')!==false && strpos($full,'uk-width-3-4@s')!==false,'grid spacing and new responsive widths');
+    check(strpos($full,'type="time"')!==false && strpos($full,'type="url"')!==false,'time and URL controls');
+    check(strpos($full,'name="ytf_fields[s')===false,'no input names for layout items');
+    preg_match('/name="token" value="([^"]+)"/',$full,$m);
+    $tokenConfig=YTForms\read_token(html_entity_decode($m[1],ENT_QUOTES));
+    check(count($tokenConfig['fields'])===3 && $tokenConfig['fields'][0]['type']==='checkbox_group','signed schema excludes display elements');
+    check(strpos($view->render($props,[$extra[0]]),'<form')===false,'display-only published form blocked');
+    $GLOBALS['preview']=true;
+    $layoutPreview=$view->render($props,[$extra[0]]);
+    check(strpos($layoutPreview,'Section</h2>')!==false && strpos($layoutPreview,'data-ytf-contact="disabled"')!==false,'display-only preview visible but cannot send');
 }

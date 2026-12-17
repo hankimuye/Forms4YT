@@ -1,8 +1,10 @@
 # Forms4YT (YT Forms)
 
 A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
-**0.2.1-beta.1** targets YOOtheme Pro 5.0.58 and includes a configurable field-by-field
-Form Builder, editable Contact Form starter, and WordPress mail diagnostic. This is a staging-test beta, not a
+**0.3.0-beta.1** targets YOOtheme Pro 5.0.58 and includes a configurable field-by-field
+Form Builder, editable Contact Form starter, and WordPress mail diagnostic.
+This version adds checkbox groups, time and URL fields, plain-text layout
+items, responsive widths and configurable spacing. This is a staging-test beta, not a
 production-ready release.
 
 - Source: `yt-forms/`
@@ -19,7 +21,7 @@ into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
 stage="$(mktemp -d)"
 cp -R yt-forms "$stage/"
 cp LICENSE "$stage/yt-forms/"
-output="$PWD/YT_Forms_0.2.1-beta.1.zip"
+output="$PWD/YT_Forms_0.3.0-beta.1.zip"
 (cd "$stage" && zip -qr "$output" yt-forms)
 rm -r "$stage"
 ```

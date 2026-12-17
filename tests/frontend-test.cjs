@@ -1,6 +1,6 @@
 const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
 const script=fs.readFileSync('yt-forms/assets/contact.js','utf8');
-let submit;let response;let calls=0;let options;let url;let reset=0;
+let submit;let response;let calls=0;let options;let url;let reset=0;let groups=[];let focused=false;let formEntries=[['action','ytf_form']];
 const button={disabled:true};
 const status={textContent:'',className:'',classList:{add(){}}};
 class Form{
@@ -8,11 +8,12 @@ class Form{
  getAttribute(name){return name==='action'?'/wp-admin/admin-ajax.php':null;}
  matches(){return true;}
  querySelector(q){return q.startsWith('button')?button:status}
+ querySelectorAll(q){return groups;}
  reset(){reset++}
 }
 const form=new Form();
 const document={readyState:'complete',querySelectorAll:()=>[button],addEventListener:(event,fn)=>{if(event==='submit')submit=fn;}};
-const context={document,HTMLFormElement:Form,FormData:class{constructor(){return [['action','ytf_form']]}},URLSearchParams,console:{warn(){}},fetch:async(endpoint,opts)=>{calls++;url=endpoint;options=opts;if(response instanceof Error)throw response;return response;}};
+const context={document,HTMLFormElement:Form,FormData:class{constructor(){return formEntries}},URLSearchParams,console:{warn(){}},fetch:async(endpoint,opts)=>{calls++;url=endpoint;options=opts;if(response instanceof Error)throw response;return response;}};
 vm.runInNewContext(script,context);
 (async()=>{
  assert.equal(button.disabled,false);
@@ -22,6 +23,11 @@ vm.runInNewContext(script,context);
  await send({ok:false,status:403,json:async()=>{throw Error('HTML')}});assert.match(status.textContent,/http_403/);
  await send(new Error('network'));assert.match(status.textContent,/network/);
  await send({ok:false,status:400,json:async()=>({success:false,data:{code:'invalid'}})});assert.match(status.textContent,/check the required fields/);
- form.dataset.ytfContact='disabled';await send({});assert.equal(calls,5);
- console.log('PASS clobbered form.action, frontend success, delivery failure, blocked endpoint, network failure, validation, disabled preview');
+ groups=[{querySelector(q){return q.endsWith(':checked')?null:q==='legend'?{textContent:'Interests *'}:{focus(){focused=true;}}}}];
+ await send({});assert.equal(calls,5);assert.equal(focused,true);assert.match(status.textContent,/Select at least one option: Interests/);
+ groups=[{querySelector(){return {checked:true}}}];
+ formEntries=[['action','ytf_form'],['ytf_fields[f2][]','Music'],['ytf_fields[f2][]','Art']];
+ await send({ok:true,status:200,json:async()=>({success:true})});assert.equal(calls,6);assert.deepEqual(options.body.getAll('ytf_fields[f2][]'),['Music','Art']);
+ form.dataset.ytfContact='disabled';await send({});assert.equal(calls,6);
+ console.log('PASS clobbered form.action, frontend success, delivery failure, blocked endpoint, network failure, validation, required checkbox groups, disabled preview');
 })().catch(err=>{console.error(err);process.exit(1)});

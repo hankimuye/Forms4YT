@@ -1,20 +1,24 @@
 === YT Forms ===
-Version: 0.2.1-beta.1
+Version: 0.3.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-Version 0.2.1-beta.1 corrects the submission URL when the hidden WordPress
-action field shadows the form action property.
+Version 0.3.0-beta.1 adds checkbox groups, time and URL fields, headings and
+descriptions, inline choices, more field widths and configurable spacing.
+The 0.2.1 fix for the submission URL is retained.
 
 Create custom email forms directly in the native Forms tab.
 Choose Blank Form or Contact Form (an editable starting layout). Add, edit,
 duplicate, remove and drag fields in the Content tab using the native item list.
 Field types: text, email, telephone, number, textarea, dropdown, radio buttons,
-single checkbox and date. Choose labels, placeholders (where applicable),
+single checkbox, checkbox group, date, time and website URL. Add section
+headings or plain-text descriptions to organize longer forms. Choose labels, placeholders (where applicable),
 help text, required status, choices (one per line) and responsive field widths.
-One third, half and full widths stack on phones. Up to 20 fields, 12 distinct
-choices per dropdown/radio field. A blank form is disabled until fields are added.
+Quarter, third, half, two-thirds, three-quarters and full widths stack on phones.
+Up to 20 input fields and 10 headings/descriptions; 12 distinct choices per
+dropdown, radio group or checkbox group. Required checkbox groups need at least
+one checked choice, not every choice. Headings and descriptions are not submitted. A blank form is disabled until fields are added.
 The first populated email field is the Reply-To address; an email field is
 not required. The original 0.1 Contact Form element still renders and submits
 without migration. New Contact Form presets are fully editable Form Builder
@@ -30,7 +34,7 @@ INSTALL AND TEST ON A STAGING SITE
    Set recipient (one address; blank uses WordPress admin email), email subject,
    button label, messages and appearance. Existing contact forms can be tested too.
 6. Save, leave the editor, clear page cache and open the published page in a private window.
-7. Test actual receipt, Reply-To, field validation, choice validation, the mobile
+7. Test actual receipt, Reply-To, field validation, multiple checkbox selections, time, URL, the mobile
    layout, multiple forms, and preview (no submission).
 8. If an error appears, note its YT Forms code. See Tools > YT Forms for the
    explanation. If the independent mail test fails, check hosting/mail service
@@ -50,7 +54,7 @@ The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
 (which also invalidates existing sessions). No attachments, CAPTCHA, database
-inbox, autoresponder, checkbox groups, conditional logic or multipage forms yet.
+inbox, autoresponder, conditional logic or multipage forms yet.
 JavaScript is required for asynchronous submission; no sending in preview.
 WordPress reporting wp_mail success is not a guarantee of actual inbox delivery.
 Optional checkbox labels can describe privacy acknowledgement, but this is not

@@ -13,6 +13,18 @@
         const button = form.querySelector('button[type="submit"]');
         const status = form.querySelector('.ytf-status');
         if (!button || !status) return;
+        // A checkbox group is required as a whole; requiring each checkbox
+        // individually would force the visitor to select every choice.
+        for (const group of form.querySelectorAll('[data-ytf-required-group]')) {
+            if (!group.querySelector('input[type="checkbox"]:checked')) {
+                status.className = 'uk-margin-small-top ytf-status uk-text-danger';
+                const legend = group.querySelector('legend');
+                status.textContent = 'Select at least one option: ' + (legend ? legend.textContent.trim() : 'required field');
+                const first = group.querySelector('input[type="checkbox"]');
+                if (first) first.focus();
+                return;
+            }
+        }
         form.dataset.busy = '1';
         button.disabled = true;
         status.textContent = 'Sending…';

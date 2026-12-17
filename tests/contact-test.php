@@ -102,3 +102,41 @@ $GLOBALS['mail_ok']=false; $error=invoke_form($input,$token2);
 check($error->status===500 && $error->data['code']==='delivery','specific mail transport failure');
 $_SERVER['HTTP_ORIGIN']='https://evil.example';$error=invoke_form($input,$token2);
 check($error->status===403 && $error->data['code']==='origin','specific origin error');
+
+$_SERVER['HTTP_ORIGIN']='https://example.com';$GLOBALS['transients']=[];$GLOBALS['mail_ok']=true;
+$extraChildren=[
+ (object)['type'=>'ytf_field','props'=>['field_type'=>'heading','label'=>'Personal details','required'=>true]],
+ $makeField('email','Email',true),
+ (object)['type'=>'ytf_field','props'=>['field_type'=>'description','label'=>'Instruction','static_text'=>"Select interests.\nThank you."]],
+ $makeField('checkbox_group','Interests',true,"Music\nSports\nArt"),
+ $makeField('time','Time',true),
+ $makeField('url','Website'),
+];
+$extraSchema=YTForms\field_schema($extraChildren);
+check(count($extraSchema)===6 && $extraSchema[0]['id']==='s1' && $extraSchema[1]['id']==='f1' && $extraSchema[3]['id']==='f2','display items do not change submitted field IDs');
+check($extraSchema[0]['required']===false && $extraSchema[2]['content']==="Select interests.\nThank you.",'display items have no required state; retain plain text');
+$extraCfg=YTForms\form_config([], $extraSchema);
+check(count($extraCfg['fields'])===4 && $extraCfg['fields'][1]['type']==='checkbox_group','display items excluded from authenticated submission schema');
+check(YTForms\form_config([],[$extraSchema[0]])===null,'display-only form cannot submit');
+$extraToken=YTForms\make_token($extraCfg);
+check(YTForms\read_token($extraToken)['fields'][1]['type']==='checkbox_group','checkbox group schema authenticated');
+$extraPost=['f1'=>'visitor@example.com','f2'=>['Art','Music'],'f3'=>'14:30','f4'=>'https://example.com/path%20here?a=1&b=2'];
+$extraResult=YTForms\validate_form($extraCfg,$extraPost);
+check(strpos($extraResult['body'],"Interests:\nMusic\nArt")!==false,'multiple selected choices included in configured order');
+check(strpos($extraResult['body'],"Time:\n14:30")!==false,'valid time included');
+check(strpos($extraResult['body'],'path%20here?a=1&b=2')!==false,'URL percent escapes preserved');
+check(strpos($extraResult['body'],'Personal details')===false && strpos($extraResult['body'],'Instruction')===false,'display content omitted from delivered email');
+foreach ([['f2'=>[]],['f2'=>'Art'],['f2'=>['Invalid']],['f2'=>['Music','Music']],['f2'=>['foo'=>'Art']],['f2'=>[['Art']]],['f3'=>'24:00'],['f3'=>'09:60'],['f4'=>'javascript:alert(1)'],['f4'=>'ftp://example.com'],['f4'=>"https://example.com/abc\nxyz"],['f1'=>['visitor@example.com']],['s1'=>'fake']] as $i=>$patch) {
+ check(YTForms\validate_form($extraCfg,array_replace($extraPost,$patch))===null,'extended validation rejects tampering '.$i);
+}
+$optionalGroup=$extraCfg;$optionalGroup['fields'][1]['required']=false;
+$missing=$extraPost;unset($missing['f2']);
+check(YTForms\validate_form($optionalGroup,$missing)!==null,'optional unselected group permitted');
+check(YTForms\validate_form($extraCfg,$missing)===null,'missing required group rejected');
+check(invoke_form($extraPost,$extraToken)->status===200,'checkbox group and new field types pass endpoint');
+check(strpos($GLOBALS['mail'][2],"Interests:\nMusic\nArt")!==false,'email contains checkbox selections');
+check(invoke_form(array_replace($extraPost,['f2'=>[['Art']]]),$extraToken)->status===400,'nested array injection rejected at endpoint');
+check(invoke_form(array_replace($extraPost,['f1'=>['visitor@example.com']]),$extraToken)->status===400,'array rejected for scalar field');
+check(invoke_form(array_replace($extraPost,['s1'=>'fake']),$extraToken)->status===400,'layout item ID cannot be submitted');
+check(YTForms\field_schema(array_fill(0,11,$extraChildren[0]))===null,'layout item maximum enforced');
+check(count(YTForms\field_schema(array_merge(array_fill(0,20,$extraChildren[1]),array_fill(0,10,$extraChildren[0]))))===30,'input and layout quotas independent');

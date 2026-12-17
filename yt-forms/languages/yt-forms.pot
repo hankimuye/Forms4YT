@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.0.0-rc.3\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr ""
@@ -73,6 +73,9 @@ msgstr ""
 msgid "Blank Form"
 msgstr ""
 
+msgid "Button icon"
+msgstr ""
+
 msgid "Button style"
 msgstr ""
 
@@ -101,6 +104,9 @@ msgid "Choice layout"
 msgstr ""
 
 msgid "Choices"
+msgstr ""
+
+msgid "Choose an optional icon from the YOOtheme icon library."
 msgstr ""
 
 msgid "Cloudflare Turnstile"
@@ -340,6 +346,9 @@ msgstr ""
 msgid "I agree to the processing of my information to respond to my message."
 msgstr ""
 
+msgid "Icon position"
+msgstr ""
+
 msgid "If you did not submit this form, please disregard this email."
 msgstr ""
 
@@ -380,6 +389,9 @@ msgid "Leave empty to use the WordPress administration email. Use one address on
 msgstr ""
 
 msgid "Leave this field empty"
+msgstr ""
+
+msgid "Left"
 msgstr ""
 
 msgid "Loading security question…"
@@ -551,6 +563,9 @@ msgid "Required field"
 msgstr ""
 
 msgid "Retention period"
+msgstr ""
+
+msgid "Right"
 msgstr ""
 
 msgid "Rows"

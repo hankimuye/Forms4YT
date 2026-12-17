@@ -23,3 +23,8 @@ foreach ($form->fieldset['default']['fields'] as $tab) {
 }
 foreach ($field->fieldset['default']['fields'] as $item) foreach (is_array($item)?$item['fields']:[$item] as $name) if (!array_key_exists($name,$field->fields)) throw new Exception('Missing field property '.$name);
 echo "PASS native container and field definition, content-items references\n";
+
+foreach ([$type,$form] as $entry) {
+ if (($entry->fields['button_icon']['type']??'')!=='icon' || ($entry->defaults['button_icon']??null)!=='' || ($entry->fields['button_icon_align']['enable']??'')!=='button_icon' || !in_array('button_icon',$entry->fieldset['default']['fields'][1]['fields'],true)) throw new Exception('Submit icon builder contract missing');
+}
+echo "PASS native icon fields for both form types with empty defaults\n";

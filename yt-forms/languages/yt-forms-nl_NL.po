@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.0.0-rc.3\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr "(WordPress-beheerdersadres)"
@@ -73,6 +73,9 @@ msgstr "Terug naar inzendingen"
 msgid "Blank Form"
 msgstr "Leeg formulier"
 
+msgid "Button icon"
+msgstr "Knoppictogram"
+
 msgid "Button style"
 msgstr "Knopstijl"
 
@@ -102,6 +105,9 @@ msgstr "Indeling van keuzes"
 
 msgid "Choices"
 msgstr "Keuzes"
+
+msgid "Choose an optional icon from the YOOtheme icon library."
+msgstr "Kies een optioneel pictogram uit de YOOtheme-pictogrambibliotheek."
 
 msgid "Cloudflare Turnstile"
 msgstr "Cloudflare Turnstile"
@@ -340,6 +346,9 @@ msgstr "Helptekst"
 msgid "I agree to the processing of my information to respond to my message."
 msgstr "Ik ga akkoord met de verwerking van mijn gegevens om mijn bericht te beantwoorden."
 
+msgid "Icon position"
+msgstr "Positie pictogram"
+
 msgid "If you did not submit this form, please disregard this email."
 msgstr "Als u dit formulier niet hebt ingezonden, kunt u deze e-mail negeren."
 
@@ -381,6 +390,9 @@ msgstr "Laat leeg voor het WordPress-beheerdersadres. Gebruik één adres."
 
 msgid "Leave this field empty"
 msgstr "Laat dit veld leeg"
+
+msgid "Left"
+msgstr "Links"
 
 msgid "Loading security question…"
 msgstr "Beveiligingsvraag laden…"
@@ -552,6 +564,9 @@ msgstr "Verplicht veld"
 
 msgid "Retention period"
 msgstr "Bewaartermijn"
+
+msgid "Right"
+msgstr "Rechts"
 
 msgid "Rows"
 msgstr "Regels"

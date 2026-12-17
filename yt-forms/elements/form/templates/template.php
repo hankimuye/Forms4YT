@@ -10,7 +10,6 @@ if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
 $size = in_array($props['form_size']??'', ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
-$style = in_array($props['button_style']??'', ['primary','secondary','default','danger'], true) ? $props['button_style'] : 'primary';
 $gap = in_array($props['grid_gap']??'',['small','medium','large'],true)?'uk-grid-'.$props['grid_gap']:((($props['grid_gap']??'small')==='default')?'':'uk-grid-small');
 $el = $this->el('div',['class'=>['el-element']]);
 ?>
@@ -98,7 +97,7 @@ $el = $this->el('div',['class'=>['el-element']]);
     <input type="hidden" name="action" value="ytf_form">
     <input type="hidden" name="token" value="<?= esc_attr($token) ?>">
     <div class="uk-margin">
-        <button class="<?= esc_attr('el-button uk-button uk-button-'.$style.(!empty($props['button_fullwidth'])?' uk-width-1-1':'')) ?>" type="submit" disabled><?= esc_html(text($props['button_label']??'',\YTForms\visitor_text('Send message'))) ?></button>
+        <?= \YTForms\render_submit_button($props) ?>
         <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
     </div>
     <?php if ($preview): ?><p class="uk-text-meta"><?= esc_html($config?\YTForms\visitor_text('Preview only. Publish the page to enable sending.'):(!$has_inputs?\YTForms\visitor_text('Add at least one input field to enable sending.'):($error??\YTForms\visitor_text('Check the form settings.')))) ?></p>

@@ -25,6 +25,7 @@ namespace {
             function end(){return '</div>';}
         };}
         function render($props,$children){$attrs=[];ob_start();require __DIR__.'/../yt-forms/elements/form/templates/template.php';return ob_get_clean();}
+        function renderContact($props){$attrs=[];ob_start();require __DIR__.'/../yt-forms/elements/contact/templates/template.php';return ob_get_clean();}
     }
     function check($value,$label){if(!$value)throw new \Exception('FAIL '.$label);echo "PASS $label\n";}
     $type=require __DIR__.'/../yt-forms/elements/form/element.php';
@@ -142,4 +143,26 @@ namespace {
     check(preg_match('/<fieldset[^>]*aria-describedby="[^"]+-help [^"]+-required"/',$local)===1,'group help and requirement linked');
     check(preg_match('/<input type="file"[^>]*aria-describedby="[^"]+-help [^"]+-limits"/',$local)===1,'upload help and limits linked');
     check(strpos($local,'Max. 2 MB')!==false,'localized upload limit');
+    // Existing buttons remain text-only, and both render paths share the icon implementation.
+    check(YTForms\render_submit_button([])==='<button class="el-button uk-button uk-button-primary" type="submit" disabled>Send message</button>','legacy button unchanged');
+    $iconProps=array_replace($props,['button_icon'=>'mail','button_icon_align'=>'left','button_label'=>'Send & go']);
+    $left=$view->render($iconProps,$children);
+    check(preg_match('/<button[^>]*type="submit" disabled><span aria-hidden="true" class="uk-margin-xsmall-right" uk-icon="icon: mail"><\/span>Send &amp; go<\/button>/',$left)===1,'native left icon with escaped label and decorative accessibility');
+    $right=$view->render(array_replace($iconProps,['button_icon_align'=>'right','button_fullwidth'=>true,'button_style'=>'secondary','button_icon'=>'yti-lucide-send']),$children);
+    check(preg_match('/<button[^>]*uk-button-secondary uk-width-1-1 uk-flex-inline uk-flex-center uk-flex-middle[^>]*>Send &amp; go<span aria-hidden="true" class="uk-margin-xsmall-left" uk-icon="icon: yti-lucide-send"><\/span><\/button>/',$right)===1,'right extension icon, full width and secondary style');
+    $legacy=require __DIR__.'/../yt-forms/elements/contact/element.php';
+    $contact=$view->renderContact(array_replace($legacy['defaults'],['button_icon'=>'mail']));
+    check(strpos($contact,'uk-icon="icon: mail"')!==false && strpos($contact,'value="ytf_contact"')!==false,'legacy contact icon and routing preserved');
+    foreach (['<svg onload=alert(1)>','mail; ratio: 4','x" onclick="alert(1)',[],str_repeat('a',129)] as $bad) {
+        check(strpos(YTForms\render_submit_button(['button_icon'=>$bad]),'uk-icon=')===false,'invalid icon safely omitted');
+    }
+    check(strpos(YTForms\render_submit_button(['button_icon'=>'mail','button_icon_align'=>'bad']),'uk-margin-xsmall-right')!==false,'invalid alignment defaults left');
+    check(strpos(YTForms\render_submit_button(['button_icon'=>'mail','button_label'=>'']),'Send message')!==false,'icon never removes accessible button label');
+    $GLOBALS['preview']=true;
+    $preview=$view->render($iconProps,$children);
+    check(strpos($preview,'uk-icon="icon: mail"')!==false && strpos($preview,'data-ytf-contact="disabled"')!==false,'icon visible in non-submittable preview');
+    $GLOBALS['preview']=false;
+    preg_match('/name="token" value="([^"]+)"/',$left,$m);
+    $signed=YTForms\read_token(html_entity_decode($m[1],ENT_QUOTES));
+    check(!isset($signed['button_icon']) && !isset($signed['button_icon_align']),'appearance excluded from authenticated submission configuration');
 }

@@ -20,6 +20,7 @@ return [
         'show_consent' => false, 'success_message' => 'Thank you. Your message has been sent.',
         'error_message' => 'Your message could not be sent. Please try again later.',
         'layout' => 'stacked', 'button_style' => 'primary', 'button_fullwidth' => false,
+        'button_icon' => '', 'button_icon_align' => 'left',
         'form_size' => '', 'message_rows' => '6', 'margin_top' => 'default', 'margin_bottom' => 'default',
     ],
     'fields' => [
@@ -50,6 +51,8 @@ return [
         'message_rows' => ['label' => 'Message rows', 'type' => 'select', 'options' => ['4' => '4', '6' => '6', '8' => '8', '10' => '10']],
         'button_style' => ['label' => 'Button style', 'type' => 'select', 'options' => ['Primary' => 'primary', 'Secondary' => 'secondary', 'Default' => 'default', 'Danger' => 'danger']],
         'button_fullwidth' => ['type' => 'checkbox', 'text' => 'Full width button'],
+        'button_icon' => ['label'=>'Button icon','type'=>'icon','description'=>'Choose an optional icon from the YOOtheme icon library.'],
+        'button_icon_align' => ['label'=>'Icon position','type'=>'select','options'=>['Left'=>'left','Right'=>'right'],'enable'=>'button_icon'],
         'margin_top' => '${builder.margin_top}', 'margin_bottom' => '${builder.margin_bottom}',
         'maxwidth' => '${builder.maxwidth}', 'maxwidth_breakpoint' => '${builder.maxwidth_breakpoint}',
         'block_align' => '${builder.block_align}', 'block_align_breakpoint' => '${builder.block_align_breakpoint}',
@@ -65,7 +68,7 @@ return [
             ['label' => 'Fields', 'type' => 'group', 'divider' => true, 'fields' => ['name_label', 'name_required', 'email_label', 'show_subject', 'subject_label', 'message_label', 'show_consent', 'consent_text']],
             ['label' => 'Messages', 'type' => 'group', 'fields' => ['button_label', 'success_message', 'error_message']],
         ]],
-        ['title' => 'Settings', 'fields' => ['layout', 'form_size', 'message_rows', 'button_style', 'button_fullwidth', 'margin_top', 'margin_bottom', 'maxwidth', 'maxwidth_breakpoint', 'block_align', 'block_align_breakpoint', 'block_align_fallback', 'visibility']],
+        ['title' => 'Settings', 'fields' => ['layout', 'form_size', 'message_rows', 'button_style', 'button_fullwidth', 'button_icon', 'button_icon_align', 'margin_top', 'margin_bottom', 'maxwidth', 'maxwidth_breakpoint', 'block_align', 'block_align_breakpoint', 'block_align_fallback', 'visibility']],
         ['title' => 'Actions', 'fields' => [
             ['label'=>'Confirmation email','type'=>'group','divider'=>true,'fields'=>['confirmation_enabled','confirmation_subject','confirmation_body','confirmation_copy']],
             ['label'=>'Redirect','type'=>'group','divider'=>true,'fields'=>['redirect_enabled','redirect_url']],

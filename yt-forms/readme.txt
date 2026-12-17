@@ -1,9 +1,10 @@
 === YT Forms ===
-Version: 1.0.0-rc.2
+Version: 1.0.0-rc.3
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
+Version 1.0.0-rc.3 adds an optional native icon picker under form Settings → Button icon and Icon position (left/right). Existing buttons remain text-only. The icon is decorative; the text label and actual submit element are retained. The installed YOOtheme icon library is used, including registered third-party icons when available.
 Version 1.0.0-rc.2 extends WordPress locale support to builder and administration; new presets use the site language.
 Version 1.0.0-rc.1 added localizable visitor prompts, Dutch translations and accessible required-group and upload instructions.
 Version 0.9.0-beta.1 added optional Cloudflare Turnstile verification; local verification and security questions remain available.

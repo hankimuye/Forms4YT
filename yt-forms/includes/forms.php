@@ -4,8 +4,9 @@ if (!defined('ABSPATH')) exit;
 
 require_once __DIR__.'/notification.php';
 require_once __DIR__.'/conditions.php';
+require_once __DIR__.'/uploads.php';
 
-const FIELD_TYPES = ['text','email','tel','number','textarea','select','radio','checkbox','checkbox_group','date','time','url'];
+const FIELD_TYPES = ['text','email','tel','number','textarea','select','radio','checkbox','checkbox_group','date','time','url','file'];
 const DISPLAY_TYPES = ['heading','description'];
 const CHOICE_TYPES = ['select','radio','checkbox_group'];
 const MAX_FIELDS = 20;
@@ -14,7 +15,7 @@ const MAX_CHOICES = 12;
 
 /** Build a bounded schema from the actual YOOtheme field children. */
 function field_schema(array $children,?string &$error=null): ?array {
-    $fields = []; $rules=[]; $input_count=0; $display_count=0;
+    $fields = []; $rules=[]; $input_count=0; $display_count=0; $upload_count=0;
     foreach ($children as $child) {
         if (!is_object($child) || ($child->type ?? '') !== 'ytf_field') return null;
         $props = (array) ($child->props ?? []);
@@ -51,6 +52,14 @@ function field_schema(array $children,?string &$error=null): ?array {
             'width'=>in_array($width,['1-1','1-2','1-3','2-3','1-4','3-4'],true)?$width:'1-1',
             'rows'=>in_array($rows,['4','6','8','10'],true)?(int)$rows:6,
         ];
+        if ($type==='file') {
+            $upload=['upload_profile'=>$props['upload_profile']??'documents_images','upload_mb'=>(int)($props['upload_mb']??2)];
+            if (++$upload_count>UPLOAD_MAX_FILES || !valid_upload_settings($upload) || !upload_available()) {
+                $error='File upload: use at most three file fields, valid type and size limits, and a server with Fileinfo and a private writable temporary directory.';
+                return null;
+            }
+            $fields[count($fields)-1]+=$upload;
+        }
         if (!empty($props['condition_enabled'])) {
             $rules[count($fields)-1]=[
                 'label'=>text($props['condition_field']??''),
@@ -90,7 +99,7 @@ function form_config(array $props,array $fields,?string &$error=null): ?array {
     if (!$base || !$fields || count($fields)>MAX_FIELDS) return null;
     // Keep only submission-related configuration in the encrypted token.
     $signed = [];
-    foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options','condition']));
+    foreach ($fields as $field) $signed[] = array_intersect_key($field,array_flip(['id','type','label','required','options','condition','upload_profile','upload_mb']));
     $config = ['recipient'=>$base['recipient'],'prefix'=>$base['prefix'],'kind'=>'form','fields'=>$signed,'actions'=>$base['actions'],'notification_templates'=>true];
     if (!empty($config['actions']['confirmation']) && !has_required_email($signed)) {
         $error='Actions → Confirmation: add an unconditional Email field and mark it Required.';
@@ -106,13 +115,14 @@ function form_config(array $props,array $fields,?string &$error=null): ?array {
 }
 function valid_form_token(array $config): bool {
     if (($config['kind'] ?? '') !== 'form' || !isset($config['fields']) || !is_array($config['fields']) || !$config['fields'] || count($config['fields'])>MAX_FIELDS) return false;
-    $sources=[];
+    $sources=[]; $upload_count=0;
     foreach (array_values($config['fields']) as $index=>$field) {
         if (!is_array($field) || ($field['id']??'')!=='f'.($index+1) || !in_array($field['type']??'',FIELD_TYPES,true)
             || !is_string($field['label']??null) || strlen($field['label'])>160 || !is_bool($field['required']??null)
             || !is_array($field['options']??null) || count($field['options'])>MAX_CHOICES) return false;
         foreach ($field['options'] as $option) if (!is_string($option) || $option==='' || strlen($option)>120) return false;
         if (in_array($field['type'],CHOICE_TYPES,true) && (!$field['options'] || count(array_unique($field['options']))!==count($field['options']))) return false;
+        if ($field['type']==='file' && (++$upload_count>UPLOAD_MAX_FILES || !valid_upload_settings($field))) return false;
         if (array_key_exists('condition',$field) && !condition_valid($field['condition'],$sources)) return false;
         $sources[$field['id']]=$field;
     }
@@ -130,18 +140,27 @@ function valid_form_token(array $config): bool {
 function list_values(array $values): bool {
     return array_keys($values)===array_keys(array_values($values));
 }
-function validate_form(array $config,array $posted): ?array {
+function validate_form(array $config,array $posted,array $uploads=[]): ?array {
     if (!valid_form_token($config)) return null;
     $allowed = array_column($config['fields'],'id');
-    if (array_diff(array_keys($posted),$allowed)) return null;
+    if (array_diff(array_keys($posted),$allowed) || array_diff(array_keys($uploads),$allowed)) return null;
     $body = []; $reply = ''; $values=[]; $answers=[];
     foreach ($config['fields'] as $f) {
         $type=$f['type'];
         $present=array_key_exists($f['id'],$posted);
+        $has_upload=array_key_exists($f['id'],$uploads);
         if (isset($f['condition']) && !condition_matches($f['condition'],$answers)) {
-            if ($present) return null; // Reject forged or stale hidden-field submissions.
+            if ($present || $has_upload) return null; // Reject forged or stale hidden-field submissions.
             continue;
         }
+        if ($type==='file') {
+            if ($present || ($f['required'] && !$has_upload)) return null;
+            $value=$has_upload?$uploads[$f['id']]['description']:'';
+            $values[$f['id']]=$value;
+            $body[]=$f['label'].":\n".$value;
+            continue;
+        }
+        if ($has_upload) return null;
         if ($type==='checkbox_group') {
             $selected=$present?$posted[$f['id']]:[];
             if (!is_array($selected) || count($selected)>MAX_CHOICES || !list_values($selected) || ($f['required'] && !$selected)) return null;
@@ -211,7 +230,7 @@ function submit_form(): void {
     $types=array_column($config['fields'],'type','id');
     $values=[];
     foreach ($posted as $key=>$value) {
-        if (!is_string($key) || !isset($types[$key])) wp_send_json_error(['code'=>'invalid'],400);
+        if (!is_string($key) || !isset($types[$key]) || $types[$key]==='file') wp_send_json_error(['code'=>'invalid'],400);
         if ($types[$key]==='checkbox_group') {
             if (!is_array($value) || count($value)>MAX_CHOICES || !list_values($value)) wp_send_json_error(['code'=>'invalid'],400);
             $values[$key]=[];
@@ -224,9 +243,13 @@ function submit_form(): void {
             $values[$key]=wp_unslash($value);
         }
     }
-    $data=validate_form($config,$values);
+    $file_form=in_array('file',$types,true);
+    if ($file_form) enforce_rate_limit(); // Rate-limit before expensive content inspection.
+    $uploads=parse_uploads($config,$_FILES??[]);
+    if ($uploads===null) wp_send_json_error(['code'=>'upload'],400);
+    $data=validate_form($config,$values,$uploads);
     if (!$data) wp_send_json_error(['code'=>'invalid'],400);
-    enforce_rate_limit();
+    if (!$file_form) enforce_rate_limit();
     $subject=$config['prefix']; $mail_body=null;
     if (!empty($config['notification_templates'])) {
         $subject=notification_subject(expand_notification($subject,$config['fields'],$data['values'],$data['body']));
@@ -240,5 +263,13 @@ function submit_form(): void {
             }
         }
     }
-    finish_submission($config,$subject,$data['body'],$data['reply'],$mail_body);
+    if (!$uploads) finish_submission($config,$subject,$data['body'],$data['reply'],$mail_body);
+    $staged=null;
+    try { $staged=stage_uploads($uploads); } catch (\Throwable $e) {}
+    if (!$staged) wp_send_json_error(['code'=>'upload'],500);
+    register_shutdown_function(static function() use ($staged) { cleanup_uploads($staged['directory'],$staged['paths']); });
+    try {
+        $result=run_submission_actions($config,$subject,$data['body'],$data['reply'],$mail_body,$staged['paths']);
+    } finally { cleanup_uploads($staged['directory'],$staged['paths']); }
+    send_action_result($result);
 }

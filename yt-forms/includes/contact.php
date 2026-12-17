@@ -107,7 +107,7 @@ function enforce_rate_limit(): void {
     $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? 'unknown');
     if (limited('ip:' . $ip, 4) || limited('site', 60)) wp_send_json_error(['code'=>'rate'],429);
 }
-function send_mail(string $recipient,string $subject,string $body,string $reply=''): bool {
+function send_mail(string $recipient,string $subject,string $body,string $reply='',array $attachments=[]): bool {
     if (!is_email($recipient)) return false;
     $headers=['Content-Type: text/plain; charset=UTF-8'];
     if ($reply !== '') {
@@ -115,7 +115,7 @@ function send_mail(string $recipient,string $subject,string $body,string $reply=
         $headers[]='Reply-To: '.$reply;
     }
     try {
-        return (bool) wp_mail($recipient,sanitize_text_field($subject),$body,$headers);
+        return (bool) wp_mail($recipient,sanitize_text_field($subject),$body,$headers,$attachments);
     } catch (\Throwable $e) {
         return false;
     }
@@ -129,6 +129,7 @@ function submit_contact(): void {
     $token = post_string('token');
     $config = is_string($token) ? read_token($token) : null;
     if (!$config || isset($config['kind'])) wp_send_json_error(['code'=>'token'],403);
+    if (!empty($_FILES)) wp_send_json_error(['code'=>'upload'],400);
     $fields = [];
     foreach (['name','email','subject','message','consent','website'] as $field) $fields[$field] = post_string($field);
     $data = validate_submission($config, $fields);

@@ -1,10 +1,11 @@
 === YT Forms ===
-Version: 0.6.0-beta.1
+Version: 0.7.0-beta.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Target theme: YOOtheme Pro WordPress 5.0.58 only
 
-Version 0.6.0-beta.1 adds conditional visibility for input fields, headings
+Version 0.7.0-beta.1 adds PDF/JPEG/PNG uploads as owner email attachments.
+Version 0.6.0-beta.1 added conditional visibility for input fields, headings
 and descriptions, enforced on both frontend and server.
 Version 0.5.1-beta.1 preserved the complete original submission in all owner
 notifications and optionally includes it in visitor confirmations.
@@ -84,7 +85,7 @@ Counters use a salted hash and may race under load.
 The form token is valid for up to 7 days, including after a row is deleted or
 changed. Purge full-page caches after edits and keep cache TTL below 7 days.
 Token validity can be revoked site-wide by rotating WordPress auth salts
-(which also invalidates existing sessions). No attachments, CAPTCHA, or multipage forms yet.
+(which also invalidates existing sessions). No CAPTCHA or multipage forms yet.
 Previously issued tokens can continue using old action settings for up to 7 days;
 clear page caches promptly when changing settings.
 JavaScript is required for asynchronous submission; no sending in preview.
@@ -145,3 +146,24 @@ The server rejects forged hidden-field data. Confirmation still requires at
 least one unconditional required Email field so a valid recipient is always
 available. Conditional visibility is not an authorization or confidentiality
 mechanism: all form labels and choices are part of the public page.
+
+FILE UPLOADS
+Choose File upload as a field type. Select PDF only, JPEG/PNG images, or
+both, and 1, 2 or 5 MiB maximum per field. One file per field, maximum three
+file fields and five MiB total per submission. WordPress, PHP, host and mail
+provider limits can be lower; PHP post_max_size must also accommodate the
+multipart overhead. This feature requires PHP Fileinfo and a private writable
+system temporary directory outside known public roots. Only allowed extensions,
+verified MIME, size and basic image/PDF signatures are accepted; these checks
+are not malware scanning and do not guarantee files are harmless. Use trusted
+mail handling and endpoint protection, especially on public upload forms.
+Files are staged with sanitized names in a private temporary directory and
+attached to the owner notification only, then deleted after the synchronous
+wp_mail call, even on failure. Asynchronous mail plugins must copy attachments
+before returning or they may lose the file. The database, CSV and confirmation
+email retain only the sanitized attachment filename and byte count, not the
+file. If mail delivery fails after saving the submission, only metadata is
+recoverable. Mail transport and recipient mailboxes may retain copies.
+No upload to Media Library, no public download URLs, and no editable allowlist
+of arbitrary extensions. Add web-server request size/rate limits in production:
+application-level checks happen after PHP receives the upload.

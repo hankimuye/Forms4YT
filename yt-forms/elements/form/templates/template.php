@@ -4,6 +4,7 @@ $preview = (bool) \YOOtheme\app(\YOOtheme\Config::class)->get('app.isCustomizer'
 $error = null;
 $fields = field_schema((array) ($children ?? []),$error);
 $has_inputs = $fields && input_fields($fields);
+$has_uploads = $fields && in_array('file',array_column($fields,'type'),true);
 $config = $has_inputs ? form_config($props,$fields,$error) : null;
 $token = (!$preview && $config) ? make_token($config) : '';
 $id = wp_unique_id('ytf-');
@@ -18,6 +19,7 @@ $el = $this->el('div',['class'=>['el-element']]);
     <?php else : ?><p>This form is unavailable.</p><?php endif; ?>
 <?php else : ?>
 <form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php','relative')) ?>"
+    <?= $has_uploads?'enctype="multipart/form-data" data-ytf-uploads="1"':'' ?>
     data-ytf-contact="<?= $token!==''?'live':'disabled' ?>"
     data-success="<?= esc_attr(text($props['success_message']??'','Thank you. Your message has been sent.')) ?>"
     data-error="<?= esc_attr(text($props['error_message']??'','Your message could not be sent. Please try again later.')) ?>">
@@ -55,6 +57,10 @@ $el = $this->el('div',['class'=>['el-element']]);
                 <label class="uk-form-label" for="<?= esc_attr($fid) ?>"><?= $label ?></label>
                 <?php if ($f['type']==='textarea'): ?>
                     <textarea id="<?= esc_attr($fid) ?>" name="<?= esc_attr($name) ?>" rows="<?= (int)$f['rows'] ?>" class="<?= esc_attr('el-input uk-textarea'.$size) ?>" maxlength="5000" placeholder="<?= esc_attr($f['placeholder']) ?>"<?= $required.$description ?>></textarea>
+                <?php elseif ($f['type']==='file'): ?>
+                    <?php $extensions=array_keys(\YTForms\UPLOAD_PROFILES[$f['upload_profile']]); $accept='.'.implode(',.',$extensions); ?>
+                    <input type="file" id="<?= esc_attr($fid) ?>" name="<?= esc_attr('ytf_files['.$f['id'].']') ?>" class="uk-input" accept="<?= esc_attr($accept) ?>" data-ytf-max-bytes="<?= $f['upload_mb']*1024*1024 ?>"<?= $required.$description ?>>
+                    <div class="uk-text-meta uk-margin-small-top"><?= esc_html(strtoupper(implode(', ',$extensions)).' · Max '.$f['upload_mb'].' MB') ?></div>
                 <?php elseif ($f['type']==='select'): ?>
                     <select id="<?= esc_attr($fid) ?>" name="<?= esc_attr($name) ?>" class="<?= esc_attr('el-input uk-select'.$size) ?>"<?= $required.$description ?>>
                         <option value=""><?= esc_html($f['placeholder']!==''?$f['placeholder']:'Select an option') ?></option>

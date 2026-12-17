@@ -52,6 +52,21 @@
                 return;
             }
         }
+        const multipart = form.dataset.ytfUploads === '1';
+        if (multipart) {
+            let bytes=0;
+            for (const input of form.querySelectorAll('input[type="file"]:not(:disabled)')) {
+                const file=input.files[0];
+                if (!file) continue;
+                bytes+=file.size;
+                if (file.size < 1 || file.size > Number(input.dataset.ytfMaxBytes) || bytes > 5*1024*1024) {
+                    status.className='uk-margin-small-top ytf-status uk-text-danger';
+                    status.textContent='File is empty or too large. Check the per-file limit and 5 MB total limit.';
+                    input.focus();
+                    return;
+                }
+            }
+        }
         form.dataset.busy = '1';
         button.disabled = true;
         status.textContent = 'Sending…';
@@ -61,7 +76,7 @@
             // Read the actual HTML attribute; keep the WordPress routing input in the payload.
             const endpoint = form.getAttribute('action');
             if (!endpoint) throw new Error('Missing form endpoint');
-            const response = await fetch(endpoint, {method: 'POST', credentials: 'same-origin', body: new URLSearchParams(new FormData(form)), cache: 'no-store'});
+            const response = await fetch(endpoint, {method: 'POST', credentials: 'same-origin', body: multipart ? new FormData(form) : new URLSearchParams(new FormData(form)), cache: 'no-store'});
             let result;
             try { result = await response.json(); } catch (_) { result = null; }
             if (response.ok && result && result.success === true) {
@@ -85,9 +100,9 @@
                 }
             } else {
                 status.classList.add('uk-text-danger');
-                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
+                const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
                 console.warn('YT Forms submission failed:', code, response.status);
-                status.textContent = code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
+                status.textContent = code === 'upload' ? 'An attachment could not be accepted. Check its type, size and the server upload limit.' : code === 'invalid' ? 'Please check the required fields and try again.' : code === 'rate' ? 'Too many messages. Please wait before trying again.' : form.dataset.error + ' (YT Forms: ' + code + ')';
             }
         } catch (_) {
             status.classList.add('uk-text-danger');

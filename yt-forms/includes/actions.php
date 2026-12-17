@@ -48,7 +48,7 @@ function valid_actions($actions): bool {
         && is_string($actions['label']??null) && strlen($actions['label'])<=400;
 }
 
-function run_submission_actions(array $config,string $subject,string $body,string $reply='',?string $mail_body=null): array {
+function run_submission_actions(array $config,string $subject,string $body,string $reply='',?string $mail_body=null,array $attachments=[]): array {
     $actions = $config['actions'] ?? [];
     $id = 0;
     $confirmation = !empty($actions['confirmation']);
@@ -56,7 +56,7 @@ function run_submission_actions(array $config,string $subject,string $body,strin
         $id = store_submission($actions['label'],$body,$actions['days'],$confirmation);
         if (!$id) return ['code'=>'storage'];
     }
-    $sent = send_mail($config['recipient'],$subject,$mail_body??$body,$reply);
+    $sent = send_mail($config['recipient'],$subject,$mail_body??$body,$reply,$attachments);
     $confirmation_status = $confirmation ? 'skipped' : 'disabled';
     if ($sent && $confirmation) {
         $confirmation_status = 'failed';
@@ -81,6 +81,9 @@ function run_submission_actions(array $config,string $subject,string $body,strin
 
 function finish_submission(array $config,string $subject,string $body,string $reply='',?string $mail_body=null): void {
     $result = run_submission_actions($config,$subject,$body,$reply,$mail_body);
+    send_action_result($result);
+}
+function send_action_result(array $result): void {
     if (in_array($result['code'],['storage','delivery'],true)) wp_send_json_error($result,500);
     wp_send_json_success($result);
 }

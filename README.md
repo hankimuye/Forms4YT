@@ -1,9 +1,9 @@
 # Forms4YT (YT Forms)
 
 A standalone WordPress plugin that adds form-building elements to YOOtheme Pro.
-**0.6.0-beta.1** targets YOOtheme Pro 5.0.58 and includes a configurable field-by-field
+**0.7.0-beta.1** targets YOOtheme Pro 5.0.58 and includes a configurable field-by-field
 Form Builder, editable Contact Form starter, and WordPress mail diagnostic.
-This version adds conditional field and layout-item visibility, including server-side rule enforcement. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This is a staging-test beta, not a
+This version adds restricted file uploads as owner email attachments. Conditional field and layout-item visibility remains available. CSV export, dynamic notification templates and targeted builder diagnostics remain available. Confirmation emails, same-origin redirects and optional storage remain supported. This is a staging-test beta, not a
 production-ready release.
 
 - Source: `yt-forms/`
@@ -20,7 +20,7 @@ into a temporary staging directory, then ZIP the `yt-forms/` directory itself.
 stage="$(mktemp -d)"
 cp -R yt-forms "$stage/"
 cp LICENSE "$stage/yt-forms/"
-output="$PWD/YT_Forms_0.6.0-beta.1.zip"
+output="$PWD/YT_Forms_0.7.0-beta.1.zip"
 (cd "$stage" && zip -qr "$output" yt-forms)
 rm -r "$stage"
 ```
@@ -39,10 +39,12 @@ php tests/actions-test.php
 php tests/notification-export-test.php
 php tests/copy-test.php
 php tests/conditions-test.php
+php tests/uploads-test.php
 php tests/render-test.php
 node tests/editor-test.cjs
 node tests/frontend-test.cjs
 node tests/conditions-frontend-test.cjs
+node tests/uploads-frontend-test.cjs
 # Optional real-browser test (Playwright and Chromium required):
 node tests/browser-submit-test.cjs
 node --check yt-forms/assets/contact.js

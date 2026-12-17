@@ -101,4 +101,9 @@ namespace {
     $conditional[1]->props['condition_field']='Unknown';
     check(strpos($view->render($props,$conditional),'Conditional visibility for')!==false,'preview identifies invalid rule');
 
+    $GLOBALS['preview']=false;
+    $upload=$view->render($props,[$child('file','Document',['required'=>true,'upload_profile'=>'pdf','upload_mb'=>'1'])]);
+    check(strpos($upload,'enctype="multipart/form-data" data-ytf-uploads="1"')!==false,'upload form multipart');
+    check(strpos($upload,'name="ytf_files[f1]"')!==false && strpos($upload,'accept=".pdf"')!==false && strpos($upload,'data-ytf-max-bytes="1048576"')!==false,'file input policy rendered');
+
 }

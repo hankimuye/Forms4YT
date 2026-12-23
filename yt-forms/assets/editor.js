@@ -9,12 +9,21 @@
     } catch (_) {}
     const tr=(key,kind='ui')=>locale[kind] && typeof locale[kind][key]==='string' ? locale[kind][key] : key;
     const formsTitle=tr('Forms');
+    const canAddNewsletter = builder => builder.types && builder.types.ytf_subscription
+        && window.crypto && typeof window.crypto.getRandomValues === 'function';
     const ContactTab = {
         name: 'YTFContactTab',
         props: {builder: {type: Object, required: true}},
         methods: {
             choose(preset) {
-                const node = this.builder.make('ytf_form');
+                const newsletter = preset === 'subscribe' || preset === 'mixed';
+                if (newsletter && !canAddNewsletter(this.builder)) return;
+                const node = this.builder.make(newsletter ? 'ytf_subscription' : 'ytf_form');
+                const field = props => {
+                    const child = this.builder.make('ytf_field');
+                    child.props = {...child.props, ...props};
+                    return child;
+                };
                 // Set localized text explicitly only on newly created presets.
                 // Keep server defaults and all saved form content unchanged.
                 const defaults={mail_subject:'Website form submission',button_label:'Send message',
@@ -26,17 +35,30 @@
                     const localized=tr(value,'content');
                     if (localized!==value) node.props[key]=localized;
                 }
-                if (preset === 'contact') {
+                if (newsletter) {
+                    const mixed = preset === 'mixed';
+                    const identifier = new Uint8Array(16);
+                    window.crypto.getRandomValues(identifier);
+                    Object.assign(node.props, {
+                        newsletter_key:Array.from(identifier,n=>n.toString(16).padStart(2,'0')).join(''),
+                        newsletter_mode:preset,newsletter_target:'',
+                        newsletter_email:mixed ? 'f2' : 'f1',newsletter_consent:mixed ? 'f4' : 'f2',
+                        button_label:tr(mixed ? 'Send message' : 'Subscribe','content')
+                    });
+                    const email = field({label:tr('Email address','content'),field_type:'email',required:true});
+                    const consent = field({label:tr('I would like to receive this newsletter.','content'),
+                        field_type:'checkbox',required:!mixed});
+                    node.children = mixed ? [
+                        field({label:tr('Name','content'),field_type:'text',required:true}), email,
+                        field({label:tr('Message','content'),field_type:'textarea',required:true}), consent
+                    ] : [email,consent];
+                } else if (preset === 'contact') {
                     node.children = [
                         {label:tr('Name','content'),field_type:'text',required:true,field_width:'1-2'},
                         {label:tr('Email address','content'),field_type:'email',required:true,field_width:'1-2'},
                         {label:tr('Subject','content'),field_type:'text'},
                         {label:tr('Message','content'),field_type:'textarea',required:true}
-                    ].map(props => {
-                        const field = this.builder.make('ytf_field');
-                        field.props = {...field.props, ...props};
-                        return field;
-                    });
+                    ].map(field);
                     node.props.mail_subject = tr('Website contact form','content');
                 }
                 this.$emit('resolve', node);
@@ -56,7 +78,11 @@
                 h('h2', {class: 'uk-modal-title uk-margin-small-bottom'}, formsTitle),
                 h('div', {style: {display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(210px,250px))',gap:'16px'}}, [
                     card(tr('Blank Form'),tr('Start with an empty form and add your own fields.'),'blank'),
-                    card(tr('Contact Form'),tr('Start with name, email, subject and message. Edit or reorder any field.'),'contact')
+                    card(tr('Contact Form'),tr('Start with name, email, subject and message. Edit or reorder any field.'),'contact'),
+                    ...(canAddNewsletter(this.builder) ? [
+                        card(tr('Newsletter Subscription'),tr('Collect newsletter requests for one YT News list. Each visitor must confirm by email.'),'subscribe'),
+                        card(tr('Contact + Newsletter'),tr('Send a contact message and offer a separate, optional newsletter signup.'),'mixed')
+                    ] : [])
                 ])
             ]);
         }

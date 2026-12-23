@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.1.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr "(WordPress-beheerdersadres)"
@@ -850,3 +850,153 @@ msgstr "Oorspronkelijke inzending"
 
 msgid "Website form"
 msgstr "Websiteformulier"
+
+msgid "Ask an administrator to activate YT News and publish a consent notice for an active list."
+msgstr "Vraag een beheerder om YT News te activeren en een toestemmingsverklaring voor een actieve mailinglijst te publiceren."
+
+msgid "Authorize form"
+msgstr "Formulier goedkeuren"
+
+msgid "Authorized"
+msgstr "Goedgekeurd"
+
+msgid "Check YT News, your permissions, the current notice and the field mapping. A copied form needs a new preset."
+msgstr "Controleer YT News, uw rechten, de huidige toestemmingsverklaring en de veldkoppelingen. Gebruik voor een gekopieerd formulier een nieuwe voorinstelling."
+
+msgid "Choose a current list and map a required email and a separate newsletter checkbox. Check the mode and field positions."
+msgstr "Kies een actieve mailinglijst en koppel een verplicht e-mailveld en een apart selectievakje voor de nieuwsbrief. Controleer het doel van het formulier en de positie van de velden."
+
+msgid "Choose a mailing list"
+msgstr "Kies een mailinglijst"
+
+msgid "Choose a required email field without conditions. Count input fields from the top, skipping headings and descriptions."
+msgstr "Kies een verplicht e-mailveld zonder voorwaarden. Tel de invoervelden van boven naar beneden. Sla koppen en beschrijvingen over."
+
+msgid "Collect newsletter requests for one YT News list. Each visitor must confirm by email."
+msgstr "Verzamel aanmeldingen voor één mailinglijst van YT News. Iedere bezoeker moet de aanmelding per e-mail bevestigen."
+
+msgid "Consent notice version %d"
+msgstr "Toestemmingsverklaring, versie %d"
+
+msgid "Contact + Newsletter"
+msgstr "Contact en nieuwsbrief"
+
+msgid "Contact recipient"
+msgstr "Ontvanger van het contactbericht"
+
+msgid "Contact with optional subscription"
+msgstr "Contact met optionele aanmelding"
+
+msgid "Disable form"
+msgstr "Formulier uitschakelen"
+
+msgid "Email address field"
+msgstr "Veld voor het e-mailadres"
+
+msgid "Field mapping"
+msgstr "Velden koppelen"
+
+msgid "Form purpose"
+msgstr "Doel van het formulier"
+
+msgid "I approve this published form, the field mapping and the current subscription notice."
+msgstr "Ik keur dit gepubliceerde formulier, de veldkoppelingen en de huidige toestemmingsverklaring goed."
+
+msgid "I would like to receive this newsletter."
+msgstr "Ik wil deze nieuwsbrief ontvangen."
+
+msgid "If your newsletter request is eligible, you will need to confirm it by email."
+msgstr "Als uw aanmelding voor de nieuwsbrief aan de voorwaarden voldoet, moet u deze nog per e-mail bevestigen."
+
+msgid "If your request is eligible, follow the confirmation instructions in your email."
+msgstr "Als uw aanmelding aan de voorwaarden voldoet, volgt u de instructies in de bevestigingsmail."
+
+msgid "Newsletter Subscription"
+msgstr "Aanmelden voor de nieuwsbrief"
+
+msgid "Newsletter consent checkbox"
+msgstr "Selectievakje voor toestemming voor de nieuwsbrief"
+
+msgid "Newsletter forms"
+msgstr "Nieuwsbriefformulieren"
+
+msgid "Newsletter signup is unavailable. Please reload the page or contact the site owner."
+msgstr "Aanmelden voor de nieuwsbrief is niet mogelijk. Laad de pagina opnieuw of neem contact op met de websitebeheerder."
+
+msgid "Newsletter signup is unavailable. You can still send a contact message."
+msgstr "Aanmelden voor de nieuwsbrief is niet mogelijk. U kunt wel een bericht sturen."
+
+msgid "Newsletter subscription only"
+msgstr "Alleen aanmelden voor de nieuwsbrief"
+
+msgid "No unique newsletter forms found. Check the page ID and publication status. Replace duplicated forms with new presets."
+msgstr "Geen unieke nieuwsbriefformulieren gevonden. Controleer de pagina-ID en de publicatiestatus. Vervang dubbele formulieren door nieuwe voorinstellingen."
+
+msgid "Page or post ID"
+msgstr "Pagina- of bericht-ID"
+
+msgid "Permission denied."
+msgstr "Geen toegang."
+
+msgid "Privacy policy"
+msgstr "Privacybeleid"
+
+msgid "Publish a page with a Newsletter Subscription or Contact + Newsletter form. Enter its WordPress page or post ID to review each form. Changes to the page or list notice require a new review."
+msgstr "Publiceer een pagina met het formulier ‘Aanmelden voor de nieuwsbrief’ of ‘Contact en nieuwsbrief’. Vul de WordPress-ID van de pagina of het bericht in om elk formulier te controleren. Herhaal deze controle na wijzigingen aan de pagina of de toestemmingsverklaring van de mailinglijst."
+
+msgid "Publish the WordPress page, then review its page ID in Settings → Newsletter forms. Review again after editing the form or notice."
+msgstr "Publiceer de WordPress-pagina en controleer de pagina-ID via Instellingen → Nieuwsbriefformulieren. Herhaal de controle na een wijziging in het formulier of de toestemmingsverklaring."
+
+msgid "Review published forms"
+msgstr "Gepubliceerde formulieren controleren"
+
+msgid "Send a contact message and offer a separate, optional newsletter signup."
+msgstr "Laat bezoekers een bericht sturen en bied daarnaast de mogelijkheid om zich aan te melden voor de nieuwsbrief."
+
+msgid "Send a contact receipt to the visitor. YT News handles newsletter confirmation separately."
+msgstr "Stuur de bezoeker een ontvangstbevestiging voor het contactbericht. YT News verwerkt de bevestiging voor de nieuwsbrief afzonderlijk."
+
+msgid "Subscribe"
+msgstr "Aanmelden"
+
+msgid "Subscription only creates a request in YT News. Contact mode also sends the message and makes newsletter signup optional."
+msgstr "Bij een aanmelding maakt YT News alleen een verzoek aan. Bij een contactformulier wordt ook het bericht verzonden en is aanmelden voor de nieuwsbrief optioneel."
+
+msgid "The form changed or is unavailable. Review the published form again."
+msgstr "Het formulier is gewijzigd of niet beschikbaar. Controleer het gepubliceerde formulier opnieuw."
+
+msgid "The form setting was saved."
+msgstr "De formulierinstelling is opgeslagen."
+
+msgid "This form has changed or expired. Please reload the page."
+msgstr "Dit formulier is gewijzigd of verlopen. Laad de pagina opnieuw."
+
+msgid "This subscription form is unavailable. Please contact the site owner."
+msgstr "Dit aanmeldformulier is niet beschikbaar. Neem contact op met de websitebeheerder."
+
+msgid "Tick this box to request this newsletter. You must also confirm by email."
+msgstr "Vink dit vakje aan om u aan te melden voor de nieuwsbrief. Bevestig daarna uw aanmelding per e-mail."
+
+msgid "Use a separate checkbox without conditions. Make it required for subscriptions and optional for contact forms."
+msgstr "Gebruik een apart selectievakje zonder voorwaarden. Maak het verplicht voor aanmeldingen en optioneel bij contactformulieren."
+
+msgid "We could not confirm the outcome of this request. Please check before submitting again."
+msgstr "Het is onduidelijk of uw verzoek is verwerkt. Controleer dit voordat u het formulier opnieuw verzendt."
+
+msgid "We could not verify the submission. Please contact the site owner before trying again."
+msgstr "We konden uw inzending niet verifiëren. Neem contact op met de websitebeheerder voordat u het opnieuw probeert."
+
+msgid "We could not verify your newsletter request. Please contact the site owner before trying again."
+msgstr "We konden uw aanmelding voor de nieuwsbrief niet verifiëren. Neem contact op met de websitebeheerder voordat u het opnieuw probeert."
+
+msgid "YT News mailing list"
+msgstr "Mailinglijst van YT News"
+
+msgid "Your contact message could not be sent."
+msgstr "Uw contactbericht kon niet worden verzonden."
+
+msgid "Your contact message was received, but a follow-up action failed. Please do not resend it."
+msgstr "Uw contactbericht is ontvangen, maar een vervolgactie is mislukt. Verzend uw bericht niet opnieuw."
+
+msgid "Your contact message was sent."
+msgstr "Uw contactbericht is verzonden."

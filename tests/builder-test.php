@@ -35,3 +35,23 @@ foreach (['contact'=>$type,'form'=>$form] as $element=>$entry) {
  }
 }
 echo "PASS both form builder icon references resolve to bundled branding assets\n";
+
+$newsletter=$builder->getType('ytf_subscription');
+if (!$newsletter || !$newsletter->element || !$newsletter->container || $newsletter->fields['fields']['item']!=='ytf_field'
+    || $newsletter->defaults['newsletter_target']!=='' || $newsletter->defaults['newsletter_mode']!=='subscribe'
+    || !is_file($newsletter->templates['render']) || $newsletter->templates['render']===$form->templates['render']) {
+    throw new Exception('Newsletter variant missing or indistinguishable from contact delivery');
+}
+foreach ($newsletter->fieldset['default']['fields'] as $tab) {
+    foreach ($tab['fields'] as $item) {
+        foreach (is_array($item)?$item['fields']:[$item] as $name) {
+            if (!array_key_exists($name,$newsletter->fields)) throw new Exception('Missing newsletter field '.$name);
+        }
+    }
+}
+echo "PASS actual YOOtheme subscription element, child controls and isolated template\n";
+require_once $theme.'/packages/builder-wordpress/src/PostHelper.php';
+$layout=json_encode(['type'=>'layout','children'=>[['type'=>'ytf_subscription','props'=>['newsletter_key'=>str_repeat('a',32)]]]]);
+$stored="<p>Preview</p>\n<!--more-->\n<!-- ".$layout." -->";
+if (\YOOtheme\Builder\Wordpress\PostHelper::matchContent($stored)!==$layout) throw new Exception('Saved layout mismatch');
+echo "PASS YOOtheme WordPress recognizes the newsletter layout in the stored page\n";

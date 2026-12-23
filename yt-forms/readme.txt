@@ -1,8 +1,37 @@
 === YT Forms ===
-Version: 1.0.0
+Version: 1.1.0-rc.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
+
+Version 1.1.0-rc.1 adds optional YT News integration for testing.
+The existing presets and their data are unchanged. The Newsletter
+Subscription and Contact + Newsletter presets require YT News Alpha 117,
+WordPress 7.0+, YOOtheme Pro 5.0.59+, PHP 8.3+, HTTPS and Sodium.
+
+In YT News, publish a consent notice, configure the visitor contact page
+and set up double opt-in. Insert a new preset in the YOOtheme Forms tab.
+Select the list and check the required email field and the separate
+newsletter checkbox. Count input fields only. Do not use conditions on
+either mapped field. Contact mode uses an optional checkbox. The standalone
+form has only these two inputs and sends no ordinary contact message.
+
+Publish a page or post, then open WordPress Settings > Newsletter forms.
+Review the page ID, notice and mappings. Tick the approval box and choose
+Authorize form. Repeat after saving page changes or selecting a new notice.
+Clear cached page copies. Tokens expire after 24 hours. Use fresh presets
+for additional forms. Duplicated forms and dynamic layouts cannot safely
+reuse a prior approval.
+
+Requests appear in YT News > Subscribers > All subscribers > Form requests
+awaiting review. Review and send each confirmation email within 48 hours.
+The recipient must confirm before becoming eligible for newsletters.
+Contact receipts are independent. Mixed contact storage, if enabled,
+continues to use the separate YT Forms data retention policy.
+
+Choose Disable form under Settings > Newsletter forms before removing or
+downgrading this plugin. Replace new elements before reverting to 1.0.0.
+Earlier releases do not recognize these elements or their tokens.
 
 Version 1.0.0 is the first stable release, with final localization corrections and updated documentation. No new form types, schema migrations or submission action changes.
 Version 1.0.0-rc.5 adds the Forms4YT logo in WordPress settings and matching native-sized outline icons in the YOOtheme builder; field icons retain their own motif.

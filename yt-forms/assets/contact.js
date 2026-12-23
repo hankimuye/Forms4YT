@@ -103,7 +103,7 @@
             const endpoint=form.getAttribute('action');
             if (!token || !endpoint) throw new Error('Missing verification endpoint');
             const response=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',
-                body:new URLSearchParams({action:'ytf_challenge',token:token.value})});
+                body:new URLSearchParams({action:form.dataset.ytfSubscription?'ytf_subscription_challenge':'ytf_challenge',token:token.value})});
             const result=await response.json();
             const data=result && result.data;
             if (!response.ok || !result.success || !data || !/^[a-f0-9]{48}$/.test(data.ticket) ||
@@ -261,7 +261,19 @@
                 form.reset();
                 syncConditions(form);
                 const data = result.data || {};
-                if (data.code === 'partial') {
+                if (data.code === 'newsletter' && form.dataset.ytfSubscription) {
+                    const contact = data.contact === 'sent' ? translate(form,'Your contact message was sent.')
+                        : data.contact === 'partial' ? translate(form,'Your contact message was received, but a follow-up action failed. Please do not resend it.')
+                        : data.contact === 'failed' ? translate(form,'Your contact message could not be sent.') : '';
+                    const signup = data.subscription === 'received'
+                        ? translate(form,'If your newsletter request is eligible, you will need to confirm it by email.')
+                        : data.subscription === 'unavailable'
+                            ? translate(form,'Newsletter signup is unavailable. Please reload the page or contact the site owner.')
+                            : translate(form,'We could not verify your newsletter request. Please contact the site owner before trying again.');
+                    status.classList.add(data.subscription === 'received' && ['none','sent'].includes(data.contact)
+                        ? 'uk-text-success' : 'uk-text-warning');
+                    status.textContent = [contact,signup].filter(Boolean).join(' ');
+                } else if (data.code === 'partial') {
                     status.classList.add('uk-text-warning');
                     status.textContent = translate(form,'Your submission was received, but a follow-up action could not be completed. Please do not submit it again.');
                 } else {
@@ -280,7 +292,11 @@
                 status.classList.add('uk-text-danger');
                 const code = result && result.data && ['invalid','rate','unavailable','origin','token','delivery','storage','upload','spam_answer','spam_expired','spam_wait','spam_unavailable','turnstile_invalid','turnstile_unavailable'].includes(result.data.code) ? result.data.code : 'http_' + response.status;
                 console.warn('YT Forms submission failed:', code, response.status);
-                status.textContent = code === 'turnstile_invalid' ? translate(form,'Spam verification failed or expired. Please complete a new verification.') : code === 'turnstile_unavailable' ? translate(form,'Spam verification is temporarily unavailable. Please try again later.') : code === 'spam_answer' ? translate(form,'Incorrect security answer. Please answer the new question and try again.') : code === 'spam_expired' || code === 'spam_wait' ? translate(form,'Verification expired or was too fast. Please try again.') : code === 'spam_unavailable' ? translate(form,'Verification is temporarily unavailable. Please try again later.') : code === 'upload' ? translate(form,'An attachment could not be accepted. Check its type, size and the server upload limit.') : code === 'invalid' ? translate(form,'Please check the required fields and try again.') : code === 'rate' ? translate(form,'Too many messages. Please wait before trying again.') : form.dataset.error + ' (YT Forms: ' + code + ')';
+                status.textContent = form.dataset.ytfSubscription && code === 'token'
+                    ? translate(form,'This form has changed or expired. Please reload the page.')
+                    : form.dataset.ytfSubscription && code.startsWith('http_')
+                        ? translate(form,'We could not verify the submission. Please contact the site owner before trying again.')
+                        : code === 'turnstile_invalid' ? translate(form,'Spam verification failed or expired. Please complete a new verification.') : code === 'turnstile_unavailable' ? translate(form,'Spam verification is temporarily unavailable. Please try again later.') : code === 'spam_answer' ? translate(form,'Incorrect security answer. Please answer the new question and try again.') : code === 'spam_expired' || code === 'spam_wait' ? translate(form,'Verification expired or was too fast. Please try again.') : code === 'spam_unavailable' ? translate(form,'Verification is temporarily unavailable. Please try again later.') : code === 'upload' ? translate(form,'An attachment could not be accepted. Check its type, size and the server upload limit.') : code === 'invalid' ? translate(form,'Please check the required fields and try again.') : code === 'rate' ? translate(form,'Too many messages. Please wait before trying again.') : form.dataset.error + ' (YT Forms: ' + code + ')';
                 if (form.dataset.ytfSpam==='question' && code!=='rate' && code!=='token') getVerification(form).catch(()=>{});
             }
         } catch (_) {
@@ -288,7 +304,9 @@
             resetTurnstile(form);
             status.classList.add('uk-text-danger');
             console.warn('YT Forms submission failed: network');
-            status.textContent = form.dataset.error + ' (YT Forms: network)';
+            status.textContent = form.dataset.ytfSubscription
+                ? translate(form,'We could not verify the submission. Please contact the site owner before trying again.')
+                : form.dataset.error + ' (YT Forms: network)';
         } finally {
             delete form.dataset.busy;
             if (button.removeAttribute) button.removeAttribute('aria-disabled');

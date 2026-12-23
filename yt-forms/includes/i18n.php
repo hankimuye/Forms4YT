@@ -8,6 +8,14 @@ function visitor_text(string $source): string {
 }
 function visitor_messages(): array {
     $messages=[
+        'Your contact message was sent.' => visitor_text('Your contact message was sent.'),
+        'Your contact message was received, but a follow-up action failed. Please do not resend it.' => visitor_text('Your contact message was received, but a follow-up action failed. Please do not resend it.'),
+        'Your contact message could not be sent.' => visitor_text('Your contact message could not be sent.'),
+        'If your newsletter request is eligible, you will need to confirm it by email.' => visitor_text('If your newsletter request is eligible, you will need to confirm it by email.'),
+        'Newsletter signup is unavailable. Please reload the page or contact the site owner.' => visitor_text('Newsletter signup is unavailable. Please reload the page or contact the site owner.'),
+        'We could not verify your newsletter request. Please contact the site owner before trying again.' => visitor_text('We could not verify your newsletter request. Please contact the site owner before trying again.'),
+        'This form has changed or expired. Please reload the page.' => visitor_text('This form has changed or expired. Please reload the page.'),
+        'We could not verify the submission. Please contact the site owner before trying again.' => visitor_text('We could not verify the submission. Please contact the site owner before trying again.'),
         'Verification complete.' => visitor_text('Verification complete.'),
         'Refreshing spam protection…' => visitor_text('Refreshing spam protection…'),
         'Verification timed out. Please try again.' => visitor_text('Verification timed out. Please try again.'),
@@ -65,7 +73,7 @@ function builder_locale_fields(array $fields): array {
     return $fields;
 }
 function builder_locale_type(array $type): array {
-    if (!in_array($type['name']??'', ['ytf_contact','ytf_form','ytf_field'],true)) return $type;
+    if (!in_array($type['name']??'', ['ytf_contact','ytf_form','ytf_field','ytf_subscription'],true)) return $type;
     if (isset($type['title'])) $type['title']=visitor_text($type['title']);
     if (isset($type['group'])) $type['group']=visitor_text($type['group']);
     if (isset($type['fields'])) $type['fields']=builder_locale_fields($type['fields']);
@@ -80,8 +88,11 @@ function site_locale_messages(array $keys): array {
 function editor_locale_messages(): array {
     $ui=['Forms','Blank Form','Contact Form','Start with an empty form and add your own fields.',
         'Start with name, email, subject and message. Edit or reorder any field.',
+        'Newsletter Subscription','Collect newsletter requests for one YT News list. Each visitor must confirm by email.',
+        'Contact + Newsletter','Send a contact message and offer a separate, optional newsletter signup.',
         'Form Builder is unavailable. Check the YT Forms plugin and reload the builder.'];
     $content=['Name','Email address','Subject','Message','Website contact form','Website form submission',
+        'Subscribe','I would like to receive this newsletter.',
         'Send message','Thank you. Your message has been sent.','Your message could not be sent. Please try again later.',
         'Thank you for your message','We have received your message and will respond as soon as possible.'];
     $map=static function(array $keys): array { $result=[]; foreach ($keys as $key) $result[$key]=visitor_text($key); return $result; };

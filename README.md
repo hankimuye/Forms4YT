@@ -4,7 +4,7 @@
 
 A free, standalone WordPress plugin for building custom forms directly in YOOtheme Pro.
 
-**Version 1.0.0** — requires YOOtheme Pro 5.0.58 or newer.
+**Candidate 1.1.0-rc.1** adds optional [YT News subscription forms](docs/newsletter-candidate.md) for controlled testing. The stable 1.0.0 release and its download are unchanged. Ordinary forms still require YOOtheme Pro 5.0.58 or newer.
 
 [Download the installable ZIP (1.0.0)](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.0.0.zip)
 

@@ -5,32 +5,51 @@ $error = null;
 $fields = field_schema((array) ($children ?? []),$error);
 $has_inputs = $fields && input_fields($fields);
 $has_uploads = $fields && in_array('file',array_column($fields,'type'),true);
-$config = $has_inputs ? form_config($props,$fields,$error) : null;
+$isNewsletter = isset($ytfSubscriptionRenderer) && $ytfSubscriptionRenderer instanceof \Closure;
+if ($isNewsletter) {
+    $newsletter = $has_inputs ? $ytfSubscriptionRenderer($props,$fields,$preview,$error) : null;
+    $config = $newsletter['config']??null;
+    $notice = $newsletter['notice']??null;
+    $mode = $newsletter['mode']??'subscribe';
+    if (!in_array($mode,['subscribe','mixed'],true) || (!$notice && $mode==='subscribe')) $config=null;
+} else {
+    $config = $has_inputs ? form_config($props,$fields,$error) : null;
+}
 if ($config && \YTForms\spam_mode($config)==='turnstile' && !\YTForms\turnstile_keys()) { $error=\YTForms\visitor_text('Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms.'); $config=null; }
-$token = (!$preview && $config) ? make_token($config) : '';
+$token = (!$preview && $config) ? ($isNewsletter ? ($newsletter['token']??'') : make_token($config)) : '';
 $id = wp_unique_id('ytf-');
 $size = in_array($props['form_size']??'', ['small','large'], true) ? ' uk-form-' . $props['form_size'] : '';
 $gap = in_array($props['grid_gap']??'',['small','medium','large'],true)?'uk-grid-'.$props['grid_gap']:((($props['grid_gap']??'small')==='default')?'':'uk-grid-small');
 $el = $this->el('div',['class'=>['el-element']]);
 ?>
 <?= $el($props, $attrs) ?>
-<?php if (!$fields || (!$preview && !$has_inputs)) : ?>
+<?php if ($isNewsletter && !$preview && !$token) : ?>
+    <p role="status"><?= esc_html(\YTForms\visitor_text('This form is temporarily unavailable.')) ?></p>
+<?php elseif (!$fields || (!$preview && !$has_inputs)) : ?>
     <?php if ($preview) : ?><p class="uk-text-meta"><?= esc_html($fields===null?($error??\YTForms\visitor_text('Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field).')):\YTForms\visitor_text('Add fields in the Content tab to build your form.')) ?></p>
     <?php else : ?><p><?= esc_html(\YTForms\visitor_text('This form is unavailable.')) ?></p><?php endif; ?>
 <?php else : ?>
 <form class="uk-form-stacked ytf-contact" method="post" action="<?= esc_url(admin_url('admin-ajax.php','relative')) ?>"
+    <?php if ($isNewsletter): ?>data-ytf-subscription="<?= esc_attr($mode) ?>"<?php endif; ?>
     <?= $has_uploads?'enctype="multipart/form-data" data-ytf-uploads="1"':'' ?>
     data-ytf-messages="<?= \YTForms\visitor_messages_attribute() ?>"
     data-ytf-spam="<?= esc_attr($config['actions']['spam_mode']??'standard') ?>"
     data-ytf-contact="<?= $token!==''?'live':'disabled' ?>"
-    data-success="<?= esc_attr(text($props['success_message']??'',\YTForms\visitor_text('Thank you. Your message has been sent.'))) ?>"
-    data-error="<?= esc_attr(text($props['error_message']??'',\YTForms\visitor_text('Your message could not be sent. Please try again later.'))) ?>">
+    data-success="<?= esc_attr($isNewsletter && $mode==='subscribe' ? \YTForms\visitor_text('If your request is eligible, follow the confirmation instructions in your email.') : text($props['success_message']??'',\YTForms\visitor_text('Thank you. Your message has been sent.'))) ?>"
+    data-error="<?= esc_attr($isNewsletter ? \YTForms\visitor_text('We could not confirm the outcome of this request. Please check before submitting again.') : text($props['error_message']??'',\YTForms\visitor_text('Your message could not be sent. Please try again later.'))) ?>">
     <?php if (in_array(true,array_column($fields,'required'),true) || (($config['actions']['spam_mode']??'standard')==='question')): ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('Fields marked * are required.')) ?></p><?php endif; ?>
     <div class="<?= esc_attr(trim($gap.' uk-child-width-1-1')) ?>" uk-grid>
     <?php $initialAnswers=[]; foreach ($fields as $f) :
+        $isConsent = $isNewsletter && $f['type']==='checkbox' && $f['id']===($newsletter['consent']??'');
+        if ($isConsent && !$notice && $mode==='mixed') {
+            $initialAnswers[$f['id']]=['No'];
+            echo '<div role="status">'.esc_html(\YTForms\visitor_text('Newsletter signup is unavailable. You can still send a contact message.')).'</div>';
+            continue;
+        }
         $fid=$id.'-'.$f['id']; $name='ytf_fields['.$f['id'].']';
         $required=$f['required']?' required':''; $star=$f['required']?' *':'';
         $described=[]; if ($f['help']!=='') $described[]=$fid.'-help';
+        if ($isConsent && $notice) $described[]=$fid.'-notice';
         if ($f['type']==='file') $described[]=$fid.'-limits';
         if ($f['type']==='checkbox_group' && $f['required']) $described[]=$fid.'-required';
         $description=$described?' aria-describedby="'.esc_attr(implode(' ',$described)).'"':'';
@@ -59,6 +78,19 @@ $el = $this->el('div',['class'=>['el-element']]);
                     <?php if ($inline): ?></div><?php endif; ?>
                 </fieldset>
             <?php elseif ($f['type']==='checkbox'): ?>
+                <?php if ($isConsent && $notice):
+                    $privacy = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '';
+                ?>
+                <div id="<?= esc_attr($fid.'-notice') ?>" class="uk-margin-small-bottom">
+                    <div lang="<?= esc_attr($notice['locale']) ?>">
+                        <strong><?= esc_html($notice['title']) ?></strong> · <?= esc_html($notice['controller']) ?>
+                        <p class="uk-margin-small"><?= nl2br(esc_html($notice['notice'])) ?></p>
+                    </div>
+                    <?php if ($preview): ?><p class="uk-text-meta"><?= esc_html(sprintf(\YTForms\visitor_text('Consent notice version %d'),(int)$notice['version'])) ?></p><?php endif; ?>
+                    <?= esc_html(\YTForms\visitor_text('Tick this box to request this newsletter. You must also confirm by email.')) ?>
+                    <?php if ($privacy): ?><a href="<?= esc_url($privacy) ?>"><?= esc_html(\YTForms\visitor_text('Privacy policy')) ?></a><?php endif; ?>
+                </div>
+                <?php endif; ?>
                 <label for="<?= esc_attr($fid) ?>"><input id="<?= esc_attr($fid) ?>" class="uk-checkbox" type="checkbox" name="<?= esc_attr($name) ?>" value="1"<?= $required.$description ?>> <?= $label ?></label>
             <?php else: ?>
                 <label class="uk-form-label" for="<?= esc_attr($fid) ?>"><?= $label ?></label>
@@ -94,13 +126,15 @@ $el = $this->el('div',['class'=>['el-element']]);
     <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden">
         <label><?= esc_html(\YTForms\visitor_text('Leave this field empty')) ?> <input name="website" type="text" tabindex="-1" autocomplete="off"></label>
     </div>
-    <input type="hidden" name="action" value="ytf_form">
+    <input type="hidden" name="action" value="<?= $isNewsletter?'ytf_subscription':'ytf_form' ?>">
     <input type="hidden" name="token" value="<?= esc_attr($token) ?>">
     <div class="uk-margin">
         <?= \YTForms\render_submit_button($props) ?>
         <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
     </div>
-    <?php if ($preview): ?><p class="uk-text-meta"><?= esc_html($config?\YTForms\visitor_text('Preview only. Publish the page to enable sending.'):(!$has_inputs?\YTForms\visitor_text('Add at least one input field to enable sending.'):($error??\YTForms\visitor_text('Check the form settings.')))) ?></p>
+    <?php if ($preview && $isNewsletter): ?>
+        <p class="uk-text-meta"><?= esc_html($error ?: \YTForms\visitor_text('Publish the WordPress page, then review its page ID in Settings → Newsletter forms. Review again after editing the form or notice.')) ?></p>
+    <?php elseif ($preview): ?><p class="uk-text-meta"><?= esc_html($config?\YTForms\visitor_text('Preview only. Publish the page to enable sending.'):(!$has_inputs?\YTForms\visitor_text('Add at least one input field to enable sending.'):($error??\YTForms\visitor_text('Check the form settings.')))) ?></p>
     <?php elseif (!$token): ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('This form is temporarily unavailable.')) ?></p><?php endif; ?>
     <noscript><p><?= esc_html(\YTForms\visitor_text('JavaScript is required to send this form.')) ?></p></noscript>
 </form>

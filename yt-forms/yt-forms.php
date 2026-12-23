@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Forms
  * Description: Custom forms for the YOOtheme Pro 5.0.58 or newer page builder.
- * Version: 1.0.0
+ * Version: 1.1.0-rc.1
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * License: GPL-3.0
@@ -15,6 +15,9 @@ namespace YTForms;
 if (!defined('ABSPATH')) exit;
 require_once __DIR__ . '/includes/contact.php';
 require_once __DIR__ . '/includes/forms.php';
+require_once __DIR__ . '/includes/newsletter.php';
+require_once __DIR__ . '/includes/newsletter-admin.php';
+require_once __DIR__ . '/includes/newsletter-submit.php';
 require_once __DIR__ . '/includes/diagnostics.php';
 require_once __DIR__ . '/includes/storage.php';
 require_once __DIR__ . '/includes/export.php';
@@ -24,7 +27,7 @@ add_action('admin_init', __NAMESPACE__ . '\\storage_admin_init');
 add_action('ytf_cleanup_submissions', __NAMESPACE__ . '\\cleanup_submissions');
 add_action('admin_post_ytf_delete_submission', __NAMESPACE__ . '\\delete_submission_action');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0-rc.1';
 const MIN_THEME_VERSION = '5.0.58';
 function load_translations(): void { load_plugin_textdomain('yt-forms',false,dirname(plugin_basename(__FILE__)).'/languages'); }
 add_action('init',__NAMESPACE__.'\\load_translations');
@@ -80,3 +83,10 @@ add_action('wp_ajax_ytf_challenge', __NAMESPACE__ . '\\challenge_endpoint');
 add_action('wp_ajax_nopriv_ytf_challenge', __NAMESPACE__ . '\\challenge_endpoint');
 
 add_action('admin_post_ytf_save_turnstile', __NAMESPACE__ . '\\turnstile_save_settings');
+
+add_action('admin_menu', __NAMESPACE__ . '\\newsletter_menu');
+add_action('admin_post_ytf_newsletter_change', __NAMESPACE__ . '\\newsletter_change');
+add_action('wp_ajax_ytf_subscription', __NAMESPACE__ . '\\submit_newsletter');
+add_action('wp_ajax_nopriv_ytf_subscription', __NAMESPACE__ . '\\submit_newsletter');
+add_action('wp_ajax_ytf_subscription_challenge', __NAMESPACE__ . '\\newsletter_challenge');
+add_action('wp_ajax_nopriv_ytf_subscription_challenge', __NAMESPACE__ . '\\newsletter_challenge');

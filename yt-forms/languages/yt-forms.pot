@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.0.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.1.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr ""
@@ -849,4 +849,154 @@ msgid "Original submission"
 msgstr ""
 
 msgid "Website form"
+msgstr ""
+
+msgid "Ask an administrator to activate YT News and publish a consent notice for an active list."
+msgstr ""
+
+msgid "Authorize form"
+msgstr ""
+
+msgid "Authorized"
+msgstr ""
+
+msgid "Check YT News, your permissions, the current notice and the field mapping. A copied form needs a new preset."
+msgstr ""
+
+msgid "Choose a current list and map a required email and a separate newsletter checkbox. Check the mode and field positions."
+msgstr ""
+
+msgid "Choose a mailing list"
+msgstr ""
+
+msgid "Choose a required email field without conditions. Count input fields from the top, skipping headings and descriptions."
+msgstr ""
+
+msgid "Collect newsletter requests for one YT News list. Each visitor must confirm by email."
+msgstr ""
+
+msgid "Consent notice version %d"
+msgstr ""
+
+msgid "Contact + Newsletter"
+msgstr ""
+
+msgid "Contact recipient"
+msgstr ""
+
+msgid "Contact with optional subscription"
+msgstr ""
+
+msgid "Disable form"
+msgstr ""
+
+msgid "Email address field"
+msgstr ""
+
+msgid "Field mapping"
+msgstr ""
+
+msgid "Form purpose"
+msgstr ""
+
+msgid "I approve this published form, the field mapping and the current subscription notice."
+msgstr ""
+
+msgid "I would like to receive this newsletter."
+msgstr ""
+
+msgid "If your newsletter request is eligible, you will need to confirm it by email."
+msgstr ""
+
+msgid "If your request is eligible, follow the confirmation instructions in your email."
+msgstr ""
+
+msgid "Newsletter Subscription"
+msgstr ""
+
+msgid "Newsletter consent checkbox"
+msgstr ""
+
+msgid "Newsletter forms"
+msgstr ""
+
+msgid "Newsletter signup is unavailable. Please reload the page or contact the site owner."
+msgstr ""
+
+msgid "Newsletter signup is unavailable. You can still send a contact message."
+msgstr ""
+
+msgid "Newsletter subscription only"
+msgstr ""
+
+msgid "No unique newsletter forms found. Check the page ID and publication status. Replace duplicated forms with new presets."
+msgstr ""
+
+msgid "Page or post ID"
+msgstr ""
+
+msgid "Permission denied."
+msgstr ""
+
+msgid "Privacy policy"
+msgstr ""
+
+msgid "Publish a page with a Newsletter Subscription or Contact + Newsletter form. Enter its WordPress page or post ID to review each form. Changes to the page or list notice require a new review."
+msgstr ""
+
+msgid "Publish the WordPress page, then review its page ID in Settings → Newsletter forms. Review again after editing the form or notice."
+msgstr ""
+
+msgid "Review published forms"
+msgstr ""
+
+msgid "Send a contact message and offer a separate, optional newsletter signup."
+msgstr ""
+
+msgid "Send a contact receipt to the visitor. YT News handles newsletter confirmation separately."
+msgstr ""
+
+msgid "Subscribe"
+msgstr ""
+
+msgid "Subscription only creates a request in YT News. Contact mode also sends the message and makes newsletter signup optional."
+msgstr ""
+
+msgid "The form changed or is unavailable. Review the published form again."
+msgstr ""
+
+msgid "The form setting was saved."
+msgstr ""
+
+msgid "This form has changed or expired. Please reload the page."
+msgstr ""
+
+msgid "This subscription form is unavailable. Please contact the site owner."
+msgstr ""
+
+msgid "Tick this box to request this newsletter. You must also confirm by email."
+msgstr ""
+
+msgid "Use a separate checkbox without conditions. Make it required for subscriptions and optional for contact forms."
+msgstr ""
+
+msgid "We could not confirm the outcome of this request. Please check before submitting again."
+msgstr ""
+
+msgid "We could not verify the submission. Please contact the site owner before trying again."
+msgstr ""
+
+msgid "We could not verify your newsletter request. Please contact the site owner before trying again."
+msgstr ""
+
+msgid "YT News mailing list"
+msgstr ""
+
+msgid "Your contact message could not be sent."
+msgstr ""
+
+msgid "Your contact message was received, but a follow-up action failed. Please do not resend it."
+msgstr ""
+
+msgid "Your contact message was sent."
 msgstr ""

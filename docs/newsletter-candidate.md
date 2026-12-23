@@ -29,3 +29,35 @@ Run the PHP tests in tests/ with PHP CLI and the JavaScript controller tests wit
 Installer SHA-256
 
 `46f9c62b7e5dc85c0e9ad0936bdb4373093887ef1c9dd790449e553f036eb064`
+
+## RC1 regression update, 23 December 2026
+
+The earlier limitations above describe the first run. The 44 files in the saved ZIP were matched to the candidate commit. Only the tests and this record have changed since that build.
+
+The complete Forms PHP suite passed on two 32-bit WordPress Playground builds, PHP 8.3.0-dev and 7.4.31-dev, with the bundled OpenSSL extension. On each build, 15 scripts emitted 1,098 passes. Seven repeats of the same 90 contact assertions were removed from the count, leaving 468 checks. The 16 additional upgrade checks below bring each run to 484. The runs used the supplied YOOtheme Pro 5.0.59 Builder classes. PHP 7.4 required the str_contains compatibility function supplied by WordPress. The PHP 7.4 run covers Forms alone. News requires PHP 8.3 or newer.
+
+The upgrade test issues synthetic contact and custom form tokens with the original released 1.0.0 code and consumes them in a separate RC1 process. It verifies expiry, configuration, issuing site, endpoint separation and explicit consent. Only two valid contact submissions reached the local recorder.
+
+From a disposable checkout, with PHP CLI and OpenSSL, run the following commands in Bash.
+
+```bash
+set -euo pipefail
+old=$(mktemp -d)
+trap 'rm -rf -- "$old"' EXIT
+printf '%s  %s\n' ac796a77b6c90a4dffaadedef59a21d82d209053ce84542fd7a90ad88e7539f7 downloads/YT_Forms_1.0.0.zip | sha256sum --check -
+unzip -q downloads/YT_Forms_1.0.0.zip -d "$old"
+php -d disable_functions=mail tests/upgrade/forms-upgrade.php issue "$old/yt-forms" |
+    php -d disable_functions=mail tests/upgrade/forms-upgrade.php read yt-forms
+```
+
+An embedded Chromium 83 engine exercised the editor presets, rendered PHP templates and real contact.js against 11 intercepted newsletter requests. Standalone consent, unchecked contact, independent contact and signup outcomes, duplicate clicks, expiry, errors and resets passed. Two ordinary submissions and the Dutch keyboard and status checks also passed. The accessibility fixture previously assigned a JavaScript object to an HTML dataset property. It now serializes the translations as JSON, matching the renderer. The local browser used an offscreen adapter and synthetic responses. The current Playwright launch path is still unverified.
+
+For a current browser repeat, install Playwright and Chromium in the isolated test environment. Set CHROMIUM_PATH to the browser executable and run from the checkout root.
+
+```bash
+node tests/browser-submit-test.cjs
+node tests/browser-subscription-test.cjs
+python3 tests/accessibility-browser-test.py
+```
+
+Real WordPress and MySQL integration, native 64-bit PHP, a complete browser session in YOOtheme and connected delivery remain outstanding. No site, external mailbox or 1.0.0 release was modified.

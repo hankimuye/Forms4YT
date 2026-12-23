@@ -1,6 +1,6 @@
 # YT Forms 1.1.0-rc.1 · Newsletter integration
 
-This development candidate pairs with YT News 0.1.0-alpha.117 on an isolated HTTPS WordPress 7.0+ site with PHP 8.3+, Sodium and YOOtheme Pro 5.0.59. The two original presets keep their existing behavior and platform requirements. YT Forms 1.0.0 remains the stable release.
+This development candidate was tested with YT News 0.1.0-alpha.118 on an isolated HTTPS WordPress 7.0+ site with PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59. The two original presets keep their existing behavior and platform requirements. YT Forms 1.0.0 remains the stable release.
 
 ## Configure a test page
 
@@ -22,7 +22,7 @@ The bridge passes the validated mapped mailbox, an affirmative choice and scoped
 
 The candidate passed 140 offline checks, including registration with the YOOtheme Pro 5.0.59 Builder classes, authorization and revocation, field mapping, separate feedback, submission, editor and renderer tests, original JavaScript controller regressions and Dutch catalog checks. The News repository has the paired admission and recipient confirmation tests. All 28 PHP files passed syntax parsing. The installer has 44 files including the unchanged GPL license.
 
-The fixtures use WordPress doubles and a local recorder. The available PHP runtime lacks OpenSSL and Sodium. The original encrypted contact-token tests and production confirmation tokens still require a suitable PHP installation. Chromium, a running WordPress site, MySQL concurrency, real inboxes, and live challenge providers were outside this run. No live email or public release was made.
+This initial run used WordPress doubles and a local recorder. The first PHP runtime lacked OpenSSL and Sodium. Subsequent runs covered native tokens, Chrome, WordPress and MySQL concurrency as recorded below.
 
 Run the PHP tests in tests/ with PHP CLI and the JavaScript controller tests with Node. Set YOOTHEME_PATH to a licensed theme directory for builder-test.php and locale-test.php. No YOOtheme source is bundled.
 
@@ -50,9 +50,9 @@ php -d disable_functions=mail tests/upgrade/forms-upgrade.php issue "$old/yt-for
     php -d disable_functions=mail tests/upgrade/forms-upgrade.php read yt-forms
 ```
 
-An embedded Chromium 83 engine exercised the editor presets, rendered PHP templates and real contact.js against 11 intercepted newsletter requests. Standalone consent, unchecked contact, independent contact and signup outcomes, duplicate clicks, expiry, errors and resets passed. Two ordinary submissions and the Dutch keyboard and status checks also passed. The accessibility fixture previously assigned a JavaScript object to an HTML dataset property. It now serializes the translations as JSON, matching the renderer. The local browser used an offscreen adapter and synthetic responses. The current Playwright launch path is still unverified.
+An embedded Chromium 83 engine exercised the editor presets, rendered PHP templates and real contact.js against 11 intercepted newsletter requests. Standalone consent, unchecked contact, independent contact and signup outcomes, duplicate clicks, expiry, errors and resets passed. Two ordinary submissions and the Dutch keyboard and status checks also passed. The accessibility fixture previously assigned a JavaScript object to an HTML dataset property. It now serializes the translations as JSON, matching the renderer. The local browser used an offscreen adapter and synthetic responses. The subsequent GitHub run below exercised the Playwright launch path.
 
-For a current browser repeat, install Playwright and Chromium in the isolated test environment. Set CHROMIUM_PATH to the browser executable and run from the checkout root.
+To repeat the Chrome tests, install Playwright and Chromium in the isolated test environment. Set CHROMIUM_PATH to the browser executable and run from the checkout root.
 
 ```bash
 node tests/browser-submit-test.cjs
@@ -60,4 +60,14 @@ node tests/browser-subscription-test.cjs
 python3 tests/accessibility-browser-test.py
 ```
 
-Real WordPress and MySQL integration, native 64-bit PHP, a complete browser session in YOOtheme and connected delivery remain outstanding. No site, external mailbox or 1.0.0 release was modified.
+## Native PHP, Chrome and WordPress verification
+
+The [isolated qualification run](https://github.com/hankimuye/YT-News/actions/runs/51351670550) passed on 23 December 2026. The 44-file RC1 installer rebuilt with the original SHA-256. Native 64-bit PHP 8.3.6 with OpenSSL and Sodium passed 462 distinct Forms checks plus 16 compatibility checks against the released 1.0.0 archive. The six Builder checks used the licensed YOOtheme 5.0.59 files locally and were omitted on the public runner.
+
+Chrome 158 passed the two conventional submissions, 11 intercepted newsletter requests, keyboard and Dutch status tests. On WordPress 7.0 and MySQL 8.0.46, both the fresh and upgraded installations passed 38 checks each. Independent database connections exercised simultaneous submissions. A valid request created one pending membership and no grant. Tests also covered suppression, replay, revocation, deactivation and reactivation.
+
+The [extended run](https://github.com/hankimuye/YT-News/actions/runs/51352523455) repeated the original 38 paired checks and added 20. All 58 passed on each installation. The runner exercised both plugin load orders. An unchecked box left the newsletter tables unchanged. When the local recorder declined a contact notification, only the mapped newsletter address received a pending membership. The reply address remained outside the audience.
+
+With News disabled, a cached combined form could still send to the local contact recorder. It created no subscription and reactivation replayed nothing. With Forms disabled, News retained its audience. Temporarily installing the verified Forms 1.0.0 ZIP removed the newsletter endpoint. Both legacy endpoints rejected cached newsletter submissions. Restoring RC1 preserved the pending membership without sending a message.
+
+The public runner used a theme compatibility stub and intercepted mail. A full editing session in the licensed YOOtheme interface, live challenge providers and delivery to a real test inbox remain outside these checks. The plugin installers are unchanged. These results do not authorize a public release.

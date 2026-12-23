@@ -14,7 +14,7 @@ html="""<!doctype html><meta charset="utf-8"><html lang="nl"><body>
 </form><pre id="result">PENDING</pre>
 <script>
 const form=document.querySelector('form'),button=form.querySelector('button'),group=form.querySelector('fieldset'),choice=form.querySelector('input[type=checkbox]'),status=form.querySelector('.ytf-status');
-form.dataset.ytfMessages=TRANSLATIONS;
+form.dataset.ytfMessages=JSON.stringify(TRANSLATIONS);
 let requests=0, finish;
 window.fetch=()=>{requests++;return new Promise(resolve=>{finish=()=>resolve({ok:true,status:200,json:async()=>({success:true,data:{code:'sent'}})});});};
 </script><script>PLUGIN_JS</script><script>

@@ -83,8 +83,8 @@ namespace {
     $testCase='live';
     $html=$view->render($path,$props,$fields);
     check(array_column($mapped,'id')===['f1','f2'] && strpos($html,'Consent notice version 3')!==false &&
-        strpos($html,'Settings → Newsletter forms')!==false && strpos($html,'data-ytf-contact="disabled"')!==false &&
-        strpos($html,'opaque-ticket')===false,'Preview shows the notice version and authorization steps without an active token');
+        strpos($html,'Choose a mailing list and save')!==false && strpos($html,'Settings → Newsletter forms')===false && strpos($html,'data-ytf-contact="disabled"')!==false &&
+        strpos($html,'opaque-ticket')===false,'Preview shows the notice version and in-editor instructions without an active token');
     $preview=false;
     $html=$view->render($path,$props,$fields);
     check(strpos($html,'data-ytf-subscription="subscribe"')!==false && strpos($html,'name="action" value="ytf_subscription"')!==false

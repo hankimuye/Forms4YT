@@ -1,14 +1,22 @@
-# YT Forms 1.1.0-rc.1 · Newsletter integration
+# YT Forms 1.1.0-rc.2 · Newsletter integration
 
-This development candidate was tested with YT News 0.1.0-alpha.118 on an isolated HTTPS WordPress 7.0+ site with PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59. The two original presets keep their existing behavior and platform requirements. YT Forms 1.0.0 remains the stable release.
+This candidate pairs with YT News 0.1.0-alpha.125 for testing on HTTPS with WordPress 7.0+, PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59. YT Forms 1.0.0 remains the stable release.
 
-## Configure a test page
+## Connect a newsletter form
 
-1. In YT News, set up double opt-in and a public visitor contact page. Publish the current English or Dutch consent notice for one active mailing list.
-2. In the YOOtheme **Forms** tab, choose **Newsletter Subscription** for a standalone request or **Contact + Newsletter** for a message with a separate optional checkbox. Select the mailing list. Check the field positions after editing. The mapped email must always be visible and required. The mapped checkbox must be visible, initially unchecked and required only for the standalone form.
-3. Publish a WordPress page or post. Under **Settings → Newsletter forms**, enter its ID, review the list, notice, field names and any contact recipient, tick the authorization box and choose **Authorize form**. Clear page caches. A saved edit to the document requires fresh approval. A new notice requires selecting its current version and reviewing again.
-4. Review pending requests under **YT News → Subscribers → All subscribers → Form requests awaiting review**. An administrator has 48 hours to review and issue a confirmation email. The resulting link has a separate 48-hour lifetime. Only explicit recipient confirmation can grant permission. The contact receipt is independent.
-5. To stop intake, choose **Disable form** for the page ID. Remove new elements or replace them with ordinary forms before reverting to 1.0.0. Downgrading cannot convert a subscription into a contact message.
+1. In the YOOtheme page builder, open a published page and add **Newsletter Subscription**. Both **Elements** and **Forms** supply a required email address and a separate required checkbox.
+2. Choose the **YT News mailing list**. A current consent notice and double opt-in setup are required. Save the page and wait for **Newsletter form connected.**
+3. Open the published page as a visitor. The signup form should show the current notice. Visitors must check the box and confirm by email.
+
+For an existing RC1 form, select **Choose a mailing list**, then select the intended list again and save once. This repairs a missing form key while preserving existing fields. After a new notice is published, select the current list again. To recover from a failed save, resolve the editor warning and repeat the selection.
+
+## What saves can change
+
+The editor submits an authenticated request after YOOtheme confirms the page save. Forms checks the saved content hash, editing and audience permissions, explicit selection, unique form identity, actual saved fields and current notice. Opening a panel, visiting a page, copying a layout or saving unrelated content cannot connect a form. A changed field can refresh an existing editor connection only for the same page, instance, list and notice. Editing unrelated content or moving the same section within the page preserves the connection. A changed list or notice invalidates the old visitor token.
+
+**Settings → Newsletter forms** remains available to disable or restore a form. A disabled connection stays off until explicitly restored there. A **Contact + Newsletter** form also sends contact messages and still requires a review of the recipient, optional checkbox, mapping and notice in Settings after publishing or editing the page. Existing manual approvals use the same review rules as RC1 until deliberately reconnected.
+
+Review incoming requests under **YT News → Subscribers → All subscribers → Form requests awaiting review**. The administrator has 48 hours to issue a confirmation email. The link has its own 48-hour lifetime. Saving a form sends no email and grants no subscription.
 
 Use new presets for each instance. The candidate checks the directly saved layout on a published, password-free page or post. It rejects a copied binding, a duplicate instance in the same document, stale cached markup and unsupported source layouts. Global templates and dynamic placements remain outside the tested scope. The rendered ticket expires after 24 hours. Set page cache lifetime below that interval.
 
@@ -18,7 +26,7 @@ The standalone preset accepts only two inputs. It sends no owner mail, stores no
 
 The bridge passes the validated mapped mailbox, an affirmative choice and scoped binding, notice and request identifiers. News stores a pending identity and two linked records in a single transaction. No contact body or file is sent to News. If local contact storage is enabled, review that copy separately under **Tools → YT Forms Submissions**.
 
-## Verification
+## RC1 verification history
 
 The candidate passed 140 offline checks, including registration with the YOOtheme Pro 5.0.59 Builder classes, authorization and revocation, field mapping, separate feedback, submission, editor and renderer tests, original JavaScript controller regressions and Dutch catalog checks. The News repository has the paired admission and recipient confirmation tests. All 28 PHP files passed syntax parsing. The installer has 44 files including the unchanged GPL license.
 

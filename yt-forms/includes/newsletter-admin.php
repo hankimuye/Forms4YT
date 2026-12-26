@@ -2,7 +2,7 @@
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
 
-/** The server generates a new identity on every explicit approval. Saving a layout never authorizes it. */
+/** Issue a review of the current saved document and the prior registry generation. */
 function newsletter_review(int $page,string $key): ?array {
     $owner=(int)get_current_user_id();
     if (!newsletter_instance($key) || !newsletter_approver($owner,$page) || !newsletter_peer()) return null;
@@ -15,27 +15,63 @@ function newsletter_review(int $page,string $key): ?array {
     $proposal=['page'=>$page,'key'=>$key,'source'=>$document['source'],'path'=>$node['path'],
         'shape'=>$plan['shape'],'owner'=>$owner];
     $review=newsletter_sign(['review',$proposal,$previous['revision']??'']);
-    $active=$previous && $previous['source']===$document['source'] && $previous['shape']===$plan['shape']
+    $active=$previous && newsletter_source_matches($previous,$document,$node) && $previous['shape']===$plan['shape']
         && newsletter_approver($previous['owner'],$page);
     return compact('review','proposal','active','plan');
 }
 
-function newsletter_authorize(int $page,string $key,string $review): bool {
+/** Called only after an authorized editor has saved a deliberate list choice or edited a connected form. */
+function newsletter_activate_choice(array $document,string $key,string $target,int $owner,bool $refresh=false): bool {
+    $page=$document['page'];
+    $node=$document['nodes'][$key]??null;
+    if (!$node || !$node['visible'] || $owner!==(int)get_current_user_id()
+        || ($node['props']['newsletter_mode']??'subscribe')!=='subscribe'
+        || ($node['props']['newsletter_target']??null)!==$target) return false;
+    $record=newsletter_review($page,$key);
+    if (!$record || $record['proposal']['source']!==$document['source']) return false;
+    $previous=newsletter_entry($key);
+    if ($previous && (!$previous['owner'] || $previous['page']!==$page)) return false;
+    if ($refresh && (!$previous || strpos($previous['source'],newsletter_choice_scope($page,$key,$target))!==0)) return false;
+    $source=newsletter_choice_source($page,$key,$node);
+    if (!$source) return false;
+    if ($record['active'] && $previous && $previous['source']===$source) return true;
+    return newsletter_authorize($page,$key,$record['review'],$source);
+}
+
+/** Compare the prior signed generation in the write, so a concurrent disable always wins. */
+function newsletter_write_choice(string $name,string $encoded,?array $previous): bool {
+    global $wpdb;
+    if ($previous) {
+        $sql=$wpdb->prepare("UPDATE {$wpdb->options} SET option_value=%s
+            WHERE option_name=%s AND BINARY option_value=%s",$encoded,$name,wp_json_encode($previous));
+    } else {
+        $sql=$wpdb->prepare("INSERT IGNORE INTO {$wpdb->options} (option_name,option_value,autoload)
+            VALUES (%s,%s,'no')",$name,$encoded);
+    }
+    if ($wpdb->query($sql)!==1) return false;
+    wp_cache_delete($name,'options');
+    if (!$previous) wp_cache_delete('notoptions','options');
+    return true;
+}
+
+function newsletter_authorize(int $page,string $key,string $review,string $choiceSource=''): bool {
     $record=newsletter_review($page,$key);
     if (!$record || !hash_equals($record['review'],$review)) return false;
     $entry=$record['proposal'];
+    if ($choiceSource!=='') $entry['source']=$choiceSource;
     $entry['binding']=bin2hex(random_bytes(32));
     $entry['revision']=newsletter_sign(['approval',$entry]);
     $name=newsletter_option($key);
     $encoded=wp_json_encode($entry);
     if (!is_string($encoded)) return false;
     $previous=newsletter_entry($key);
-    if ($previous && ($previous['page']!==$page
-        || !hash_equals(newsletter_sign(['review',$record['proposal'],$previous['revision']]),$review))) return false;
-    if ($previous) {
+    if (($previous && $previous['page']!==$page)
+        || !hash_equals(newsletter_sign(['review',$record['proposal'],$previous['revision']??'']),$review)) return false;
+    if ($choiceSource!=='') {
+        if (($previous && !$previous['owner']) || !newsletter_write_choice($name,$encoded,$previous)) return false;
+    } elseif ($previous) {
         if (!update_option($name,$encoded,false)) return false;
-    } elseif (!hash_equals(newsletter_sign(['review',$record['proposal'],'']),$review)
-        || !add_option($name,$encoded,'',false)) return false;
+    } elseif (!add_option($name,$encoded,'',false)) return false;
     update_option('ytf_newsletter_enabled_v1',1,false);
     $fresh=newsletter_active_plan($page,$key);
     return $fresh && $fresh['binding']===$entry['binding'] && $fresh['notice']===$record['plan']['notice'];
@@ -102,7 +138,7 @@ function newsletter_settings(): void {
         echo '<div class="notice '.($ok?'notice-success':'notice-warning').'"><p>'
             .esc_html($ok?visitor_text('The form setting was saved.'):visitor_text('The form changed or is unavailable. Review the published form again.')).'</p></div>';
     }
-    echo '<p>'.esc_html(visitor_text('Publish a page with a Newsletter Subscription or Contact + Newsletter form. Enter its WordPress page or post ID to review each form. Changes to the page or list notice require a new review.')).'</p>'
+    echo '<p>'.esc_html(visitor_text('For newsletter signups, choose a list and save the published page in YOOtheme. Use this screen to disable or restore a form, or to review a combined contact and newsletter form.')).'</p>'
         .'<form method="get"><input type="hidden" name="page" value="ytf-newsletter"><label>'
         .esc_html(visitor_text('Page or post ID')).' <input type="number" name="document" min="1" required value="'.esc_attr($page?(string)$page:'').'"></label> ';
     submit_button(visitor_text('Review published forms'),'secondary','submit',false);

@@ -26,7 +26,7 @@ function verify(bool $ok,string $label): void {
     echo "PASS $label\n";
 }
 $emit=$argv[1]==='issue';
-$expected=$emit?'1.0.0':'1.1.0-rc.1';
+$expected=$emit?'1.0.0':'1.1.0-rc.2';
 $dir=$argv[2];
 if ((!$emit && $argv[1]!=='read') || !preg_match('/^ \* Version: '.preg_quote($expected,'/').'\s*$/m',
     file_get_contents($dir.'/yt-forms.php'))) throw new \RuntimeException("Expected YT Forms $expected");
@@ -47,7 +47,7 @@ foreach ($configs as $name=>$config) {
     $site=1;
     $clock=1800000000;
     verify(read_token($token)===$config+['expires'=>$clock+7*DAY_IN_SECONDS],
-        "RC1 accepts the original 1.0.0 $name configuration and expiry");
+        "RC2 accepts the original 1.0.0 $name configuration and expiry");
     verify(newsletter_resolve($token)===null,"A cached $name form cannot become a newsletter signup");
     $site=2;
     verify(read_token($token)===null,"The original $name form stays on its issuing site");

@@ -1,27 +1,32 @@
 === YT Forms ===
-Version: 1.1.0-rc.1
+Version: 1.1.0-rc.2
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 1.1.0-rc.1 adds optional YT News integration for testing.
+Version 1.1.0-rc.2 connects standalone signup forms in the page builder.
 The existing presets and their data are unchanged. The Newsletter
-Subscription and Contact + Newsletter presets require YT News Alpha 117,
+Subscription and Contact + Newsletter presets are paired here with YT News Alpha 125,
 WordPress 7.0+, YOOtheme Pro 5.0.59+, PHP 8.3+, HTTPS and Sodium.
 
-In YT News, publish a consent notice, configure the visitor contact page
-and set up double opt-in. Insert a new preset in the YOOtheme Forms tab.
-Select the list and check the required email field and the separate
-newsletter checkbox. Count input fields only. Do not use conditions on
-either mapped field. Contact mode uses an optional checkbox. The standalone
-form has only these two inputs and sends no ordinary contact message.
+On a published page, insert Newsletter Subscription in YOOtheme. Choose
+a mailing list with a current YT News consent notice and save the page.
+Wait for “Newsletter form connected.” For a form created before RC2,
+select “Choose a mailing list”, select its list again and save once.
+Both insertion tabs provide the required email and consent fields.
+Keep both fields visible. Visitors must still confirm their subscription.
 
-Publish a page or post, then open WordPress Settings > Newsletter forms.
-Review the page ID, notice and mappings. Tick the approval box and choose
-Authorize form. Repeat after saving page changes or selecting a new notice.
-Clear cached page copies. Tokens expire after 24 hours. Use fresh presets
-for additional forms. Duplicated forms and dynamic layouts cannot safely
-reuse a prior approval.
+Changing other page content leaves this connection intact. If the list
+or its consent notice changes, select the current list and save again.
+Use a new element for each location. Duplicates, dynamic sources, drafts
+and password-protected pages cannot use this connection.
+
+For Contact + Newsletter, the checkbox stays optional. After publishing,
+open Settings > Newsletter forms, review the page ID, contact recipient,
+notice and mapping, then authorize. Repeat after changes to that page.
+This screen also lets you disable or restore a form. Changing the mailing
+list in the editor cannot switch a disabled form back on.
+Clear cached pages as needed. Visitor tokens expire after 24 hours.
 
 Requests appear in YT News > Subscribers > All subscribers > Form requests
 awaiting review. Review and send each confirmation email within 48 hours.

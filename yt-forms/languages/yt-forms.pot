@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.1.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.1.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage:\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr ""
@@ -941,12 +941,6 @@ msgstr ""
 msgid "Privacy policy"
 msgstr ""
 
-msgid "Publish a page with a Newsletter Subscription or Contact + Newsletter form. Enter its WordPress page or post ID to review each form. Changes to the page or list notice require a new review."
-msgstr ""
-
-msgid "Publish the WordPress page, then review its page ID in Settings → Newsletter forms. Review again after editing the form or notice."
-msgstr ""
-
 msgid "Review published forms"
 msgstr ""
 
@@ -999,4 +993,28 @@ msgid "Your contact message was received, but a follow-up action failed. Please 
 msgstr ""
 
 msgid "Your contact message was sent."
+msgstr ""
+
+msgid "Choose a mailing list and save this published page to connect the form."
+msgstr ""
+
+msgid "For contact forms, review the recipient and consent settings under Settings → Newsletter forms after publishing."
+msgstr ""
+
+msgid "For newsletter signups, choose a list and save the published page in YOOtheme. Use this screen to disable or restore a form, or to review a combined contact and newsletter form."
+msgstr ""
+
+msgid "Newsletter form connected."
+msgstr ""
+
+msgid "The page was saved, but the newsletter form could not be connected. Check the list and review the form in Settings → Newsletter forms."
+msgstr ""
+
+msgid "This newsletter form is duplicated. Add a new form and choose its list."
+msgstr ""
+
+msgid "Save the published page to connect this newsletter form."
+msgstr ""
+
+msgid "To reconnect, choose the empty option, then select the mailing list again and save the page."
 msgstr ""

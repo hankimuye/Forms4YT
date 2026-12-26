@@ -118,6 +118,9 @@ function newsletter_document(int $page,bool $lock=false): ?array {
         WHERE ID=%d AND post_status='publish' AND post_password='' AND post_type IN ('page','post')
         AND OCTET_LENGTH(post_content)<=4194304".($lock?' LOCK IN SHARE MODE':''),$page),ARRAY_A);
     if (!is_array($row) || $wpdb->last_error!=='' || !is_string($row['post_content'])) return null;
+    // Match YOOtheme's collision marker byte for byte, before trimming the layout.
+    // This is only a concurrency check. Approval always requires the signed registry.
+    $content_hash=md5($row['post_content']);
     $raw=trim($row['post_content']);
     $source=newsletter_sign(['page',$page,$row['post_modified_gmt'],$raw]);
     // WordPress stores the YOOtheme layout as JSON, often in an HTML comment.
@@ -147,16 +150,22 @@ function newsletter_document(int $page,bool $lock=false): ?array {
         if (!is_object($item) || ++$count>4096 || !is_string($item->type??null)
             || !is_array($item->children??[])) return false;
         $props=(array)($item->props??[]);
-        $visible=$visible && ($props['status']??'')!=='disabled' && empty($props['source']) && empty($props['dynamic']);
+        $visible=$visible && ($props['status']??'')!=='disabled' && empty($item->source)
+            && empty($props['source']) && empty($props['dynamic']);
         if ($item->type==='ytf_subscription') {
             $key=$props['newsletter_key']??'';
             if (!newsletter_instance($key) || isset($nodes[$key])) return false;
+            foreach (($item->children??[]) as $field) {
+                $attributes=(array)($field->props??[]);
+                if (!empty($field->source) || !empty($attributes['source']) || !empty($attributes['dynamic'])
+                    || !empty($field->children)) $visible=false;
+            }
             $nodes[$key]=['props'=>$props,'children'=>$item->children??[],'path'=>$path,'visible'=>$visible];
         }
         foreach (($item->children??[]) as $i=>$child) if (!$scan($child,$path.'.'.$i,$visible)) return false;
         return true;
     };
-    return $scan($layout,'0',true)?compact('page','source','nodes'):null;
+    return $scan($layout,'0',true)?compact('page','source','content_hash','nodes'):null;
 }
 
 function newsletter_saved(array $node,?string &$error): ?array {
@@ -196,12 +205,31 @@ function newsletter_approver(int $owner,int $page): bool {
         && user_can($owner,'yt_news_review_consent');
 }
 
+/** An editor connection follows its unique form across unrelated edits on this page.
+ * Keep the target separate so a field edit can never approve a different list or notice. */
+function newsletter_choice_scope(int $page,string $key,string $target): string {
+    return 'choice-v1:'.newsletter_sign(['target',$page,$key,$target]).':';
+}
+
+function newsletter_choice_source(int $page,string $key,array $node): string {
+    $target=$node['props']['newsletter_target']??null;
+    if (!is_string($target) || ($node['props']['newsletter_mode']??'subscribe')!=='subscribe') return '';
+    return newsletter_choice_scope($page,$key,$target).newsletter_sign(['form',$page,$key,$node['props'],$node['children']]);
+}
+
+function newsletter_source_matches(array $entry,array $document,array $node): bool {
+    if (!$node['visible'] || !$entry['owner'] || !$entry['source']) return false;
+    // Existing RC1 and manually reviewed contact forms retain the original, stricter approval.
+    if ($document['source']===$entry['source'] && $node['path']===$entry['path']) return true;
+    return hash_equals($entry['source'],newsletter_choice_source($document['page'],$entry['key'],$node));
+}
+
 function newsletter_authority(int $page,string $key,bool $lock=false): ?array {
     $entry=newsletter_entry($key,$lock);
     if (!$entry || $entry['page']!==$page || !newsletter_page_owner($entry['owner'],$page)) return null;
     $document=newsletter_document($page,$lock);
     $node=$document['nodes'][$key]??null;
-    if (!$node || !$node['visible'] || $document['source']!==$entry['source'] || $node['path']!==$entry['path']) return null;
+    if (!$node || !newsletter_source_matches($entry,$document,$node)) return null;
     return $entry+['node'=>$node];
 }
 

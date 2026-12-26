@@ -133,7 +133,9 @@ $el = $this->el('div',['class'=>['el-element']]);
         <div class="uk-margin-small-top ytf-status" role="status" aria-live="polite"></div>
     </div>
     <?php if ($preview && $isNewsletter): ?>
-        <p class="uk-text-meta"><?= esc_html($error ?: \YTForms\visitor_text('Publish the WordPress page, then review its page ID in Settings → Newsletter forms. Review again after editing the form or notice.')) ?></p>
+        <p class="uk-text-meta"><?= esc_html($error ?: ($mode==='mixed'
+            ? \YTForms\visitor_text('For contact forms, review the recipient and consent settings under Settings → Newsletter forms after publishing.')
+            : \YTForms\visitor_text('Choose a mailing list and save this published page to connect the form.'))) ?></p>
     <?php elseif ($preview): ?><p class="uk-text-meta"><?= esc_html($config?\YTForms\visitor_text('Preview only. Publish the page to enable sending.'):(!$has_inputs?\YTForms\visitor_text('Add at least one input field to enable sending.'):($error??\YTForms\visitor_text('Check the form settings.')))) ?></p>
     <?php elseif (!$token): ?><p class="uk-text-meta"><?= esc_html(\YTForms\visitor_text('This form is temporarily unavailable.')) ?></p><?php endif; ?>
     <noscript><p><?= esc_html(\YTForms\visitor_text('JavaScript is required to send this form.')) ?></p></noscript>

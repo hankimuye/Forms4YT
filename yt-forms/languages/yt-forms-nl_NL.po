@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.1.0-rc.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.1.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr "(WordPress-beheerdersadres)"
@@ -941,12 +941,6 @@ msgstr "Geen toegang."
 msgid "Privacy policy"
 msgstr "Privacybeleid"
 
-msgid "Publish a page with a Newsletter Subscription or Contact + Newsletter form. Enter its WordPress page or post ID to review each form. Changes to the page or list notice require a new review."
-msgstr "Publiceer een pagina met het formulier ‘Aanmelden voor de nieuwsbrief’ of ‘Contact en nieuwsbrief’. Vul de WordPress-ID van de pagina of het bericht in om elk formulier te controleren. Herhaal deze controle na wijzigingen aan de pagina of de toestemmingsverklaring van de mailinglijst."
-
-msgid "Publish the WordPress page, then review its page ID in Settings → Newsletter forms. Review again after editing the form or notice."
-msgstr "Publiceer de WordPress-pagina en controleer de pagina-ID via Instellingen → Nieuwsbriefformulieren. Herhaal de controle na een wijziging in het formulier of de toestemmingsverklaring."
-
 msgid "Review published forms"
 msgstr "Gepubliceerde formulieren controleren"
 
@@ -1000,3 +994,27 @@ msgstr "Uw contactbericht is ontvangen, maar een vervolgactie is mislukt. Verzen
 
 msgid "Your contact message was sent."
 msgstr "Uw contactbericht is verzonden."
+
+msgid "Choose a mailing list and save this published page to connect the form."
+msgstr "Kies een verzendlijst en sla deze gepubliceerde pagina op om het formulier te koppelen."
+
+msgid "For contact forms, review the recipient and consent settings under Settings → Newsletter forms after publishing."
+msgstr "Controleer na publicatie de ontvanger en de toestemmingsinstellingen van het contactformulier onder Instellingen → Nieuwsbriefformulieren."
+
+msgid "For newsletter signups, choose a list and save the published page in YOOtheme. Use this screen to disable or restore a form, or to review a combined contact and newsletter form."
+msgstr "Kies in YOOtheme een verzendlijst en sla de gepubliceerde pagina op. Hier kun je een formulier uitschakelen of herstellen, of een gecombineerd contact- en aanmeldformulier controleren."
+
+msgid "Newsletter form connected."
+msgstr "Het aanmeldformulier is gekoppeld."
+
+msgid "The page was saved, but the newsletter form could not be connected. Check the list and review the form in Settings → Newsletter forms."
+msgstr "De pagina is opgeslagen, maar het aanmeldformulier kon niet worden gekoppeld. Controleer de lijst en bekijk het formulier onder Instellingen → Nieuwsbriefformulieren."
+
+msgid "This newsletter form is duplicated. Add a new form and choose its list."
+msgstr "Dit aanmeldformulier is gekopieerd. Voeg een nieuw formulier toe en kies een verzendlijst."
+
+msgid "Save the published page to connect this newsletter form."
+msgstr "Sla de gepubliceerde pagina op om dit aanmeldformulier te koppelen."
+
+msgid "To reconnect, choose the empty option, then select the mailing list again and save the page."
+msgstr "Kies de lege optie, selecteer de verzendlijst opnieuw en sla de pagina op om opnieuw te koppelen."

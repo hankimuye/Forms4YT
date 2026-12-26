@@ -90,6 +90,12 @@ function editor_locale_messages(): array {
         'Start with name, email, subject and message. Edit or reorder any field.',
         'Newsletter Subscription','Collect newsletter requests for one YT News list. Each visitor must confirm by email.',
         'Contact + Newsletter','Send a contact message and offer a separate, optional newsletter signup.',
+        'For contact forms, review the recipient and consent settings under Settings → Newsletter forms after publishing.',
+        'Newsletter form connected.',
+        'The page was saved, but the newsletter form could not be connected. Check the list and review the form in Settings → Newsletter forms.',
+        'This newsletter form is duplicated. Add a new form and choose its list.',
+        'Save the published page to connect this newsletter form.',
+        'To reconnect, choose the empty option, then select the mailing list again and save the page.',
         'Form Builder is unavailable. Check the YT Forms plugin and reload the builder.'];
     $content=['Name','Email address','Subject','Message','Website contact form','Website form submission',
         'Subscribe','I would like to receive this newsletter.',

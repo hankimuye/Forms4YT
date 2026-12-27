@@ -26,10 +26,12 @@ function verify(bool $ok,string $label): void {
     echo "PASS $label\n";
 }
 $emit=$argv[1]==='issue';
-$expected=$emit?'(?:1\.0\.0|1\.1\.0-rc\.2)':'1\.1\.0-rc\.3';
+$expected=$emit?['1.0.0','1.1.0-rc.2','1.1.0-rc.3']:['1.1.0'];
 $dir=$argv[2];
-if ((!$emit && $argv[1]!=='read') || !preg_match('/^ \* Version: '.$expected.'\s*$/m',
-    file_get_contents($dir.'/yt-forms.php'))) throw new \RuntimeException("Expected YT Forms $expected");
+if ((!$emit && $argv[1]!=='read') || !preg_match('/^ \* Version: (\S+)\s*$/m',
+    file_get_contents($dir.'/yt-forms.php'),$match) || !in_array($match[1],$expected,true)) {
+    throw new \RuntimeException('Expected YT Forms '.implode(' or ',$expected));
+}
 require $dir.'/includes/contact.php';
 require $dir.'/includes/forms.php';
 if (!crypto_available()) throw new \RuntimeException('Requires OpenSSL AES-256-GCM');
@@ -47,7 +49,7 @@ foreach ($configs as $name=>$config) {
     $site=1;
     $clock=1800000000;
     verify(read_token($token)===$config+['expires'=>$clock+7*DAY_IN_SECONDS],
-        "RC3 accepts the original $name configuration and expiry");
+        "YT Forms accepts the original $name configuration and expiry");
     verify(newsletter_resolve($token)===null,"A cached $name form cannot become a newsletter signup");
     $site=2;
     verify(read_token($token)===null,"The original $name form stays on its issuing site");

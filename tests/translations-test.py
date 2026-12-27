@@ -7,7 +7,11 @@ import re
 root = Path('yt-forms')
 lang = root / 'languages'
 locales = {'nl_NL', 'de_DE', 'es_ES', 'fr_FR', 'pt_PT', 'pt_BR'}
-version = re.search(r"const VERSION = '([^']+)'", (root / 'yt-forms.php').read_text()).group(1)
+plugin = (root / 'yt-forms.php').read_text()
+version = re.search(r"const VERSION = '([^']+)'", plugin).group(1)
+assert f' * Version: {version}' in plugin.splitlines()
+readme = (root / 'readme.txt').read_text().splitlines()
+assert f'Version: {version}' in readme and f'Stable tag: {version}' in readme
 
 
 def parse(path):

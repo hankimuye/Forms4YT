@@ -1,20 +1,31 @@
 === YT Forms ===
-Version: 1.1.0-rc.3
+Version: 1.1.0
+Stable tag: 1.1.0
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 1.1.0-rc.3 adds German, French, Spanish, Portuguese (Portugal)
-and Portuguese (Brazil) to the English and Dutch interface. It also
-localizes new form and field suggestions in the page builder.
-The existing presets and their data are unchanged. The Newsletter
-Subscription and Contact + Newsletter presets are designed to work with YT News 1.0.0-rc.7,
+WHAT'S NEW IN 1.1.0
+Add a newsletter signup or offer an optional subscription on a contact
+form with YT News. Contact forms work independently of YT News.
+New languages include German, French, Spanish, Portuguese (Portugal)
+and Portuguese (Brazil), alongside English and Dutch. The editor uses
+the WordPress profile language. New forms use the site language.
+
+UPDATING YT FORMS
+Back up your site and upload YT_Forms_1.1.0.zip through Plugins > Add New
+Plugin > Upload Plugin. Replace the installed copy and clear page caches.
+Existing forms, saved text, field mappings and submissions stay in place.
+
+NEWSLETTER FORMS
+For Newsletter Subscription and Contact + Newsletter, install YT News
+1.0.0 on the same site. Follow the YT News requirements, including
 WordPress 7.0+, YOOtheme Pro 5.0.59+, PHP 8.3+, HTTPS and Sodium.
 
 On a published page, insert Newsletter Subscription in YOOtheme. Choose
 a mailing list with a current YT News consent notice and save the page.
-Wait for “Newsletter form connected.” For a form created before RC2,
-select “Choose a mailing list”, select its list again and save once.
+Wait for “Newsletter form connected.” If an earlier signup form lacks a
+connection, select “Choose a mailing list”, select its list and save once.
 Both insertion tabs provide the required email and consent fields.
 Keep both fields visible. Visitors must still confirm their subscription.
 
@@ -30,7 +41,7 @@ This screen also lets you disable or restore a form. Changing the mailing
 list in the editor cannot switch a disabled form back on.
 Clear cached pages as needed. Visitor tokens expire after 24 hours.
 
-YT News RC7 automatically sends a confirmation email for eligible requests.
+YT News automatically sends a confirmation email for eligible requests.
 The recipient must confirm within 48 hours to receive newsletters.
 Opening the link alone leaves the subscription pending.
 Contact receipts are independent. Mixed contact storage, if enabled,
@@ -40,7 +51,8 @@ Choose Disable form under Settings > Newsletter forms before removing or
 downgrading this plugin. Replace new elements before reverting to 1.0.0.
 Earlier releases do not recognize these elements or their tokens.
 
-Version 1.0.0 is the first stable release, with final localization corrections and updated documentation. No new form types, schema migrations or submission action changes.
+EARLIER VERSIONS
+Version 1.0.0 was the first stable release, with final localization corrections and updated documentation.
 Version 1.0.0-rc.5 adds the Forms4YT logo in WordPress settings and matching native-sized outline icons in the YOOtheme builder; field icons retain their own motif.
 Version 1.0.0-rc.4 adds Settings and Submissions shortcuts directly beneath YT Forms in the WordPress Plugins list, and shows the storage location before storage is enabled. Both shortcuts are administrator-only and localized.
 Version 1.0.0-rc.3 adds an optional native icon picker under form Settings → Button icon and Icon position (left/right). Existing buttons remain text-only. The icon is decorative; the text label and actual submit element are retained. The installed YOOtheme icon library is used, including registered third-party icons when available.
@@ -62,6 +74,7 @@ Version 0.3.0-beta.1 added checkbox groups, time and URL fields, headings and
 descriptions, inline choices, more field widths and configurable spacing.
 The 0.2.1 fix for the submission URL is retained.
 
+CONTACT AND CUSTOM FORMS
 Create custom email forms directly in the native Forms tab.
 Choose Blank Form or Contact Form (an editable starting layout). Add, edit,
 duplicate, remove and drag fields in the Content tab using the native item list.
@@ -78,8 +91,8 @@ not required. The original 0.1 Contact Form element still renders and submits
 without migration. New Contact Form presets are fully editable Form Builder
 instances; the older fixed element remains under Elements > Forms.
 
-INSTALL AND TEST ON A STAGING SITE
-1. Upload this ZIP through Plugins > Add New > Upload Plugin; activate or replace YT Forms.
+INSTALL AND VERIFY DELIVERY
+1. Upload this ZIP through Plugins > Add New > Upload Plugin and activate YT Forms.
 2. Go to Tools > YT Forms (or click Settings beneath YT Forms in Plugins) and click Send test email. Check the administration
    email inbox and spam folder. This tests WordPress independently of the form.
 3. Open YOOtheme > Pages and open a test page in the Builder.
@@ -127,8 +140,9 @@ Encrypted authenticated configuration prevents changing recipient and field
 schema via POST. Basic spam defense: a hidden honeypot, server-side validation,
 origin check when Origin is present and best-effort per-IP/site transient limits.
 Counters use a salted hash and may race under load.
-The form token is valid for up to 7 days, including after a row is deleted or
-changed. Purge full-page caches after edits and keep cache TTL below 7 days.
+The contact form token is valid for up to 7 days, including after a row is
+deleted or changed. Purge full-page caches after edits. Keep page caches
+below 7 days for contact forms and below 24 hours for newsletter forms.
 Token validity can be revoked site-wide by rotating WordPress auth salts
 (which also invalidates existing sessions). Optional Cloudflare Turnstile is available; multipage forms are not included.
 Previously issued tokens can continue using old action settings for up to 7 days;
@@ -143,11 +157,9 @@ Requires 5.0.58 or newer with no upper version gate. New theme releases remain
 enabled, but are not automatically certified compatible. Versions 5.0.58 and
 5.0.59 are source-reviewed. Test updates on staging. Deactivation removes the
 custom element renderer.
-Use staging before production. The owner accepted the release candidate after practical
-WordPress testing. The stable packaging and remaining translation corrections have
-automated coverage, not an independent live-site test. Tests cover PHP syntax, mocked WordPress
-submission, actual theme Builder registration, simulated native editor tab
-insertion, rendered form schema and controls, and frontend response handling.
+After updating, open a published form and verify that your own test
+submission reaches the intended inbox. For newsletter forms, also check
+that an address you control can complete the confirmation process.
 Local form protection does not use external scripts or services. Optional Cloudflare
 Turnstile loads Cloudflare JavaScript only for forms using that mode.
 

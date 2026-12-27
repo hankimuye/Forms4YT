@@ -27,7 +27,7 @@ $checked=['action'=>'ytf_subscription','ytf_fields'=>['f1'=>'reader@example.org'
 foreach (['contact'=>'submit_contact','custom'=>'submit_form'] as $name=>$method) {
     $handler=__NAMESPACE__.'\\'.$method;
     $fields=$name==='contact'?$contact:$custom;
-    verify(response($handler,$tokens[$name],$fields)===[200,'sent'],"Cached $name submission works on the RC3 route");
+    verify(response($handler,$tokens[$name],$fields)===[200,'sent'],"Cached $name submission works after the upgrade");
     verify(response(__NAMESPACE__.'\\submit_newsletter',$tokens[$name],$checked)===[403,'token'],
         "Checked newsletter fields cannot upgrade a cached $name request");
     verify(response($handler,$ticket,$fields)===[403,'token'],"Newsletter ticket rejected by the $name route");

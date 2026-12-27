@@ -2,14 +2,14 @@ name: Publish YT Forms 1.1.0
 on:
   push:
     branches: [main]
-    paths: ['downloads/YT_Forms_1.1.0.zip']
+    paths: ['.github/workflows/publish-v1.1.0.yml']
 
 permissions: {}
 
 jobs:
   publish:
-    # Only the initial release push from the previous main tip may publish this version.
-    if: github.repository == 'hankimuye/Forms4YT' && github.event.before == '232ce14d58370fa97695c1e40e826385204d0f2c' && github.event.head_commit.message == 'Release YT Forms 1.1.0'
+    # Only the push from the verified installer commit may publish this version.
+    if: github.repository == 'hankimuye/Forms4YT' && github.event.before == 'd3cdfe006a82f64f36c8e6f537893fa41f34da58' && github.event.head_commit.message == 'Publish verified YT Forms 1.1.0 installer'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -25,8 +25,8 @@ jobs:
           cd "$RUNNER_TEMP"
           file='YT_Forms_1.1.0.zip'
           for asset in "$file" "$file.sha256"; do
-            gh api "repos/$GH_REPO/contents/downloads/$asset?ref=$GITHUB_SHA" \
-              -H 'Accept: application/vnd.github.raw+json' > "$asset"
+            curl --fail --silent --show-error --retry 3 --retry-all-errors \
+              --output "$asset" "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/downloads/$asset"
           done
           printf '%s  %s\n' '878f6a990603df08e3217528d4fe1432a599d5694384ebe711f3c43a2eecfd1e' "$file" | cmp - "$file.sha256"
           sha256sum -c "$file.sha256"

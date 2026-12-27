@@ -4,7 +4,7 @@
 
 A free, standalone WordPress plugin for building custom forms directly in YOOtheme Pro.
 
-**Candidate 1.1.0-rc.2** adds optional [YT News subscription forms](docs/newsletter-candidate.md) for controlled testing. The stable 1.0.0 release and its download are unchanged. Ordinary forms still require YOOtheme Pro 5.0.58 or newer.
+**Candidate 1.1.0-rc.3** adds German, French, Spanish and Portuguese for Portugal and Brazil, including [YT News subscription forms](docs/newsletter-candidate.md). The stable 1.0.0 release and its download are unchanged. Ordinary forms still require YOOtheme Pro 5.0.58 or newer.
 
 [Download the installable ZIP (1.0.0)](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.0.0.zip)
 
@@ -15,7 +15,7 @@ A free, standalone WordPress plugin for building custom forms directly in YOOthe
 - Owner notifications, confirmation emails, notification templates and same-origin redirects.
 - Optional submission storage with retention, administrator-only inbox and CSV export.
 - Restricted file attachments, local spam protection and optional Cloudflare Turnstile.
-- WordPress locale integration, English and Dutch translations, accessible form feedback.
+- English, Dutch, German, French, Spanish and Portuguese (Portugal and Brazil). The builder follows the WordPress user language. New forms use the site language. Saved content stays as written.
 - Settings and Submissions shortcuts in the WordPress Plugins list.
 
 ## Installation
@@ -69,6 +69,7 @@ php tests/render-test.php
 php tests/locale-test.php
 node tests/editor-test.cjs
 node tests/editor-locale-test.cjs
+node tests/localized-defaults-test.cjs
 node tests/frontend-test.cjs
 node tests/conditions-frontend-test.cjs
 node tests/uploads-frontend-test.cjs

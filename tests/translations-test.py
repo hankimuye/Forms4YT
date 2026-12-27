@@ -1,18 +1,58 @@
-"""Verify Dutch compiled catalog, POT completeness, placeholders and JS lookup coverage."""
-import gettext,json,pathlib,re
-root=pathlib.Path('yt-forms')
-lang=root/'languages'
+"""Verify bundled translations, placeholders, WordPress metadata and client lookups."""
+import gettext
+import json
+from pathlib import Path
+import re
+
+root = Path('yt-forms')
+lang = root / 'languages'
+locales = {'nl_NL', 'de_DE', 'es_ES', 'fr_FR', 'pt_PT', 'pt_BR'}
+version = re.search(r"const VERSION = '([^']+)'", (root / 'yt-forms.php').read_text()).group(1)
+
+
 def parse(path):
-    return {json.loads(m[0]):json.loads(m[1]) for m in re.findall(r'^msgid (".*")\nmsgstr (".*")$',path.read_text(),re.M)}
-po=parse(lang/'yt-forms-nl_NL.po');pot=parse(lang/'yt-forms.pot')
-with (lang/'yt-forms-nl_NL.mo').open('rb') as f: mo=gettext.GNUTranslations(f)
-keys=set(po)-{''}
-assert keys==set(pot)-{''}
-for key in keys:
-    assert po[key] and mo.gettext(key)==po[key]
-    assert sorted(re.findall(r'%d|\{[ab]\}',key))==sorted(re.findall(r'%d|\{[ab]\}',po[key]))
-for key in re.findall(r"translate\(form,'([^']+)'\)",(root/'assets/contact.js').read_text()):
-    assert key in keys,key
-assert mo.gettext('Sending…')=='Verzenden…'
-assert mo.gettext('Original submission')=='Oorspronkelijke inzending'
-print(f'PASS {len(keys)} compiled Dutch translations; catalog parity and placeholders')
+    text = path.read_text(encoding='utf-8')
+    entries = re.findall(r'^msgid (".*")\nmsgstr (".*")$', text, re.M)
+    data = {json.loads(k): json.loads(v) for k, v in entries}
+    assert len(data) == len(entries) == text.count('msgid '), path
+    assert 'Project-Id-Version: YT Forms ' + version + '\n' in data.pop(''), path
+    return data
+
+
+def tokens(value):
+    return sorted(re.findall(
+        r'%(?:[1-9]\d*\$)?[sdf]|\{[ab]\}|\{\{all_fields\}\}|Yes\s*/\s*No|'
+        r'YT News|YT Forms|YOOtheme|Cloudflare Turnstile|WordPress|OpenSSL|AES-256-GCM|Turnstile|'
+        r'\b(?:SMTP|AJAX|Fileinfo|CSS|CSV|PDF|UTC|JPEG|PNG|JavaScript)\b',
+        value.replace(' / ', '/')
+    ))
+
+
+keys = set(parse(lang / 'yt-forms.pot'))
+assert {'New field', 'Option 1', 'Option 2', 'Subscribe', 'Sending…'} <= keys
+for path in root.rglob('*.php'):
+    for key in re.findall(r"visitor_text\(\s*'((?:[^'\\]|\\.)*)'", path.read_text()):
+        assert key.replace("\\'", "'") in keys, (path, key)
+for filename, pattern in [('contact', r"translate\(form,\s*'([^']+)'"),
+                          ('editor', r"\b(?:tr|notify)\(\s*'([^']+)'")]:
+    for key in re.findall(pattern, (root / 'assets' / (filename + '.js')).read_text()):
+        assert key in keys, (filename, key)
+
+for locale in sorted(locales):
+    path = lang / ('yt-forms-' + locale + '.po')
+    po = parse(path)
+    assert set(po) == keys, (locale, keys.symmetric_difference(po))
+    with path.with_suffix('.mo').open('rb') as stream:
+        mo = gettext.GNUTranslations(stream)
+    assert mo.info()['language'] == locale and mo.charset().lower() == 'utf-8'
+    assert mo.plural(0) == (0 if locale in ('fr_FR', 'pt_BR') else 1)
+    assert mo.plural(1) == 0 and mo.plural(2) == 1
+    for key, text in po.items():
+        assert text.strip() and mo.gettext(key) == text, (locale, key)
+        assert tokens(key) == tokens(text), (locale, key, text)
+        assert key.endswith(' ') == text.endswith(' '), (locale, key)
+        assert key.count('{{') == text.count('{{') and key.count('}}') == text.count('}}'), (locale, key)
+    if locale == 'nl_NL':
+        assert mo.gettext('Sending…') == 'Verzenden…'
+        assert mo.gettext('Original submission') == 'Oorspronkelijke inzending'
+    print(f'PASS {len(keys)} compiled {locale} translations, metadata, placeholders and lookup coverage')

@@ -1,0 +1,1031 @@
+msgid ""
+msgstr "Project-Id-Version: YT Forms 1.1.0-rc.3\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: fr_FR\nPlural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "(WordPress administration email)"
+msgstr "(adresse e-mail d’administration de WordPress)"
+
+msgid "1 MB"
+msgstr "1 Mo"
+
+msgid "2 MB"
+msgstr "2 Mo"
+
+msgid "30 days"
+msgstr "30 jours"
+
+msgid "365 days"
+msgstr "365 jours"
+
+msgid "5 MB"
+msgstr "5 Mo"
+
+msgid "7 days"
+msgstr "7 jours"
+
+msgid "90 days"
+msgstr "90 jours"
+
+msgid "Acknowledgement text"
+msgstr "Texte de consentement"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Actions → Confirmation: add an unconditional Email field and mark it Required."
+msgstr "Dans Actions → Confirmation, ajoutez un champ E-mail sans condition d’affichage et rendez-le obligatoire."
+
+msgid "Actions → Confirmation: enter a message (maximum 10,000 bytes)."
+msgstr "Dans Actions → Confirmation, saisissez un message de 10 000 octets maximum."
+
+msgid "Actions → Confirmation: enter a subject (maximum 400 bytes)."
+msgstr "Dans Actions → Confirmation, saisissez un objet de 400 octets maximum."
+
+msgid "Actions → Redirect: enter a valid path starting with / or a full URL on this website (same origin)."
+msgstr "Dans Actions → Redirection, saisissez un chemin valide commençant par / ou une URL complète de ce site (même origine)."
+
+msgid "Actions → Spam protection: choose a valid protection level."
+msgstr "Dans Actions → Protection antispam, choisissez un niveau de protection valide."
+
+msgid "Actions → Storage: select a valid retention period."
+msgstr "Dans Actions → Enregistrement des réponses, choisissez une durée de conservation valide."
+
+msgid "Add Field"
+msgstr "Ajouter un champ"
+
+msgid "Add at least one input field to enable sending."
+msgstr "Ajoutez au moins un champ de saisie pour activer l’envoi."
+
+msgid "Add fields in the Content tab to build your form."
+msgstr "Ajoutez des champs dans l’onglet Contenu pour créer votre formulaire."
+
+msgid "Advanced"
+msgstr "Avancé"
+
+msgid "Allowed file types"
+msgstr "Types de fichiers autorisés"
+
+msgid "An attachment could not be accepted. Check its type, size and the server upload limit."
+msgstr "Une pièce jointe a été refusée. Vérifiez son type, sa taille et la limite de téléversement du serveur."
+
+msgid "Back to submissions"
+msgstr "Retour aux réponses"
+
+msgid "Blank Form"
+msgstr "Formulaire vierge"
+
+msgid "Button icon"
+msgstr "Icône du bouton"
+
+msgid "Button style"
+msgstr "Style du bouton"
+
+msgid "CSS"
+msgstr "CSS"
+
+msgid "CSV files contain personal information. Store and share them securely."
+msgstr "Les fichiers CSV contiennent des données personnelles. Veillez à les conserver et à les partager de manière sécurisée."
+
+msgid "Check the field types, labels and choices (maximum 20 input fields, 10 headings/descriptions and 12 unique choices per field)."
+msgstr "Vérifiez les types de champs, les libellés et les choix. Le formulaire peut comporter jusqu’à 20 champs de saisie, 10 titres ou descriptions et 12 choix distincts par champ."
+
+msgid "Check the form settings."
+msgstr "Vérifiez les réglages du formulaire."
+
+msgid "Checkbox"
+msgstr "Case à cocher"
+
+msgid "Checkbox group"
+msgstr "Groupe de cases à cocher"
+
+msgid "Choice / value"
+msgstr "Choix / valeur"
+
+msgid "Choice layout"
+msgstr "Disposition des choix"
+
+msgid "Choices"
+msgstr "Choix"
+
+msgid "Choose an optional icon from the YOOtheme icon library."
+msgstr "Vous pouvez choisir une icône dans la bibliothèque d’icônes de YOOtheme."
+
+msgid "Cloudflare Turnstile"
+msgstr "Cloudflare Turnstile"
+
+msgid "Cloudflare Turnstile — verification is available on the published page."
+msgstr "Cloudflare Turnstile — la vérification est disponible sur la page publiée."
+
+msgid "Cloudflare dashboard"
+msgstr "tableau de bord Cloudflare"
+
+msgid "Complete the verification before sending."
+msgstr "Terminez la vérification avant l’envoi."
+
+msgid "Condition"
+msgstr "Condition"
+
+msgid "Conditional field (always visible in editor)"
+msgstr "Champ conditionnel (toujours visible dans l’éditeur)"
+
+msgid "Conditional visibility"
+msgstr "Affichage conditionnel"
+
+msgid "Conditional visibility for “%s”: use an earlier dropdown, radio, checkbox or checkbox group with a unique label and a valid choice (Yes/No for checkbox)."
+msgstr "Pour l’affichage conditionnel de « %s », utilisez une liste déroulante, des boutons radio, une case à cocher ou un groupe de cases à cocher situés plus haut. Indiquez un libellé unique et un choix valide (Yes/No pour une case à cocher)."
+
+msgid "Configure Cloudflare Turnstile keys in WordPress Tools → YT Forms."
+msgstr "Dans WordPress, configurez les clés Cloudflare Turnstile sous Outils → YT Forms."
+
+msgid "Confirmation"
+msgstr "Confirmation"
+
+msgid "Confirmation email"
+msgstr "E-mail de confirmation"
+
+msgid "Confirmation message"
+msgstr "Message de confirmation"
+
+msgid "Confirmation subject"
+msgstr "Objet de l’e-mail de confirmation"
+
+msgid "Confirmation:"
+msgstr "Confirmation :"
+
+msgid "Contact Form"
+msgstr "Formulaire de contact"
+
+msgid "Content"
+msgstr "Contenu"
+
+msgid "Content → Email delivery: enter one valid recipient email address."
+msgstr "Dans Contenu → Envoi d’e-mails, saisissez une seule adresse e-mail de destinataire valide."
+
+msgid "Content → Email delivery: placeholder {{%s}} must match exactly one input field label."
+msgstr "Dans Contenu → Envoi d’e-mails, la variable {{%s}} doit correspondre exactement au libellé d’un seul champ de saisie."
+
+msgid "Content → Email delivery: shorten the email subject to 400 bytes or fewer."
+msgstr "Dans Contenu → Envoi d’e-mails, raccourcissez l’objet de l’e-mail à 400 octets maximum."
+
+msgid "Content → Email delivery: shorten the notification message (maximum 10,000 bytes)."
+msgstr "Dans Contenu → Envoi d’e-mails, raccourcissez le message de notification à 10 000 octets maximum."
+
+msgid "Content → Email delivery: use complete {{Field label}} placeholders, at most 20 per template."
+msgstr "Dans Contenu → Envoi d’e-mails, utilisez des variables complètes au format {{Field label}}, à raison de 20 maximum par modèle."
+
+msgid "Content → Email delivery: {{all_fields}} is allowed once in the notification message only."
+msgstr "Dans Contenu → Envoi d’e-mails, la variable {{all_fields}} ne peut être utilisée qu’une fois et uniquement dans le message de notification."
+
+msgid "Controlling field label"
+msgstr "Libellé du champ qui détermine l’affichage"
+
+msgid "Copy of your submission"
+msgstr "Copie de votre réponse"
+
+msgid "Could not delete the submission."
+msgstr "Impossible de supprimer cette réponse."
+
+msgid "Could not export submissions. Check the database or server storage."
+msgstr "Impossible d’exporter les réponses. Vérifiez la base de données ou l’espace de stockage du serveur."
+
+msgid "Could not load Cloudflare Turnstile. Please try again."
+msgstr "Impossible de charger Cloudflare Turnstile. Veuillez réessayer."
+
+msgid "Could not load spam protection. Please try again."
+msgstr "Impossible de charger la protection antispam. Veuillez réessayer."
+
+msgid "Could not prepare the CSV export."
+msgstr "Impossible de préparer l’export CSV."
+
+msgid "Danger"
+msgstr "Danger"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Default"
+msgstr "Par défaut"
+
+msgid "Delete permanently"
+msgstr "Supprimer définitivement"
+
+msgid "Delivery error message"
+msgstr "Message d’erreur d’envoi"
+
+msgid "Description / instructions"
+msgstr "Description / instructions"
+
+msgid "Description text"
+msgstr "Texte de la description"
+
+msgid "Destination"
+msgstr "Destination"
+
+msgid "Disabled"
+msgstr "Désactivé"
+
+msgid "Does not match / contain"
+msgstr "Ne correspond pas à / ne contient pas"
+
+msgid "Dropdown"
+msgstr "Liste déroulante"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Email delivery"
+msgstr "Envoi d’e-mails"
+
+msgid "Email label"
+msgstr "Libellé du champ E-mail"
+
+msgid "Email subject"
+msgstr "Objet de l’e-mail"
+
+msgid "Email subject prefix"
+msgstr "Préfixe de l’objet de l’e-mail"
+
+msgid "Enhanced + security question"
+msgstr "Renforcée avec question de sécurité"
+
+msgid "Enhanced protection obtains a short-lived verification ticket from WordPress. The optional arithmetic question adds visitor friction. Turnstile is optional and requires keys in WordPress Tools → YT Forms."
+msgstr "La protection renforcée obtient un jeton de vérification de courte durée auprès de WordPress. La question de calcul facultative ajoute une étape pour le visiteur. Si vous optez pour Turnstile, configurez les clés dans WordPress, sous Outils → YT Forms."
+
+msgid "Enhanced — invisible verification"
+msgstr "Renforcée avec vérification invisible"
+
+msgid "Enter a valid production site key and secret key; existing settings were not changed."
+msgstr "Saisissez une clé de site et une clé secrète valides pour la production. Les réglages actuels restent inchangés."
+
+msgid "Exact choice text, or Yes / No for a single checkbox. An unanswered or hidden controlling field never matches."
+msgstr "Saisissez le texte exact du choix ou Yes / No pour une case à cocher unique. Si le champ qui détermine l’affichage est masqué ou sans réponse, aucune correspondance n’est possible."
+
+msgid "Exact, unique label of an earlier dropdown, radio, checkbox or checkbox group."
+msgstr "Indiquez le libellé exact et unique d’une liste déroulante, de boutons radio, d’une case à cocher ou d’un groupe de cases à cocher situés plus haut."
+
+msgid "Expires (UTC)"
+msgstr "Expiration (UTC)"
+
+msgid "Expires:"
+msgstr "Expiration :"
+
+msgid "Export all saved submissions (CSV)"
+msgstr "Exporter toutes les réponses enregistrées (CSV)"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "Field"
+msgstr "Champ"
+
+msgid "Field layout"
+msgstr "Disposition des champs"
+
+msgid "Field spacing"
+msgstr "Espacement des champs"
+
+msgid "Field type"
+msgstr "Type de champ"
+
+msgid "Fields"
+msgstr "Champs"
+
+msgid "Fields marked * are required."
+msgstr "Les champs marqués d’un astérisque (*) sont obligatoires."
+
+msgid "File is empty or too large. Check the per-file limit and 5 MB total limit."
+msgstr "Le fichier est vide ou trop volumineux. Vérifiez la taille maximale par fichier et la limite totale de 5 Mo."
+
+msgid "File upload"
+msgstr "Téléversement de fichier"
+
+msgid "File upload: use at most three file fields, valid type and size limits, and a server with Fileinfo and a private writable temporary directory."
+msgstr "Pour le téléversement, utilisez au plus trois champs de fichier et définissez des types et des tailles valides. Le serveur doit disposer de Fileinfo et d’un dossier temporaire privé accessible en écriture."
+
+msgid "Form"
+msgstr "Formulaire"
+
+msgid "Form Builder"
+msgstr "Créateur de formulaires"
+
+msgid "Form Builder is unavailable. Check the YT Forms plugin and reload the builder."
+msgstr "Le créateur de formulaires est indisponible. Vérifiez l’extension YT Forms et rechargez l’éditeur."
+
+msgid "Form submission errors"
+msgstr "Erreurs d’envoi du formulaire"
+
+msgid "Forms"
+msgstr "Formulaires"
+
+msgid "Full width"
+msgstr "Pleine largeur"
+
+msgid "Full width button"
+msgstr "Bouton pleine largeur"
+
+msgid "H2"
+msgstr "H2"
+
+msgid "H3"
+msgstr "H3"
+
+msgid "H4"
+msgstr "H4"
+
+msgid "Half width"
+msgstr "Demi-largeur"
+
+msgid "Heading level"
+msgstr "Niveau de titre"
+
+msgid "Help text"
+msgstr "Texte d’aide"
+
+msgid "I agree to the processing of my information to respond to my message."
+msgstr "J’accepte que mes données soient traitées pour répondre à mon message."
+
+msgid "Icon position"
+msgstr "Position de l’icône"
+
+msgid "If you did not submit this form, please disregard this email."
+msgstr "Si vous n’avez pas rempli ce formulaire, veuillez ignorer cet e-mail."
+
+msgid "Include a copy of the submission"
+msgstr "Inclure une copie de la réponse"
+
+msgid "Include field values using exact labels, e.g. {{First name}}."
+msgstr "Utilisez les libellés exacts pour insérer les valeurs des champs, par exemple {{First name}}."
+
+msgid "Includes every submitted field in the visitor email. Only enable for forms without confidential or sensitive fields. The visitor email address is not verified."
+msgstr "L’e-mail envoyé au visiteur reprend tous les champs remplis. Activez cette option uniquement si le formulaire ne contient aucun champ confidentiel ou sensible. L’adresse e-mail du visiteur n’est pas vérifiée."
+
+msgid "Incorrect security answer. Please answer the new question and try again."
+msgstr "La réponse à la question de sécurité est incorrecte. Répondez à la nouvelle question et réessayez."
+
+msgid "Inline"
+msgstr "Sur une seule ligne"
+
+msgid "Input size"
+msgstr "Taille des champs de saisie"
+
+msgid "JPEG / PNG images"
+msgstr "Images JPEG / PNG"
+
+msgid "JavaScript is required to send this form."
+msgstr "JavaScript est nécessaire pour envoyer ce formulaire."
+
+msgid "Keys removed. Forms using Turnstile cannot be submitted until keys are restored or the mode is changed."
+msgstr "Clés supprimées. Les formulaires utilisant Turnstile ne pourront être envoyés qu’après le rétablissement des clés ou le changement de mode."
+
+msgid "Label"
+msgstr "Libellé"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Leave empty to use the WordPress administration email. Use one address only."
+msgstr "Laissez ce champ vide pour utiliser l’adresse e-mail d’administration de WordPress. Indiquez une seule adresse."
+
+msgid "Leave this field empty"
+msgstr "Laissez ce champ vide"
+
+msgid "Left"
+msgstr "À gauche"
+
+msgid "Loading security question…"
+msgstr "Chargement de la question de sécurité…"
+
+msgid "Loading spam protection…"
+msgstr "Chargement de la protection antispam…"
+
+msgid "Matches / contains"
+msgstr "Correspond à / contient"
+
+msgid "Max %d MB"
+msgstr "%d Mo max."
+
+msgid "Maximum file size"
+msgstr "Taille maximale du fichier"
+
+msgid "Medium"
+msgstr "Moyenne"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Message / multiline text"
+msgstr "Message / texte multiligne"
+
+msgid "Message label"
+msgstr "Libellé du champ Message"
+
+msgid "Message rows"
+msgstr "Nombre de lignes du message"
+
+msgid "Messages"
+msgstr "Messages"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name and email side by side"
+msgstr "Nom et adresse e-mail côte à côte"
+
+msgid "Name label"
+msgstr "Libellé du champ Nom"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No secret stored."
+msgstr "Aucune clé secrète enregistrée."
+
+msgid "No submissions have been stored."
+msgstr "Aucune réponse enregistrée."
+
+msgid "Not allowed."
+msgstr "Action non autorisée."
+
+msgid "Notification"
+msgstr "Notification"
+
+msgid "Notification message"
+msgstr "Message de notification"
+
+msgid "Notification:"
+msgstr "Notification :"
+
+msgid "Number"
+msgstr "Nombre"
+
+msgid "One choice per line, up to 12."
+msgstr "Un choix par ligne, 12 maximum."
+
+msgid "One file per field; up to 3 fields and 5 MB total per submission. Attachments are emailed to the site owner, not stored."
+msgstr "Un fichier par champ, jusqu’à 3 champs et 5 Mo au total par envoi. Les pièces jointes sont envoyées par e-mail au propriétaire du site sans être conservées."
+
+msgid "One quarter"
+msgstr "Un quart"
+
+msgid "One third"
+msgstr "Un tiers"
+
+msgid "Only forms using this mode load Cloudflare's widget. The secret is stored in the WordPress database and never sent to visitors. Cloudflare receives the verification token and runs its browser checks; update your privacy information accordingly."
+msgstr "Seuls les formulaires qui utilisent ce mode chargent le widget de Cloudflare. La clé secrète est enregistrée dans la base de données WordPress et n’est jamais transmise aux visiteurs. Cloudflare reçoit le jeton de vérification et effectue des contrôles dans le navigateur. Mettez à jour vos informations de confidentialité en conséquence."
+
+msgid "Only forms with storage enabled are saved. Times are UTC. Expired records are removed automatically while the plugin and WordPress scheduling are active."
+msgstr "Seules les réponses aux formulaires dont l’enregistrement est activé sont conservées. Les heures sont indiquées en UTC. Les enregistrements expirés sont supprimés automatiquement tant que l’extension et la planification des tâches de WordPress sont actives."
+
+msgid "Optional introduction or custom message. Use {{Field label}} (exact, unique label) or {{all_fields}} to position the full submission. Otherwise the full submission is appended automatically. Plain text, sent only to the configured recipient."
+msgstr "Vous pouvez ajouter une introduction ou un message personnalisé. Utilisez {{Field label}} avec le libellé exact et unique d’un champ pour insérer sa valeur, ou {{all_fields}} pour placer la réponse complète à l’endroit souhaité. Sinon, celle-ci est ajoutée automatiquement à la fin. Le message est en texte brut et envoyé uniquement au destinataire configuré."
+
+msgid "Optional spam protection. Configure a widget in the %s, then choose Cloudflare Turnstile in a form's Actions → Spam protection. Use real keys registered for this website's hostname."
+msgstr "Protection antispam facultative. Configurez un widget dans le %s, puis choisissez Cloudflare Turnstile dans Actions → Protection antispam du formulaire. Utilisez des clés de production enregistrées pour le nom d’hôte de ce site."
+
+msgid "PDF and images"
+msgstr "PDF et images"
+
+msgid "PDF only"
+msgstr "PDF uniquement"
+
+msgid "Page %1$s of %2$s"
+msgstr "Page %1$s sur %2$s"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Placeholder"
+msgstr "Texte indicatif"
+
+msgid "Plain text only. Sent to the first completed email field. A required email field is needed."
+msgstr "Texte brut uniquement. L’e-mail est envoyé à la première adresse e-mail renseignée. Le formulaire doit comporter un champ E-mail obligatoire."
+
+msgid "Please answer the new security question and submit again."
+msgstr "Répondez à la nouvelle question de sécurité, puis renvoyez le formulaire."
+
+msgid "Please check the required fields and try again."
+msgstr "Vérifiez les champs obligatoires et réessayez."
+
+msgid "Please complete the spam verification, then try again."
+msgstr "Terminez la vérification antispam, puis réessayez."
+
+msgid "Preview only. Publish the page to enable sending."
+msgstr "Aperçu uniquement. Publiez la page pour activer l’envoi."
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Primary"
+msgstr "Principal"
+
+msgid "Privacy acknowledgement: yes"
+msgstr "Consentement au traitement des données : oui"
+
+msgid "Protection level"
+msgstr "Niveau de protection"
+
+msgid "Radio buttons"
+msgstr "Boutons radio"
+
+msgid "Rate limited"
+msgstr "Limite de fréquence atteinte"
+
+msgid "Received (UTC)"
+msgstr "Réception (UTC)"
+
+msgid "Received:"
+msgstr "Réception :"
+
+msgid "Recipient email"
+msgstr "Adresse e-mail du destinataire"
+
+msgid "Redirect"
+msgstr "Redirection"
+
+msgid "Redirect after successful submission"
+msgstr "Rediriger après un envoi réussi"
+
+msgid "Refreshing spam protection…"
+msgstr "Actualisation de la protection antispam…"
+
+msgid "Remove both keys (disables submission of Turnstile-protected forms)"
+msgstr "Supprimer les deux clés (bloque l’envoi des formulaires protégés par Turnstile)"
+
+msgid "Require name"
+msgstr "Rendre le nom obligatoire"
+
+msgid "Require privacy acknowledgement"
+msgstr "Exiger le consentement au traitement des données"
+
+msgid "Required field"
+msgstr "Champ obligatoire"
+
+msgid "Retention period"
+msgstr "Durée de conservation"
+
+msgid "Right"
+msgstr "À droite"
+
+msgid "Rows"
+msgstr "Lignes"
+
+msgid "Save Turnstile settings"
+msgstr "Enregistrer les réglages de Turnstile"
+
+msgid "Save submissions in WordPress"
+msgstr "Enregistrer les réponses dans WordPress"
+
+msgid "Saved messages are accessible under Tools → YT Forms Submissions."
+msgstr "Les messages enregistrés sont accessibles sous Outils → Réponses YT Forms."
+
+msgid "Saved submissions: %s"
+msgstr "Réponses enregistrées : %s"
+
+msgid "Secondary"
+msgstr "Secondaire"
+
+msgid "Secret key"
+msgstr "Clé secrète"
+
+msgid "Secret stored; leave blank to keep it."
+msgstr "Une clé secrète est enregistrée. Laissez ce champ vide pour la conserver."
+
+msgid "Section heading"
+msgstr "Titre de section"
+
+msgid "Security question unavailable — focus the form to retry"
+msgstr "Question de sécurité indisponible. Sélectionnez un champ du formulaire pour réessayer."
+
+msgid "Security question — available on the published page"
+msgstr "Question de sécurité disponible sur la page publiée"
+
+msgid "Security question — focus the form to load"
+msgstr "Sélectionnez un champ du formulaire pour charger la question de sécurité."
+
+msgid "Select an option"
+msgstr "Sélectionnez une option"
+
+msgid "Select at least one option."
+msgstr "Sélectionnez au moins une option."
+
+msgid "Select at least one option: "
+msgstr "Sélectionnez au moins une option : "
+
+msgid "Send a confirmation email to the visitor"
+msgstr "Envoyer un e-mail de confirmation au visiteur"
+
+msgid "Send message"
+msgstr "Envoyer le message"
+
+msgid "Send test email"
+msgstr "Envoyer un e-mail de test"
+
+msgid "Sending…"
+msgstr "Envoi en cours…"
+
+msgid "Sent"
+msgstr "Envoyé"
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "Shorten the form name to 400 bytes or fewer."
+msgstr "Raccourcissez le nom du formulaire à 400 octets maximum."
+
+msgid "Show only when a condition is met"
+msgstr "Afficher uniquement si une condition est remplie"
+
+msgid "Show optional subject field"
+msgstr "Afficher le champ facultatif « Objet »"
+
+msgid "Site key"
+msgstr "Clé de site"
+
+msgid "Skipped"
+msgstr "Ignoré"
+
+msgid "Small"
+msgstr "Petite"
+
+msgid "Spam protection"
+msgstr "Protection antispam"
+
+msgid "Spam verification failed or expired. Please complete a new verification."
+msgstr "La vérification antispam a échoué ou a expiré. Veuillez effectuer une nouvelle vérification."
+
+msgid "Spam verification is temporarily unavailable. Please try again later."
+msgstr "La vérification antispam est temporairement indisponible. Veuillez réessayer plus tard."
+
+msgid "Stacked"
+msgstr "L’un sous l’autre"
+
+msgid "Standard — honeypot and rate limits"
+msgstr "Standard avec champ piège et limitation de la fréquence des envois"
+
+msgid "Start with an empty form and add your own fields."
+msgstr "Partez d’un formulaire vierge et ajoutez vos propres champs."
+
+msgid "Start with name, email, subject and message. Edit or reorder any field."
+msgstr "Commencez par les champs Nom, Adresse e-mail, Objet et Message. Vous pouvez les modifier ou changer leur ordre."
+
+msgid "Subject"
+msgstr "Objet"
+
+msgid "Subject label"
+msgstr "Libellé du champ Objet"
+
+msgid "Submission"
+msgstr "Réponse"
+
+msgid "Submission storage"
+msgstr "Enregistrement des réponses"
+
+msgid "Submission unavailable."
+msgstr "Réponse indisponible."
+
+msgid "Submissions"
+msgstr "Réponses"
+
+msgid "Submit button label"
+msgstr "Libellé du bouton d’envoi"
+
+msgid "Success message"
+msgstr "Message de réussite"
+
+msgid "Telephone"
+msgstr "Téléphone"
+
+msgid "Test WordPress email independently of any form. The test uses the same mail function as YT Forms."
+msgstr "Testez l’envoi d’e-mails par WordPress indépendamment des formulaires. Le test utilise la même fonction d’envoi que YT Forms."
+
+msgid "Test recipient:"
+msgstr "Destinataire du test :"
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Thank you for your message"
+msgstr "Merci pour votre message"
+
+msgid "Thank you. Your message has been sent."
+msgstr "Merci. Votre message a été envoyé."
+
+msgid "This contact form is temporarily unavailable."
+msgstr "Ce formulaire de contact est temporairement indisponible."
+
+msgid "This form is temporarily unavailable."
+msgstr "Ce formulaire est temporairement indisponible."
+
+msgid "This form is unavailable."
+msgstr "Ce formulaire est indisponible."
+
+msgid "This is a test of WordPress email delivery."
+msgstr "Ceci est un test d’envoi d’e-mails par WordPress."
+
+msgid "Three quarters"
+msgstr "Trois quarts"
+
+msgid "Time"
+msgstr "Heure"
+
+msgid "Too many messages. Please wait before trying again."
+msgstr "Trop de messages ont été envoyés. Veuillez patienter avant de réessayer."
+
+msgid "Turnstile rejected the token or could not verify it. Check keys, allowed hostname and connectivity to Cloudflare."
+msgstr "Turnstile a refusé le jeton ou n’a pas pu le vérifier. Vérifiez les clés, le nom d’hôte autorisé et la connexion à Cloudflare."
+
+msgid "Turnstile settings saved. Clear cached form pages."
+msgstr "Réglages de Turnstile enregistrés. Videz le cache des pages contenant des formulaires."
+
+msgid "Two thirds"
+msgstr "Deux tiers"
+
+msgid "Use a path starting with / or a full URL on this same website."
+msgstr "Utilisez un chemin commençant par / ou une URL complète de ce même site."
+
+msgid "Verification complete."
+msgstr "Vérification terminée."
+
+msgid "Verification expired or was too fast. Please try again."
+msgstr "La vérification a expiré ou a été effectuée trop rapidement. Veuillez réessayer."
+
+msgid "Verification is temporarily unavailable. Please try again later."
+msgstr "La vérification est temporairement indisponible. Veuillez réessayer plus tard."
+
+msgid "Verification timed out. Please try again."
+msgstr "Le délai de vérification est dépassé. Veuillez réessayer."
+
+msgid "Verification unavailable. Please try again."
+msgstr "Vérification indisponible. Veuillez réessayer."
+
+msgid "Verifying…"
+msgstr "Vérification en cours…"
+
+msgid "Wait a minute before sending another test email."
+msgstr "Attendez une minute avant d’envoyer un autre e-mail de test."
+
+msgid "We have received your message and will respond as soon as possible."
+msgstr "Nous avons bien reçu votre message et vous répondrons dès que possible."
+
+msgid "Website URL"
+msgstr "URL du site"
+
+msgid "Website contact form"
+msgstr "Formulaire de contact du site"
+
+msgid "Website form submission"
+msgstr "Réponse au formulaire du site"
+
+msgid "What is {a} + {b}?"
+msgstr "Combien font {a} + {b} ?"
+
+msgid "Width on tablet and desktop"
+msgstr "Largeur sur tablette et ordinateur"
+
+msgid "WordPress accepted the test email. Check your inbox and spam folder; acceptance does not guarantee delivery."
+msgstr "WordPress a accepté l’e-mail de test. Vérifiez votre boîte de réception et vos courriers indésirables. L’acceptation ne garantit pas la livraison."
+
+msgid "WordPress could not issue a verification ticket. Check AJAX and transient cache support."
+msgstr "WordPress n’a pas pu émettre de jeton de vérification. Vérifiez la prise en charge d’AJAX et du cache des données transitoires."
+
+msgid "WordPress could not send the test email. Check your hosting provider’s mail service or configure an SMTP plugin, then try again."
+msgstr "WordPress n’a pas pu envoyer l’e-mail de test. Vérifiez le service de messagerie de votre hébergeur ou configurez une extension SMTP, puis réessayez."
+
+msgid "WordPress did not accept the email. Run the mail test above."
+msgstr "WordPress n’a pas accepté l’e-mail. Effectuez le test d’envoi ci-dessus."
+
+msgid "YT Forms Submissions"
+msgstr "Réponses YT Forms"
+
+msgid "YT Forms requires YOOtheme Pro 5.0.58 or newer, and PHP OpenSSL with AES-256-GCM. Contact forms are unavailable if these requirements are not met."
+msgstr "YT Forms nécessite YOOtheme Pro 5.0.58 ou une version ultérieure, ainsi que l’extension OpenSSL de PHP avec AES-256-GCM. Les formulaires de contact sont indisponibles si ces conditions ne sont pas remplies."
+
+msgid "YT Forms saves message contents only when storage is enabled for a form. Administrators can view and delete saved messages under Tools → YT Forms Submissions. SMTP credentials are not stored by this plugin."
+msgstr "YT Forms conserve le contenu des messages uniquement si l’enregistrement est activé pour le formulaire. Les administrateurs peuvent consulter et supprimer les messages enregistrés sous Outils → Réponses YT Forms. Cette extension ne conserve pas les identifiants SMTP."
+
+msgid "YT Forms test email"
+msgstr "E-mail de test YT Forms"
+
+msgid "YT Forms – Mail test"
+msgstr "YT Forms – Test d’envoi d’e-mails"
+
+msgid "Your message could not be sent. Please try again later."
+msgstr "Votre message n’a pas pu être envoyé. Veuillez réessayer plus tard."
+
+msgid "Your submission was received, but a follow-up action could not be completed. Please do not submit it again."
+msgstr "Nous avons bien reçu votre réponse, mais une action ultérieure n’a pas pu être effectuée. Veuillez ne pas renvoyer le formulaire."
+
+msgid "or other HTTP errors: check security plugins, firewall and server logs."
+msgstr "ou autres erreurs HTTP : vérifiez les extensions de sécurité, le pare-feu et les journaux du serveur."
+
+msgid "reload the published page and clear its page cache."
+msgstr "rechargez la page publiée et videz le cache de cette page."
+
+msgid "required field"
+msgstr "champ obligatoire"
+
+msgid "saving the submission failed; no email was sent. Check the WordPress database."
+msgstr "l’enregistrement de la réponse a échoué. Aucun e-mail n’a été envoyé. Vérifiez la base de données WordPress."
+
+msgid "submission was received, but one or more follow-up actions failed. Do not resend automatically."
+msgstr "la réponse a bien été reçue, mais une ou plusieurs actions ultérieures ont échoué. Ne renvoyez pas le formulaire automatiquement."
+
+msgid "the browser could not reach the submission endpoint."
+msgstr "le navigateur n’a pas pu joindre le service de traitement du formulaire."
+
+msgid "the page origin does not match the WordPress site URL."
+msgstr "l’origine de la page ne correspond pas à l’URL du site WordPress."
+
+msgid "verification expired, answer was incorrect or submission was too fast. Try a fresh verification."
+msgstr "la vérification a expiré, la réponse était incorrecte ou l’envoi a été trop rapide. Effectuez une nouvelle vérification."
+
+msgid "%d bytes"
+msgstr "%d octets"
+
+msgid "Original submission"
+msgstr "Réponse d’origine"
+
+msgid "Website form"
+msgstr "Formulaire du site"
+
+msgid "Ask an administrator to activate YT News and publish a consent notice for an active list."
+msgstr "Demandez à un administrateur d’activer YT News et de publier un avis de consentement pour une liste active."
+
+msgid "Authorize form"
+msgstr "Autoriser le formulaire"
+
+msgid "Authorized"
+msgstr "Autorisé"
+
+msgid "Check YT News, your permissions, the current notice and the field mapping. A copied form needs a new preset."
+msgstr "Vérifiez YT News, vos droits d’accès, l’avis en vigueur et la correspondance des champs. Pour un formulaire copié, utilisez un nouveau modèle prédéfini."
+
+msgid "Choose a current list and map a required email and a separate newsletter checkbox. Check the mode and field positions."
+msgstr "Choisissez une liste à jour et associez-lui un champ E-mail obligatoire et une case à cocher distincte pour la newsletter. Vérifiez le mode et la position des champs."
+
+msgid "Choose a mailing list"
+msgstr "Choisissez une liste de diffusion"
+
+msgid "Choose a required email field without conditions. Count input fields from the top, skipping headings and descriptions."
+msgstr "Choisissez un champ E-mail obligatoire sans condition d’affichage. Comptez les champs de saisie en partant du haut, sans compter les titres ni les descriptions."
+
+msgid "Collect newsletter requests for one YT News list. Each visitor must confirm by email."
+msgstr "Recueillez les demandes d’abonnement à une liste YT News. Chaque visiteur doit confirmer son abonnement par e-mail."
+
+msgid "Consent notice version %d"
+msgstr "Version %d de l’avis de consentement"
+
+msgid "Contact + Newsletter"
+msgstr "Contact + Newsletter"
+
+msgid "Contact recipient"
+msgstr "Destinataire des messages de contact"
+
+msgid "Contact with optional subscription"
+msgstr "Contact avec abonnement facultatif"
+
+msgid "Disable form"
+msgstr "Désactiver le formulaire"
+
+msgid "Email address field"
+msgstr "Champ d’adresse e-mail"
+
+msgid "Field mapping"
+msgstr "Correspondance des champs"
+
+msgid "Form purpose"
+msgstr "Fonction du formulaire"
+
+msgid "I approve this published form, the field mapping and the current subscription notice."
+msgstr "J’approuve ce formulaire publié, la correspondance des champs et l’avis de consentement actuellement associé à l’abonnement."
+
+msgid "I would like to receive this newsletter."
+msgstr "Je souhaite recevoir cette newsletter."
+
+msgid "If your newsletter request is eligible, you will need to confirm it by email."
+msgstr "Si votre demande d’abonnement à la newsletter est recevable, vous devrez la confirmer par e-mail."
+
+msgid "If your request is eligible, follow the confirmation instructions in your email."
+msgstr "Si votre demande est recevable, suivez les instructions de confirmation reçues par e-mail."
+
+msgid "Newsletter Subscription"
+msgstr "Abonnement à la newsletter"
+
+msgid "Newsletter consent checkbox"
+msgstr "Case de consentement à la newsletter"
+
+msgid "Newsletter forms"
+msgstr "Formulaires d’abonnement"
+
+msgid "Newsletter signup is unavailable. Please reload the page or contact the site owner."
+msgstr "L’abonnement à la newsletter est indisponible. Rechargez la page ou contactez le propriétaire du site."
+
+msgid "Newsletter signup is unavailable. You can still send a contact message."
+msgstr "L’abonnement à la newsletter est indisponible. Vous pouvez toujours envoyer un message de contact."
+
+msgid "Newsletter subscription only"
+msgstr "Abonnement à la newsletter uniquement"
+
+msgid "No unique newsletter forms found. Check the page ID and publication status. Replace duplicated forms with new presets."
+msgstr "Aucun formulaire d’abonnement unique n’a été trouvé. Vérifiez l’ID de la page et son état de publication. Remplacez les formulaires en double par de nouveaux modèles prédéfinis."
+
+msgid "Page or post ID"
+msgstr "ID de la page ou de l’article"
+
+msgid "Permission denied."
+msgstr "Accès refusé."
+
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+msgid "Review published forms"
+msgstr "Vérifier les formulaires publiés"
+
+msgid "Send a contact message and offer a separate, optional newsletter signup."
+msgstr "Permettez aux visiteurs d’envoyer un message de contact et, s’ils le souhaitent, de s’abonner séparément à la newsletter."
+
+msgid "Send a contact receipt to the visitor. YT News handles newsletter confirmation separately."
+msgstr "Envoyez un accusé de réception du message de contact au visiteur. YT News gère séparément la confirmation de l’abonnement à la newsletter."
+
+msgid "Subscribe"
+msgstr "S’abonner"
+
+msgid "Subscription only creates a request in YT News. Contact mode also sends the message and makes newsletter signup optional."
+msgstr "Le mode Abonnement crée uniquement une demande dans YT News. Le mode Contact envoie aussi le message et rend l’abonnement à la newsletter facultatif."
+
+msgid "The form changed or is unavailable. Review the published form again."
+msgstr "Le formulaire a changé ou n’est plus disponible. Vérifiez à nouveau le formulaire publié."
+
+msgid "The form setting was saved."
+msgstr "Le réglage du formulaire a été enregistré."
+
+msgid "This form has changed or expired. Please reload the page."
+msgstr "Ce formulaire a été modifié ou a expiré. Veuillez recharger la page."
+
+msgid "This subscription form is unavailable. Please contact the site owner."
+msgstr "Ce formulaire d’abonnement est indisponible. Veuillez contacter le propriétaire du site."
+
+msgid "Tick this box to request this newsletter. You must also confirm by email."
+msgstr "Cochez cette case pour demander à recevoir cette newsletter. Vous devrez aussi confirmer votre abonnement par e-mail."
+
+msgid "Use a separate checkbox without conditions. Make it required for subscriptions and optional for contact forms."
+msgstr "Utilisez une case à cocher distincte sans condition d’affichage. Rendez-la obligatoire pour les abonnements et facultative pour les formulaires de contact."
+
+msgid "We could not confirm the outcome of this request. Please check before submitting again."
+msgstr "Nous n’avons pas pu confirmer le résultat de votre demande. Veuillez le vérifier avant de la renvoyer."
+
+msgid "We could not verify the submission. Please contact the site owner before trying again."
+msgstr "Nous n’avons pas pu vérifier votre réponse. Veuillez contacter le propriétaire du site avant de réessayer."
+
+msgid "We could not verify your newsletter request. Please contact the site owner before trying again."
+msgstr "Nous n’avons pas pu vérifier votre demande d’abonnement à la newsletter. Veuillez contacter le propriétaire du site avant de réessayer."
+
+msgid "YT News mailing list"
+msgstr "Liste de diffusion YT News"
+
+msgid "Your contact message could not be sent."
+msgstr "Votre message de contact n’a pas pu être envoyé."
+
+msgid "Your contact message was received, but a follow-up action failed. Please do not resend it."
+msgstr "Nous avons bien reçu votre message de contact, mais une action ultérieure a échoué. Veuillez ne pas le renvoyer."
+
+msgid "Your contact message was sent."
+msgstr "Votre message de contact a été envoyé."
+
+msgid "Choose a mailing list and save this published page to connect the form."
+msgstr "Choisissez une liste de diffusion et enregistrez cette page publiée pour y associer le formulaire."
+
+msgid "For contact forms, review the recipient and consent settings under Settings → Newsletter forms after publishing."
+msgstr "Pour les formulaires de contact, vérifiez le destinataire et les réglages de consentement dans Réglages → Formulaires d’abonnement après la publication."
+
+msgid "For newsletter signups, choose a list and save the published page in YOOtheme. Use this screen to disable or restore a form, or to review a combined contact and newsletter form."
+msgstr "Pour les abonnements à la newsletter, choisissez une liste et enregistrez la page publiée dans YOOtheme. Cet écran permet de désactiver ou de réactiver un formulaire, ou de vérifier un formulaire combinant contact et abonnement."
+
+msgid "Newsletter form connected."
+msgstr "Formulaire d’abonnement connecté."
+
+msgid "The page was saved, but the newsletter form could not be connected. Check the list and review the form in Settings → Newsletter forms."
+msgstr "La page a été enregistrée, mais le formulaire d’abonnement n’a pas pu être connecté. Vérifiez la liste et consultez le formulaire sous Réglages → Formulaires d’abonnement."
+
+msgid "This newsletter form is duplicated. Add a new form and choose its list."
+msgstr "Ce formulaire d’abonnement existe en double. Ajoutez un nouveau formulaire et choisissez sa liste."
+
+msgid "Save the published page to connect this newsletter form."
+msgstr "Enregistrez la page publiée pour y associer ce formulaire d’abonnement."
+
+msgid "To reconnect, choose the empty option, then select the mailing list again and save the page."
+msgstr "Pour rétablir la connexion, choisissez l’option vide, puis sélectionnez à nouveau la liste de diffusion et enregistrez la page."
+
+msgid "New field"
+msgstr "Nouveau champ"
+
+msgid "Option 1"
+msgstr "Option 1"
+
+msgid "Option 2"
+msgstr "Option 2"
+
+msgid "Custom forms for the YOOtheme Pro 5.0.58 or newer page builder."
+msgstr "Formulaires personnalisés pour le constructeur de pages de YOOtheme Pro 5.0.58 ou version ultérieure."

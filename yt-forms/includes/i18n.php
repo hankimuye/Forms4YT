@@ -2,6 +2,22 @@
 namespace YTForms;
 if (!defined('ABSPATH')) exit;
 
+// WordPress checks installed language packs before the plugin's own directory.
+// Fall back only when a regional translation is missing from this bundle.
+function regional_catalog(string $file, string $domain): string {
+    if ($domain!=='yt-forms' || !preg_match('/\Ayt-forms-([a-zA-Z_-]+)\.mo\z/',basename($file),$match)
+        || is_file($file) || is_file(substr($file,0,-3).'.l10n.php')) return $file;
+    $dir=realpath(__DIR__.'/../languages');
+    if ($dir===false || realpath(dirname($file))!==$dir) return $file;
+    $parts=explode('_',strtolower(str_replace('-','_',$match[1])));
+    $locales=['de'=>'de_DE','es'=>'es_ES','fr'=>'fr_FR','nl'=>'nl_NL','pt'=>'pt_PT'];
+    $locale=$locales[$parts[0]]??'';
+    if ($parts[0]==='pt' && ($parts[1]??'')==='br') $locale='pt_BR';
+    if ($locale==='') return $file;
+    $fallback=dirname($file).'/yt-forms-'.$locale.'.mo';
+    return is_file($fallback)?$fallback:$file;
+}
+
 // WordPress gettext for visitor-facing plugin UI. Saved form content is untouched.
 function visitor_text(string $source): string {
     return function_exists('__') ? __( $source, 'yt-forms' ) : $source;
@@ -51,7 +67,7 @@ function visitor_messages_attribute(): string {
     return esc_attr((string)wp_json_encode((object)visitor_messages(),JSON_UNESCAPED_UNICODE));
 }
 
-// Translate serialized builder presentation only, never the canonical defaults,
+// Translate the serialized builder copy only, never the server defaults,
 // persisted field labels, condition operands, placeholder identifiers or values.
 function builder_locale_fields(array $fields): array {
     foreach ($fields as $key=>$field) {
@@ -78,6 +94,14 @@ function builder_locale_type(array $type): array {
     if (isset($type['group'])) $type['group']=visitor_text($type['group']);
     if (isset($type['fields'])) $type['fields']=builder_locale_fields($type['fields']);
     if (isset($type['fieldset'])) $type['fieldset']=builder_locale_fields($type['fieldset']);
+    // Add Field uses the serialized type directly. Existing child nodes keep their saved props.
+    if ($type['name']==='ytf_field' && isset($type['defaults'])) {
+        $text=site_locale_messages(['New field','Option 1','Option 2']);
+        if (($type['defaults']['label']??null)==='New field') $type['defaults']['label']=$text['New field'];
+        if (($type['defaults']['options']??null)==="Option 1\nOption 2") {
+            $type['defaults']['options']=$text['Option 1']."\n".$text['Option 2'];
+        }
+    }
     return $type;
 }
 function site_locale_messages(array $keys): array {
@@ -99,6 +123,7 @@ function editor_locale_messages(): array {
         'Form Builder is unavailable. Check the YT Forms plugin and reload the builder.'];
     $content=['Name','Email address','Subject','Message','Website contact form','Website form submission',
         'Subscribe','I would like to receive this newsletter.',
+        'I agree to the processing of my information to respond to my message.',
         'Send message','Thank you. Your message has been sent.','Your message could not be sent. Please try again later.',
         'Thank you for your message','We have received your message and will respond as soon as possible.'];
     $map=static function(array $keys): array { $result=[]; foreach ($keys as $key) $result[$key]=visitor_text($key); return $result; };

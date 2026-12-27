@@ -1,6 +1,14 @@
-# YT Forms 1.1.0-rc.2 · Newsletter integration
+# YT Forms 1.1.0-rc.3 · Newsletter integration
 
-This candidate pairs with YT News 0.1.0-alpha.125 for testing on HTTPS with WordPress 7.0+, PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59. YT Forms 1.0.0 remains the stable release.
+This candidate pairs with YT News 1.0.0-rc.7 for testing on HTTPS with WordPress 7.0+, PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59. YT Forms 1.0.0 remains the stable release.
+
+## Languages in RC3
+
+The WordPress profile language controls the builder and admin interface. The site language supplies suggested labels for new forms in both the Elements and Forms tabs. English, Dutch, German, French, Spanish, European Portuguese and Brazilian Portuguese are available. Regional variants such as French (Canada) can use the bundled French translation.
+
+Updating from RC2 preserves existing forms. To translate a saved form, edit its text in the builder and check any email placeholders that refer to field labels. YT News supplies each list’s notice and subscription confirmation email in the selected list language. Clear page caches after updating.
+
+Tests covered 343 messages per catalog, WordPress loading with YOOtheme Pro 5.0.59 and YT News RC7, different site and profile languages, both insertion paths, and Chromium feedback in all seven language settings. The tests used local data and intercepted submissions. The five new catalogs still need native-speaker review.
 
 ## Connect a newsletter form
 
@@ -16,7 +24,7 @@ The editor submits an authenticated request after YOOtheme confirms the page sav
 
 **Settings → Newsletter forms** remains available to disable or restore a form. A disabled connection stays off until explicitly restored there. A **Contact + Newsletter** form also sends contact messages and still requires a review of the recipient, optional checkbox, mapping and notice in Settings after publishing or editing the page. Existing manual approvals use the same review rules as RC1 until deliberately reconnected.
 
-Review incoming requests under **YT News → Subscribers → All subscribers → Form requests awaiting review**. The administrator has 48 hours to issue a confirmation email. The link has its own 48-hour lifetime. Saving a form sends no email and grants no subscription.
+YT News RC7 automatically sends a confirmation email for eligible requests. The visitor must confirm within 48 hours. Opening the link alone leaves the request pending. Saving a form sends no email and grants no subscription.
 
 Use new presets for each instance. The candidate checks the directly saved layout on a published, password-free page or post. It rejects a copied binding, a duplicate instance in the same document, stale cached markup and unsupported source layouts. Global templates and dynamic placements remain outside the tested scope. The rendered ticket expires after 24 hours. Set page cache lifetime below that interval.
 

@@ -30,6 +30,22 @@
             field({label:tr('Message','content'),field_type:'textarea',required:true}), consent
         ] : [email,consent];
     }
+    // The Elements tab creates nodes with the builder's canonical defaults.
+    // Only initialize empty, newly inserted forms. Do not edit imported or configured nodes.
+    function localizeNewForm(node, builder, Vue) {
+        if (!['ytf_contact','ytf_form','ytf_subscription'].includes(node?.type)
+            || !node.props || node.children?.length) return;
+        const defaults = builder?.types?.[node.type]?.defaults;
+        if (!defaults || Object.keys(node.props).some(key => node.props[key] !== defaults[key])) return;
+        const fields = ['mail_subject','name_label','email_label','subject_label','message_label',
+            'button_label','consent_text','success_message','error_message','confirmation_subject','confirmation_body'];
+        for (const key of fields) {
+            const value = defaults[key];
+            if (typeof value !== 'string') continue;
+            const translated = tr(value,'content');
+            if (translated !== value) Vue.set(node.props, key, translated);
+        }
+    }
     const ContactTab = {
         name: 'YTFContactTab',
         props: {builder: {type: Object, required: true}},
@@ -109,6 +125,7 @@
         // The default Elements tab creates a bare container. It doesn't use our Forms presets.
         bus.on('addNode', (event, builder) => {
             const node = event.result;
+            localizeNewForm(node, builder, Vue);
             if (standalone(node) && missingKey(node) && !node.props.newsletter_target
                 && empty(node) && canAddNewsletter(builder)) initialize(builder, node);
         }, -10);

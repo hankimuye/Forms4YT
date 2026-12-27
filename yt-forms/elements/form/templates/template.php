@@ -82,7 +82,7 @@ $el = $this->el('div',['class'=>['el-element']]);
                     $privacy = function_exists('get_privacy_policy_url') ? get_privacy_policy_url() : '';
                 ?>
                 <div id="<?= esc_attr($fid.'-notice') ?>" class="uk-margin-small-bottom">
-                    <div lang="<?= esc_attr($notice['locale']) ?>">
+                    <div lang="<?= esc_attr(str_replace('_','-',$notice['locale'])) ?>">
                         <strong><?= esc_html($notice['title']) ?></strong> · <?= esc_html($notice['controller']) ?>
                         <p class="uk-margin-small"><?= nl2br(esc_html($notice['notice'])) ?></p>
                     </div>

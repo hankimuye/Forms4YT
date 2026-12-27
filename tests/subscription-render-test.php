@@ -24,7 +24,7 @@ namespace YTForms {
             'token'=>$preview?'':'opaque-ticket',
             'notice'=>$GLOBALS['testCase']==='absent'?null:[
                 'title'=>'Dutch updates','list'=>17,'version'=>3,'notice_id'=>'internal-digest',
-                'notice'=>"Dutch news <example>\nSecond line",'locale'=>'nl','controller'=>'A & B',
+                'notice'=>"Dutch news <example>\nSecond line",'locale'=>$GLOBALS['testCase']==='brazil'?'pt_BR':'nl','controller'=>'A & B',
             ],
         ];
     }
@@ -97,6 +97,10 @@ namespace {
         && preg_match('/<input[^>]*type="checkbox"[^>]*name="ytf_fields\[f2\]"[^>]*required[^>]*aria-describedby="([^"]+)"/',$html,$match)
         && strpos($html,'id="'.$match[1].'"')!==false && strpos($html,' checked')===false,
         'The unchecked consent box references the escaped list, controller, notice and confirmation requirement');
+    $testCase='brazil';
+    $html=$view->render($path,$props,$fields);
+    check(strpos($html,'lang="pt-BR"')!==false && strpos($html,'lang="pt_BR"')===false,
+        'The Brazilian notice receives an HTML language tag without changing the source locale');
     $testCase='absent';
     $html=$view->render($path,$props,$fields);
     check(strpos($html,'<form')===false && strpos($html,'opaque-ticket')===false,

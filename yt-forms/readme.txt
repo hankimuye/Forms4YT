@@ -1,12 +1,14 @@
 === YT Forms ===
-Version: 1.1.0-rc.2
+Version: 1.1.0-rc.3
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
 
-Version 1.1.0-rc.2 connects standalone signup forms in the page builder.
+Version 1.1.0-rc.3 adds German, French, Spanish, Portuguese (Portugal)
+and Portuguese (Brazil) to the English and Dutch interface. It also
+localizes new form and field suggestions in the page builder.
 The existing presets and their data are unchanged. The Newsletter
-Subscription and Contact + Newsletter presets are paired here with YT News Alpha 125,
+Subscription and Contact + Newsletter presets are designed to work with YT News 1.0.0-rc.7,
 WordPress 7.0+, YOOtheme Pro 5.0.59+, PHP 8.3+, HTTPS and Sodium.
 
 On a published page, insert Newsletter Subscription in YOOtheme. Choose
@@ -28,9 +30,9 @@ This screen also lets you disable or restore a form. Changing the mailing
 list in the editor cannot switch a disabled form back on.
 Clear cached pages as needed. Visitor tokens expire after 24 hours.
 
-Requests appear in YT News > Subscribers > All subscribers > Form requests
-awaiting review. Review and send each confirmation email within 48 hours.
-The recipient must confirm before becoming eligible for newsletters.
+YT News RC7 automatically sends a confirmation email for eligible requests.
+The recipient must confirm within 48 hours to receive newsletters.
+Opening the link alone leaves the subscription pending.
 Contact receipts are independent. Mixed contact storage, if enabled,
 continues to use the separate YT Forms data retention policy.
 
@@ -262,12 +264,19 @@ Old cached signed configurations keep their old mode until expiry; purge cache
 when changing modes or keys. Existing forms default to Standard unless changed.
 
 VISITOR TRANSLATIONS AND ACCESSIBILITY
-English is the default. The Dutch (nl_NL) translation of built-in visitor
-prompts, errors, required-field instructions and spam verification messages
-is loaded via the WordPress site locale. Change editable labels, button text,
-success/error text, email templates, placeholders and choices in the builder
-for each language. Existing saved content is never automatically translated.
-The builder and administrative screens use the WordPress current user language (site language by default). New Blank and Contact Form presets use the site locale where translated. Technical identifiers, condition values Yes/No, CSV headers, saved form content and submission records remain unchanged. Automatically generated email headings and confirmation-copy wrapper text use the site locale. The core plugin supports English and Dutch; other languages fall back to English unless a translation catalogue is installed. Third-party widgets and YOOtheme itself manage their own translations.
+The builder controls and administration pages follow the WordPress user
+language. Built-in visitor prompts, validation messages, spam verification,
+new form suggestions and generated email headings use the site language.
+The included locales are de_DE, es_ES, fr_FR, nl_NL, pt_PT and pt_BR.
+WordPress checks for an exact language pack first. Related regional
+locales can use the bundled translations. English is the fallback.
+
+You can edit field labels, button text, responses, placeholder text,
+choices and email templates in the builder. Existing forms, submissions,
+CSV headers, technical identifiers and condition values Yes/No stay as
+saved. Match email placeholders to the actual field labels on your form.
+YT News manages consent notices and newsletter confirmation emails.
+YOOtheme and third-party widgets supply their own translations.
 Translate the supplied POT/PO with a gettext editor and compile an MO named
 yt-forms-<locale>.mo (WordPress translation directory or plugin languages).
 The client uses the translation dictionary from its rendered form so cached

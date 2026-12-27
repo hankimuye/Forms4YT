@@ -37,6 +37,25 @@ check($translated['defaults']===$type['defaults'] && $translated['templates']===
 $foreign=['name'=>'headline','title'=>'Forms'];check(YTForms\builder_locale_type($foreign)===$foreign,'unrelated theme type untouched');
 $GLOBALS['locale']='en_US';
 check(YTForms\builder_locale_type($type)===$type,'English fallback exact');
+$GLOBALS['translations']+=['New field'=>'Nieuw veld','Option 1'=>'Optie 1','Option 2'=>'Optie 2'];
+$field=require __DIR__.'/../yt-forms/elements/field/element.php';
+$defaults=YTForms\builder_locale_type($field)['defaults'];
+check($defaults['label']==='Nieuw veld' && $defaults['options']==="Optie 1\nOptie 2"
+    && $field['defaults']['label']==='New field' && $GLOBALS['locale']==='en_US',
+    'Add Field suggests the site language and preserves the server defaults and user locale');
+$field['defaults']['label']='My label';
+$field['defaults']['options']="A\nB";
+check(YTForms\builder_locale_type($field)['defaults']===$field['defaults'],'Custom field defaults survive');
+$dir=dirname(__DIR__).'/yt-forms/languages';
+foreach (['fr_CA'=>'fr_FR','de_AT'=>'de_DE','es_MX'=>'es_ES','pt'=>'pt_PT','pt_BR'=>'pt_BR',
+    'pt-BR'=>'pt_BR','nl_BE'=>'nl_NL','it_IT'=>'it_IT'] as $testLocale=>$expected) {
+    check(YTForms\regional_catalog("$dir/yt-forms-$testLocale.mo",'yt-forms')==="$dir/yt-forms-$expected.mo",
+        "Regional translation for $testLocale");
+}
+$file="$dir/yt-forms-fr_CA.mo";
+$external=__DIR__.'/yt-forms-fr_CA.mo';
+check(YTForms\regional_catalog($file,'other')===$file && YTForms\regional_catalog($external,'yt-forms')===$external,
+    'Leave third-party domains and externally installed language packs alone');
 $dict=YTForms\editor_locale_messages();
 check($dict['ui']['Forms']==='Forms' && $dict['content']['Name']==='Naam' && $GLOBALS['locale']==='en_US','user interface and site-language preset dictionary separated; previous locale restored');
 $GLOBALS['locale']='nl_NL';

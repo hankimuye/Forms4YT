@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.1.0-rc.2\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.1.0-rc.3\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: nl_NL\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr "(WordPress-beheerdersadres)"
@@ -841,7 +841,6 @@ msgstr "De oorsprong van de pagina komt niet overeen met de WordPress-site-URL."
 msgid "verification expired, answer was incorrect or submission was too fast. Try a fresh verification."
 msgstr "Verificatie verlopen, antwoord onjuist of inzending te snel. Probeer een nieuwe verificatie."
 
-
 msgid "%d bytes"
 msgstr "%d bytes"
 
@@ -1018,3 +1017,15 @@ msgstr "Sla de gepubliceerde pagina op om dit aanmeldformulier te koppelen."
 
 msgid "To reconnect, choose the empty option, then select the mailing list again and save the page."
 msgstr "Kies de lege optie, selecteer de verzendlijst opnieuw en sla de pagina op om opnieuw te koppelen."
+
+msgid "New field"
+msgstr "Nieuw veld"
+
+msgid "Option 1"
+msgstr "Optie 1"
+
+msgid "Option 2"
+msgstr "Optie 2"
+
+msgid "Custom forms for the YOOtheme Pro 5.0.58 or newer page builder."
+msgstr "Zelf formulieren maken met de paginabouwer van YOOtheme Pro 5.0.58 of nieuwer."

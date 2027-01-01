@@ -4,9 +4,11 @@
 
 A free, standalone WordPress plugin for building custom forms directly in YOOtheme Pro.
 
-[**Download YT Forms 1.1.0 for WordPress**](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.1.0.zip)
+[**Download YT Forms 1.1.1 for WordPress**](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.1.1.zip)
 
-**New in 1.1.0** — Collect [newsletter subscriptions](docs/newsletter-candidate.md) with [YT News](https://github.com/hankimuye/YT-News) or offer an optional signup on a contact form. The builder, visitor prompts and built-in messages now also support German, French, Spanish and Portuguese for Portugal and Brazil.
+**New in 1.1.1** — The standalone newsletter form fits an email address and Subscribe button on one line when space permits. A single required checkbox sits beside **Details & privacy**. In narrow columns the button moves below the checkbox. Existing lists and saved labels stay in place.
+
+**Newsletter integration** — Collect [newsletter subscriptions](docs/newsletter-candidate.md) with [YT News](https://github.com/hankimuye/YT-News) or offer an optional signup on a contact form. The builder, visitor prompts and built-in messages now also support German, French, Spanish and Portuguese for Portugal and Brazil.
 
 ## Features
 
@@ -24,7 +26,7 @@ A free, standalone WordPress plugin for building custom forms directly in YOOthe
 For standalone forms, use WordPress 6.1+, PHP 7.4+ with OpenSSL AES-256-GCM and YOOtheme Pro 5.0.58+. Newsletter signup also requires YT News 1.0.0 and its [system requirements](https://github.com/hankimuye/YT-News#readme).
 
 1. Download the installable ZIP above. If upgrading, back up your site first.
-2. In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, then select `YT_Forms_1.1.0.zip`.
+2. In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**, then select `YT_Forms_1.1.1.zip`.
 3. Install and activate YT Forms, or replace the existing copy. Saved forms and submissions stay in place. Clear any page caches.
 4. Open a YOOtheme page, add an element and select the **Forms** tab.
 
@@ -33,10 +35,11 @@ the Plugins list. Storage must be enabled per form.
 
 - [Complete documentation, privacy and limitations](yt-forms/readme.txt)
 - [Newsletter setup and upgrade guide](docs/newsletter-candidate.md)
+- [Previous 1.1.0 release](https://github.com/hankimuye/Forms4YT/releases/tag/v1.1.0)
 - [Previous 1.0.0 release](docs/release-1.0.md) · [1.0.0 installer](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.0.0.zip)
 - [GPL v3 licence](LICENSE)
 
-YOOtheme Pro 5.0.58 and 5.0.59 have been reviewed. Newer versions remain enabled. Test updates on staging.
+The 1.1.1 signup layout was tested with YOOtheme Pro 5.0.59 and 5.0.60. Newer versions remain enabled. Test updates on staging.
 
 ## Build
 
@@ -45,7 +48,7 @@ From the repository root, compile the translations and package the `yt-forms/` d
 ```sh
 python3 scripts/compile-translations.py
 python3 tests/translations-test.py
-zip -qr YT_Forms_1.1.0.zip yt-forms
+zip -qr YT_Forms_1.1.1.zip yt-forms
 ```
 
 Upload the ZIP in WordPress > Plugins > Add New > Upload Plugin. Use a staging
@@ -94,7 +97,7 @@ node --check yt-forms/assets/editor.js
 YOOTHEME_PATH=/path/to/yootheme php tests/builder-test.php
 ```
 
-The last test requires a legitimate local copy of YOOtheme Pro 5.0.58 or 5.0.59. That theme
+The last test requires a local copy of YOOtheme Pro. We tested 5.0.59 and 5.0.60. That theme
 is not included here. Other tests use stubs and do not replace live WordPress
 testing or SMTP verification.
 

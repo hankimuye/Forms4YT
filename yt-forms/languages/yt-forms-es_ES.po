@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: YT Forms 1.1.0\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: YT Forms 1.1.1\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nLanguage: es_ES\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 msgid "(WordPress administration email)"
 msgstr "(correo electrónico de administración de WordPress)"
@@ -1029,3 +1029,9 @@ msgstr "Opción 2"
 
 msgid "Custom forms for the YOOtheme Pro 5.0.58 or newer page builder."
 msgstr "Formularios personalizados para el constructor de páginas de YOOtheme Pro 5.0.58 o posterior."
+
+msgid "Details & privacy"
+msgstr "Detalles y privacidad"
+
+msgid "You must confirm your subscription by email."
+msgstr "Debes confirmar tu suscripción por correo electrónico."

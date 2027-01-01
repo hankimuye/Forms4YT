@@ -1,9 +1,16 @@
 === YT Forms ===
-Version: 1.1.0
-Stable tag: 1.1.0
+Version: 1.1.1
+Stable tag: 1.1.1
 Requires WordPress: 6.1
 Requires PHP: 7.4 (with OpenSSL AES-256-GCM)
 Minimum theme: YOOtheme Pro WordPress 5.0.58
+
+WHAT'S NEW IN 1.1.1
+Newsletter Subscription shows the email field, Subscribe button and a single
+consent checkbox. Open Details & privacy to read the approved list notice,
+publisher and email confirmation instructions, plus the privacy policy when
+available. Your existing list, labels and confirmation flow stay in place.
+Contact + Newsletter keeps its separate optional subscription section.
 
 WHAT'S NEW IN 1.1.0
 Add a newsletter signup or offer an optional subscription on a contact
@@ -13,7 +20,7 @@ and Portuguese (Brazil), alongside English and Dutch. The editor uses
 the WordPress profile language. New forms use the site language.
 
 UPDATING YT FORMS
-Back up your site and upload YT_Forms_1.1.0.zip through Plugins > Add New
+Back up your site and upload YT_Forms_1.1.1.zip through Plugins > Add New
 Plugin > Upload Plugin. Replace the installed copy and clear page caches.
 Existing forms, saved text, field mappings and submissions stay in place.
 

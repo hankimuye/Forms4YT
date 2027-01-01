@@ -1,0 +1,90 @@
+/* A newsletter may sit in a narrow footer column even on a wide screen. */
+form.ytf-signup {
+    container: ytf-signup / inline-size;
+    display: inline-block;
+    vertical-align: top;
+    inline-size: 100%;
+    max-inline-size: 36rem;
+    text-align: start;
+    overflow-wrap: anywhere;
+}
+.ytf-signup-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+}
+.ytf-signup-grid[data-spacing="uk-grid-small"] { gap: .5rem; }
+.ytf-signup-grid[data-spacing="uk-grid-medium"] { gap: 1.25rem; }
+.ytf-signup-grid[data-spacing="uk-grid-large"] { gap: 1.75rem; }
+.ytf-signup-grid > .el-button {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.ytf-signup-grid > .ytf-signup-field { min-inline-size: 0; }
+.ytf-signup .ytf-signup-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+.ytf-signup .uk-input::placeholder { color: currentColor; opacity: .8; }
+.ytf-signup .ytf-status:empty { margin: 0 !important; }
+.ytf-signup-consent {
+    /* Keep the disclosure in place when its text opens across the whole row. */
+    display: flow-root;
+    line-height: 1.5;
+    font-size: .9375rem;
+}
+.ytf-signup-consent > label {
+    float: inline-start;
+    margin-inline-end: 1rem;
+    max-inline-size: 100%;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: .55em;
+    cursor: pointer;
+    min-inline-size: 0;
+    padding-block: .2em;
+}
+.ytf-signup-consent .uk-checkbox {
+    flex: none;
+    margin: .22em 0 0;
+}
+.ytf-signup-consent summary {
+    display: inline-flex;
+    vertical-align: top;
+    align-items: center;
+    gap: .5em;
+    padding-block: .2em;
+    cursor: pointer;
+    list-style: none;
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.ytf-signup-consent summary::-webkit-details-marker { display: none; }
+.ytf-signup-consent summary::after {
+    content: "";
+    width: .38em;
+    height: .38em;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-.1em) rotate(45deg);
+}
+.ytf-signup-consent details[open] summary::after {
+    transform: translateY(.1em) rotate(225deg);
+}
+.ytf-signup-consent summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.ytf-signup-notice { clear: both; margin-block: .5em; }
+.ytf-signup-notice a { text-decoration: underline; }
+@container ytf-signup (min-width: 25rem) {
+    .ytf-signup-grid { grid-template-columns: minmax(0, 1fr) fit-content(45%); }
+    .ytf-signup-grid > [data-ytf-type="checkbox"] { grid-column: 1 / -1; }
+    .ytf-signup-grid > .el-button { grid-area: 1 / 2; align-self: start; }
+}

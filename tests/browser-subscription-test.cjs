@@ -76,7 +76,7 @@ async function exercise() {
         check(consent && !consent.checked && consent.required===(f===single),'unchecked consent with correct requirement');
         const notice=document.getElementById(consent.getAttribute('aria-describedby'));
         check(notice && f.contains(notice) && notice.textContent.includes('Dutch news <example>') &&
-            notice.textContent.includes('confirm by email'),'form-specific accessible consent notice');
+            notice.textContent.includes(f===single?'confirm your subscription by email':'confirm by email'),'form-specific accessible consent notice');
     }
     check(!form('absent-subscribe') && !box(fallback) && fallback.textContent.includes('Newsletter signup is unavailable.'),'missing notice');
     results.push('preset requirements and accessible notices');
@@ -137,13 +137,76 @@ async function exercise() {
     return results;
 }
 
-const html=`<!doctype html><html lang="en"><meta charset="utf-8">
+const fixture=`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'">
-<body>${renderFixtures()}<script>${fs.readFileSync('yt-forms/assets/contact.js','utf8')}</script>
+<style>${fs.readFileSync('yt-forms/assets/signup.css','utf8')}</style>
+<body>${renderFixtures()}<script>${fs.readFileSync('yt-forms/assets/contact.js','utf8')}</script>`;
+const html=`${fixture}
 <script>document.addEventListener('DOMContentLoaded',async()=>{
     try {document.title='FINISH '+(await (${exercise.toString()})()).join(' | ');}
     catch (e) {document.title='FAIL '+e.message;}
 });</script></body></html>`;
+
+async function checkLayout(page) {
+    await page.setContent(fixture + '</body></html>');
+    await page.evaluate(()=>{
+        window.attempts=0;
+        window.fetch=()=>{window.attempts++;return Promise.reject(new Error('Unexpected request'));};
+        document.addEventListener('submit',e=>{window.attempts++;e.preventDefault();},true);
+    });
+    const section=page.locator('#live-subscribe');
+    const form=section.locator('form.ytf-signup');
+    const box=form.getByRole('checkbox');
+    const label=form.locator('label:has(input[type=checkbox]) span');
+    const summary=form.locator('details > summary');
+    const notice=form.locator('.ytf-signup-notice');
+    const policy=notice.getByRole('link',{name:'Privacy policy'});
+    const fits=()=>section.evaluate(container=>{
+        const bounds=container.getBoundingClientRect();
+        return container.scrollWidth<=container.clientWidth &&
+            [...container.querySelectorAll('input[type=email],input[type=checkbox],button,summary,details[open] a')].every(el=>{
+                const r=el.getBoundingClientRect();
+                return r.width>0 && r.left>=bounds.left && r.right<=bounds.right;
+            });
+    });
+    for (const [width,wide] of [[720,true],[280,false]]) {
+        // Keep the viewport fixed so a narrow footer column also exercises container sizing.
+        await section.evaluate((container,w)=>{container.style.width=w+'px';},width);
+        const input=await form.getByRole('textbox',{name:'Email address'}).boundingBox();
+        const button=await form.getByRole('button',{name:'Subscribe'}).boundingBox();
+        const consent=await box.boundingBox();
+        assert.ok(input && button && consent && await fits(),'visible controls fit the signup column');
+        assert.ok(consent.y>=input.y+input.height,'consent follows the email field');
+        if (wide) {
+            assert.ok(button.x>=input.x+input.width && button.y<input.y+input.height && input.y<button.y+button.height,
+                'wide layout places the button beside the email field');
+        } else {
+            assert.ok(button.y>=consent.y+consent.height,'narrow layout stacks the button below consent');
+        }
+        assert.equal(await notice.isVisible(),false);
+        assert.equal(await box.isChecked(),false);
+        await summary.press('Enter');
+        assert.ok(await notice.isVisible() && await policy.isVisible() && await fits(),'expanded details fit the column');
+        assert.match(await notice.innerText(),/Dutch updates <weekly>.*A & B[\s\S]*Dutch news <example>[\s\S]*Second line[\s\S]*confirm your subscription by email/);
+        assert.equal(await policy.getAttribute('href'),'https://example.invalid/privacy/');
+        assert.equal(await box.isChecked(),false);
+        await summary.press('Space');
+        assert.equal(await notice.isVisible(),false);
+        assert.equal(await box.isChecked(),false);
+        if (wide) await label.click(); else await label.tap();
+        assert.equal(await box.isChecked(),true);
+        await label.click();
+        assert.equal(await box.isChecked(),false);
+        assert.equal(await page.evaluate(()=>window.attempts),0);
+        console.log('PASS '+(wide?'Wide':'Narrow')+' signup fits, keyboard details and privacy stay separate from consent, no request');
+    }
+    const mixed=page.locator('#live-mixed form');
+    assert.equal(await mixed.locator('details,.ytf-signup-grid').count(),0);
+    assert.ok(await mixed.getByText('Dutch news <example>',{exact:false}).isVisible());
+    assert.equal(await mixed.getByRole('checkbox').isChecked(),false);
+    console.log('PASS Mixed form keeps its inline notice and independent checkbox');
+}
+
 async function run() {
     if (process.argv.includes('--html')) {process.stdout.write(html);return;}
     const {chromium}=require('playwright');
@@ -158,6 +221,10 @@ async function run() {
         const result=await page.title();
         assert.ok(result.startsWith('FINISH '),result);
         for (const line of result.slice(7).split(' | ')) console.log('PASS '+line);
+        const layout=await browser.newPage({offline:true,hasTouch:true});
+        layout.on('pageerror',e=>errors.push(e.message));
+        await checkLayout(layout);
+        assert.deepEqual(errors,[]);
     } finally {await browser.close();}
 }
 run().catch(err=>{console.error(err);process.exitCode=1;});

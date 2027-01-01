@@ -2,7 +2,7 @@
 /**
  * Plugin Name: YT Forms
  * Description: Custom forms for the YOOtheme Pro 5.0.58 or newer page builder.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Requires at least: 6.1
  * Requires PHP: 7.4
  * License: GPL-3.0
@@ -28,7 +28,7 @@ add_action('admin_init', __NAMESPACE__ . '\\storage_admin_init');
 add_action('ytf_cleanup_submissions', __NAMESPACE__ . '\\cleanup_submissions');
 add_action('admin_post_ytf_delete_submission', __NAMESPACE__ . '\\delete_submission_action');
 
-const VERSION = '1.1.0';
+const VERSION = '1.1.1';
 const MIN_THEME_VERSION = '5.0.58';
 function load_translations(): void { load_plugin_textdomain('yt-forms',false,dirname(plugin_basename(__FILE__)).'/languages'); }
 add_action('init',__NAMESPACE__.'\\load_translations',0);
@@ -66,6 +66,7 @@ function editor_script(): void {
 add_action('admin_head-yootheme-customizer', __NAMESPACE__ . '\\editor_script', 30);
 function frontend_script(): void {
     if (!supports_theme()) return;
+    wp_enqueue_style('ytf-signup', plugins_url('assets/signup.css', __FILE__), [], VERSION);
     wp_enqueue_script('ytf-contact', plugins_url('assets/contact.js', __FILE__), [], VERSION, true);
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\frontend_script');

@@ -26,7 +26,7 @@ function verify(bool $ok,string $label): void {
     echo "PASS $label\n";
 }
 $emit=$argv[1]==='issue';
-$expected=$emit?['1.0.0','1.1.0-rc.2','1.1.0-rc.3']:['1.1.0'];
+$expected=$emit?['1.0.0','1.1.0-rc.2','1.1.0-rc.3','1.1.0','1.1.1-rc.1']:['1.1.1'];
 $dir=$argv[2];
 if ((!$emit && $argv[1]!=='read') || !preg_match('/^ \* Version: (\S+)\s*$/m',
     file_get_contents($dir.'/yt-forms.php'),$match) || !in_array($match[1],$expected,true)) {

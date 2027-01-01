@@ -1,20 +1,28 @@
-# YT Forms 1.1.0 · Newsletter integration
+# YT Forms · Newsletter integration
 
-Install [YT Forms 1.1.0](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.1.0.zip) and [YT News 1.0.0](https://github.com/hankimuye/YT-News) on the same site. For newsletter forms, follow the YT News requirements, including HTTPS, WordPress 7.0+, PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59+. Ordinary contact forms work independently of YT News.
+Install [YT Forms 1.1.1](https://github.com/hankimuye/Forms4YT/raw/main/downloads/YT_Forms_1.1.1.zip) and [YT News 1.0.0](https://github.com/hankimuye/YT-News) on the same site. For newsletter forms, follow the YT News requirements, including HTTPS, WordPress 7.0+, PHP 8.3+, OpenSSL, Sodium and YOOtheme Pro 5.0.59+. Ordinary contact forms work independently of YT News.
+
+## Compact signup in 1.1.1
+
+Replace YT Forms with the 1.1.1 ZIP and clear page caches. Leave YT News 1.0.0 active. A connected **Newsletter Subscription** uses the compact layout automatically. Keep the existing field mappings. The email field displays your placeholder or, when empty, the field label. It keeps an accessible label in either case.
+
+The required checkbox starts empty. Open **Details & privacy** to see the approved notice, publisher, confirmation instructions and a link to the configured WordPress privacy policy. Opening it does not select the checkbox. Email confirmation is still required.
+
+The default form puts Subscribe beside the input when the column is wide enough. A narrow column, a full-width button, a security question or Turnstile puts the button below the fields. **Contact + Newsletter** retains the optional checkbox and visible notice.
 
 ## Updating and choosing a language
 
 The WordPress profile language controls the builder and admin interface. The site language supplies suggested labels for new forms in both the Elements and Forms tabs. English, Dutch, German, French, Spanish, European Portuguese and Brazilian Portuguese are available. Regional variants such as French (Canada) can use the bundled French translation.
 
-Back up the site and replace the installed YT Forms plugin with the 1.1.0 ZIP. Upgrading preserves existing forms. To translate a saved form, edit its text in the builder and check any email placeholders that refer to field labels. YT News supplies each list’s notice and subscription confirmation email in the selected list language. Clear page caches after updating.
+Back up the site and replace the installed YT Forms plugin with the 1.1.1 ZIP. Upgrading preserves existing forms. To translate a saved form, edit its text in the builder and check any email placeholders that refer to field labels. YT News supplies each list’s notice and subscription confirmation email in the selected list language. Clear page caches after updating.
 
 ## Connect a newsletter form
 
 1. In the YOOtheme page builder, open a published page and add **Newsletter Subscription**. Both **Elements** and **Forms** supply a required email address and a separate required checkbox.
 2. Choose the **YT News mailing list**. A current consent notice and double opt-in setup are required. Save the page and wait for **Newsletter form connected.**
-3. Open the published page as a visitor. The signup form should show the current notice. Visitors must check the box and confirm by email.
+3. Open the published page as a visitor. Check the current consent notice under **Details & privacy**. Visitors must check the box and confirm by email.
 
-For an existing RC1 form, select **Choose a mailing list**, then select the intended list again and save once. This repairs a missing form key while preserving existing fields. After a new notice is published, select the current list again. To recover from a failed save, resolve the editor warning and repeat the selection.
+If a form created with 1.1.0-rc.1 is missing its form key, select **Choose a mailing list**, then select the intended list again and save once. This repairs a missing form key while preserving existing fields. After a new notice is published, select the current list again. To recover from a failed save, resolve the editor warning and repeat the selection.
 
 ## What saves can change
 
@@ -31,6 +39,12 @@ Use a new preset for each instance. YT Forms checks the directly saved layout on
 The standalone preset accepts only two inputs. It sends no owner mail, stores no general contact submission and issues no redirect. Mixed forms retain the ordinary contact settings. A checked signup and a contact submission report results independently. Without a compatible News service, a previously authorized mixed form can continue as a contact form if its approved document and contact settings remain valid. Existing contact forms never invoke enrollment.
 
 The bridge passes the validated mapped mailbox, an affirmative choice and scoped binding, notice and request identifiers. News stores a pending identity and two linked records in a single transaction. No contact body or file is sent to News. If local contact storage is enabled, review that copy separately under **Tools → YT Forms Submissions**.
+
+## 1.1.1 verification
+
+The 57 files in the installer match the approved 1.1.1-rc.1 build after accounting for the stable version number in plugin metadata, documentation and translation catalogs. The local suite passed against the unpacked ZIP. Both 1.1.0 and 1.1.1-rc.1 passed the cached form upgrade checks. The installer and its SHA-256 checksum are in [downloads](../downloads/).
+
+The builder checks used YOOtheme Pro 5.0.59 and 5.0.60. Chromium and WebKit rendered the signup with both themes’ stylesheets at five widths from 320 to 960 pixels. Tests covered touch interaction, keyboard access, required consent, the privacy disclosure and the inactive editor button. Browser submissions were intercepted locally. No live email was sent.
 
 ## 1.1.0 verification
 

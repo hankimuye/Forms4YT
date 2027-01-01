@@ -1,0 +1,50 @@
+name: Publish YT Forms 1.1.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1.1.1.yml']
+
+permissions: {}
+
+jobs:
+  publish:
+    # Only the push from the verified installer commit may publish this version.
+    if: github.repository == 'hankimuye/Forms4YT' && github.event.before == '2b85b21f046d6b5b6737b7c9c90088b02325c6e9' && github.event.head_commit.message == 'Publish verified YT Forms 1.1.1 installer'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Verify and publish the WordPress installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          file='YT_Forms_1.1.1.zip'
+          for asset in "$file" "$file.sha256"; do
+            curl --fail --silent --show-error --retry 3 --retry-all-errors \
+              --output "$asset" "https://raw.githubusercontent.com/$GH_REPO/$GITHUB_SHA/downloads/$asset"
+          done
+          printf '%s  %s\n' 'e8c29d97dc0b695b4f49bea93fd8b25e6eb422e01ba75269cc38694e34fed471' "$file" | cmp - "$file.sha256"
+          sha256sum -c "$file.sha256"
+          unzip -tq "$file"
+          cat > release-notes.md <<'NOTES'
+          **Download `YT_Forms_1.1.1.zip` under Assets.** In WordPress, choose **Plugins → Add New Plugin → Upload Plugin**. Back up your site before replacing an installed copy. The automatically generated source archives contain the development repository.
+
+          The standalone Newsletter Subscription form now puts the email field and Subscribe button side by side where space permits. A single unchecked consent box appears below. On narrow screens the button moves below the checkbox.
+
+          **Details & privacy** opens the approved notice, publisher, confirmation instructions and the site's privacy policy when available. Email confirmation is still required. Contact + Newsletter keeps its optional signup layout.
+
+          Existing forms use the new layout automatically. Keep [YT News 1.0.0](https://github.com/hankimuye/YT-News/raw/main/downloads/YT_News_1.0.0.zip) installed for newsletters.
+
+          Requires WordPress 6.1+, PHP 7.4+ with OpenSSL AES-256-GCM, and YOOtheme Pro 5.0.58+ for standalone forms. Newsletter signups also require the [YT News environment](https://github.com/hankimuye/YT-News#install-or-upgrade).
+
+          [Read the signup and upgrade guide](https://github.com/hankimuye/Forms4YT/blob/main/docs/newsletter-candidate.md). Saved wording and field mappings stay intact. Clear cached pages after upgrading.
+
+          SHA-256 `e8c29d97dc0b695b4f49bea93fd8b25e6eb422e01ba75269cc38694e34fed471`
+          NOTES
+          gh release create 'v1.1.1' "$file" "$file.sha256" --target "$GITHUB_SHA" \
+            --title 'YT Forms 1.1.1' --notes-file release-notes.md
